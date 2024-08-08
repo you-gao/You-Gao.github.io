@@ -1,0 +1,98 @@
+.container {
+    display: table;
+    margin: 0 auto;
+    height: 100vh;
+    width: 100%;
+    text-align: center;
+}
+
+.table-container {
+    width: 90%;
+    height: 100vh; 
+    margin: 0 auto;
+    margin-left: auto;
+    margin-right: 100px;
+    place-items: center;
+    align-items: center;
+    justify-content: center;
+
+}
+
+.table-cell {
+    width: 100%;
+    margin-right: 100px;
+}
+
+.table-cell h1 {
+    font-size: 30px;
+    font-weight: bold;
+    color: black;
+    text-align: right;
+}
+
+
+.table-cell p {
+  font-size: 20px;
+  color: black;
+  text-align: right;
+  margin-top: 10%;
+}
+
+.table-cell ul {
+    font-size: 22px;
+    color: grey;
+    text-align: right;
+    list-style-position: inside;
+    list-style: none;
+    font-weight: 500;
+}
+
+canvas {
+    width: 100%;
+    height: 100%;
+}
+
+@keyframes colorChange {
+    0% {
+      color: initial; /* Start color */
+    }
+    50% {
+      color: red; /* Temporary color */
+    }
+    100% {
+      color: initial; /* End color */
+    }
+  }
+  
+  .demonictransition:hover {
+    animation: colorChange 1s linear; /* Adjust duration as needed */
+  }
+
+.overlay-text {
+    position: absolute;
+    top: 100px; /* Adjust as needed */
+    left: 300px; /* Adjust as needed */
+    color: black; /* Adjust text color as needed */
+    font-size: 10px; /* Adjust font size as needed */
+    pointer-events: none; /* Ensure the text doesn't interfere with canvas interactions */
+    font-weight: bold;
+}
+
+
+.dynamic-margin {
+  margin-top: 15px;
+  margin-bottom: 10px;
+}
+
+.dynamic-margin-head {
+  margin-top: 15px;
+  margin-bottom: 15px;
+}
+
+@media (max-height: 600px) {
+  .dynamic-margin-head {
+      margin-top: -15px;
+  }
+  
+}
+
