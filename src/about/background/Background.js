@@ -21,6 +21,11 @@ export default function Scene() {
         pin: true, 
         pinSpacing: true,  
         scrub: 1,
+        snap: {
+          snapTo: 1 / (panel_length*2 - 1), // Snap to each panel
+          duration: { min: 0.2, max: 0.5 }, // Duration range for the snap animation
+          ease: "power1.inOut" // Easing function for the snap animation
+        }
       });
       ScrollTrigger.refresh();
 
@@ -152,7 +157,7 @@ export default function Scene() {
               scrollTrigger: {
                 trigger: panel,
                 start: "top",
-                end: "bottom",
+                end: "center",
                 scrub: true,
                 toggleActions: "play reverse play reverse",
               },
@@ -180,7 +185,7 @@ export default function Scene() {
               trigger: panel,
               start: "top center",
               end: "bottom",
-              toggleActions: i === panels.length - 1 ? "play none play reverse" : "play reverse play reverse", // Conditional toggleActions
+              toggleActions: i === panels.length - 1 ? "play none play reverse" : "play none play reverse", // Conditional toggleActions
             },
           }
         );
@@ -202,7 +207,7 @@ export default function Scene() {
               trigger: panel,
               start: "top center",
               end: "bottom",
-              toggleActions: i === panels.length - 1 ? "play none play reverse" : "play reverse play reverse", // Conditional toggleActions
+              toggleActions: i === panels.length - 1 ? "play none play reverse" : "play none play reverse", // Conditional toggleActions
 
             },
           }
@@ -225,7 +230,7 @@ export default function Scene() {
               trigger: panel,
               start: "top center",
               end: "bottom",
-              toggleActions: i === panels.length - 1 ? "play none play reverse" : "play reverse play reverse", // Conditional toggleActions
+              toggleActions: i === panels.length - 1 ? "play none play reverse" : "play none play reverse", // Conditional toggleActions
             },
           }
         );
@@ -247,7 +252,7 @@ export default function Scene() {
               trigger: panel,
               start: "top center",
               end: "bottom",
-              toggleActions: i === panels.length - 1 ? "play none play reverse" : "play reverse play reverse", // Conditional toggleActions
+              toggleActions: i === panels.length - 1 ? "play none play reverse" : "play none play reverse", // Conditional toggleActions
 
             },
           }
