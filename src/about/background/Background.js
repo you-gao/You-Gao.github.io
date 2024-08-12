@@ -43,7 +43,7 @@ export default function Scene() {
             scrollTrigger: {
               trigger: panel.querySelector("#name"),
               start: "top 70%",
-              toggleActions: "play reverse play reverse",
+              toggleActions: "play none play reverse",
             },
           }
           
@@ -365,7 +365,7 @@ export default function Scene() {
 
       <section class="apanel">
       <div className="middle-top-img" 
-      style={{display: "flex", justifyContent: "center", alignItems: "center", position: "absolute", top: "11%", left: "35%", textAlign: "center", fontSize: "30px", fontWeight: "600", whiteSpace: "nowrap"}}>
+      style={{ justifyContent: "center", alignItems: "center", position: "absolute", top: "11%", left: "35%", textAlign: "center", fontSize: "30px", fontWeight: "600", whiteSpace: "nowrap"}}>
   "Books are a uniquely portable magic."
       </div>      
       <img className="middle-left-rotated-img" style={{height: "40%", transform: "rotate(0deg)", left:"17%"}} src="bookie.jpg" />

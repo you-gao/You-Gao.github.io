@@ -134,3 +134,18 @@
   width: 25%;
   object-fit: fill;
 }
+
+/* Media query for mobile viewports */
+@media (max-width: 768px) {
+  .middle-top-img,
+  .middle-left-rotated-img,
+  .middle-right-rotated-img {
+    display: none;
+  }
+  .middle-bottom-img {
+    top: 60%;
+    left: 10%;
+    height: 30%;
+    width: 80%;
+  }
+}
