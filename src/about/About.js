@@ -8,7 +8,7 @@ import './About.css';
 function About() {
     const [isLoaded, setIsLoaded] = useState(false);
     const loadingBarRef = useRef(null);
-    const timeoutDuration = window.innerWidth < 800 ? 6000 : 500;
+    const timeoutDuration = window.innerWidth < 800 ? 1000 : 500;
 
     useEffect(() => {
         loadingBarRef.current.continuousStart();
@@ -32,8 +32,8 @@ function About() {
     return (
         <div className="About">
             <LoadingBar color="#1f1f1f" ref={loadingBarRef} />
-            <Navbar/>
-            <Background />
+            <Navbar visible_var={isLoaded ? 'visible' : 'hidden'}/>
+            <Background visible_var={isLoaded ? 'visible' : 'hidden'}/>
         </div>
     );
 }

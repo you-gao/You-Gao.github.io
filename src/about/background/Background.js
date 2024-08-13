@@ -5,9 +5,11 @@ import "./Background.css";
 import React from "react";
 gsap.registerPlugin(ScrollTrigger);
 
-export default function Scene() {
+export default function Scene(visible_var) {
   const component = useRef();
   const slider = useRef();
+  const visible_str = visible_var.visible_var;
+  console.log(visible_str);
 
   const initializeAnimations = () => {
     ScrollTrigger.getAll().forEach(trigger => trigger.kill());
@@ -287,7 +289,7 @@ export default function Scene() {
 }, []);
 
   return (
-    <div>
+    <div style={{visibility: visible_str}}>
       
       
       <section id="x" class="apanel">

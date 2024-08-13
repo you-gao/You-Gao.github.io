@@ -2,9 +2,10 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 
-const Navbar = () => {
+const Navbar = (visible_var) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-
+  const visible_str = visible_var.visible_var;
+  console.log(visible_str);
   const toggleMobileMenu = () => {
       setIsMobileMenuOpen(!isMobileMenuOpen);
       // add [] around the menu text
@@ -120,7 +121,7 @@ const Navbar = () => {
     </nav>
 
     {/* Second Navbar */}
-    <nav className="mobile-navbar">
+    <nav className="mobile-navbar" style={{visibility: visible_str}}>
         <div className="mobile-logo">
             <Link to="/">You Gao</Link>
         </div>
