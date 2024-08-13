@@ -208,14 +208,14 @@ return (
             <td className="table-cell" style={{ textAlign: 'right' }}>
                  <div ><h1 ref={headingRef} style={{textAlign: 'right'}}>hi i'm you.</h1></div>
                  <div ref={mottoRef} style={{marginTop:  '20px'}}>
-                 <h2 className="dynamic-margin-head" style={{color: "grey", fontSize: "20px"}}>my work philosophy:</h2>
+                 <h2 className="dynamic-margin-head" style={{color: "grey"}}>my work philosophy:</h2>
                  <h1 style={{textAlign: 'right', marginTop: '-20px'}}>minimal, sustainable,</h1>
                  <h1 style={{textAlign: 'right', marginTop:  '-20px'}}>pragmatic & effective</h1>
                  </div>
 
 
                 <div ref={likesRef}>
-                <h2 style={{color: "grey", fontSize: "20px"}}>i'm dedicated to:</h2>
+                <h2 style={{color: "grey"}}>i'm dedicated to:</h2>
                 <ul style={{marginTop:  '-18px'}}>
                     <li><h1 style={{margin: '0', marginTop: '-5px'}}>making cool things</h1></li>
                     <li><h1 style={{margin: '0', marginTop: '-5px'}}>learning new stuff</h1></li>
@@ -224,7 +224,7 @@ return (
                 </div>
 
                 <div ref={bottomRef}>
-                <h2 className="dynamic-margin" style={{textAlign: 'right', color: "grey", fontSize: "20px"}}>stay connected!</h2>
+                <h2 className="dynamic-margin" style={{textAlign: 'right', color: "grey"}}>stay connected!</h2>
                 <div style={{display: 'flex', justifyContent: 'right'}}>
                     <a href="https://www.linkedin.com/in/gao-you/" target="_blank" rel="noreferrer">
                     <img ref={image1Ref} style={{height: '65px', width: '65px', margin: '0 10px'}} src="linked_logo.png" alt="Image 1"/>
