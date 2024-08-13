@@ -1,3 +1,11 @@
+.custom-h2 {
+  display: block;
+  font-size: 1.5em;
+  color: grey;
+  font-weight: bold;
+  unicode-bidi: isolate;
+}
+
 .navbar-container {
   top: 0;
   z-index: 1000;
@@ -6,7 +14,6 @@
   pointer-events: all;
   width: 100%;
   }
-  
 
 .navbar {
   display: flex;

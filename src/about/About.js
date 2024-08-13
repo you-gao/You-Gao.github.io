@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import Navbar from './lnavbar/Navbar';
+import LNavbar from './lnavbar/Navbar';
 import Background from './background/Background';
 import LoadingBar from 'react-top-loading-bar';
 import { useRef } from 'react';
@@ -32,7 +32,7 @@ function About() {
     return (
         <div className="About">
             <LoadingBar color="#1f1f1f" ref={loadingBarRef} />
-            <Navbar visible_var={isLoaded ? 'visible' : 'hidden'}/>
+            <LNavbar visible_var={isLoaded ? 'visible' : 'hidden'}/>
             <Background visible_var={isLoaded ? 'visible' : 'hidden'}/>
         </div>
     );

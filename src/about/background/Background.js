@@ -91,7 +91,7 @@ export default function Scene(visible_var) {
                   trigger: h2,
                   start: "top bottom",
                   end: "bottom top",
-                  toggleActions: "play reverse play reverse",
+                  toggleActions: "play none play reverse",
                 },
               }
             );
@@ -136,7 +136,7 @@ export default function Scene(visible_var) {
                 scrollTrigger: {
                   trigger: li,
                   start: "top 70%",
-                  toggleActions: "play reverse play reverse",
+                  toggleActions: "play none play reverse",
                 },
               }
             );
