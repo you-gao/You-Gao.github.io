@@ -23,12 +23,18 @@
 }
 
 .table-cell h1 {
-    font-size: 24px;
+    font-size: 2rem;
     font-weight: bold;
     color: black;
     text-align: right;
 }
 
+.table-cell h2 {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: grey;
+  text-align: right;
+}
 
 .table-cell p {
   font-size: 20px;
