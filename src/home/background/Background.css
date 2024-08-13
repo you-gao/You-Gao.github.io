@@ -7,7 +7,7 @@
 }
 
 .table-container {
-    width: 90%;
+    width: 93%;
     height: 100vh; 
     margin: 0 auto;
     margin-left: auto;
@@ -24,7 +24,7 @@
 }
 
 .table-cell h1 {
-    font-size: 30px;
+    font-size: 24px;
     font-weight: bold;
     color: black;
     text-align: right;
