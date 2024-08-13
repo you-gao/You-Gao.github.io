@@ -1,142 +1,133 @@
-/* Add this to your CSS file */
-.custom-h2 {
-  display: block;
-  font-size: 1.5em;
-  color: grey;
-  font-weight: bold;
-  unicode-bidi: isolate;
+.navbar-container {
+  top: 0;
+  z-index: 1000;
+  position: fixed;
+  justify-content: center;
+  pointer-events: all;
+  width: 100%;
+  }
+  
+
+.navbar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: sticky;
+  width: 100%;
+  margin-top: 5px;
+  top: 0;
+  left: 0;
+  padding: 1rem;
+  background: transparent;
+  transition: opacity 1s ease-out;
+}
+    
+.navbar.fade-out {
+  opacity: 0;
+}
+    
+.navbar-logo {
+  margin-right: 1.5rem; 
+  margin-left: 1.5rem;
+  margin-top: 10px;
+}
+    
+.navbar-logo a {
+  color: #000;
+  text-decoration: none;
+  font-size: 2.5rem;
+  line-height: 0;
+  display: inline-block;
+  font-family: 'Raleway', sans-serif;
+  font-weight: 750;
 }
 
+.navbar-links {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 1rem;
+  align-self: flex-end;
+}
 
-.navbar-container {
-    top: 0;
-    z-index: 1000;
-    position: fixed;
-    justify-content: center;
-    pointer-events: all;
-    width: 100%;
-  }
+.navbar-links div {
+  margin: 0 0.5rem;
+}
+
+.navbar-links a {
+  color: #000;
+  text-decoration: none;
+  font-size: 2rem;
+  font-weight: 500;
+}
+
+.mobile-logo {
+  margin-right: 2rem; 
+  margin-top: 10px;
+}
+
+.mobile-logo a {
+  color: #000;
+  text-decoration: none;
+  font-size: 2rem;
+  line-height: 0;
+  display: inline-block;
+  font-family: 'Raleway', sans-serif;
+  font-weight: 750;
+  padding: 0.5rem;
+}
+
+.mobile-links div {
+  margin: 0 0.5rem; 
+}
+
+.mobile-menu-container {
+  position: relative;
+  display: contents;
+}
+
+.mobile-menu {
+  background: none;
+  border: none;
+  color: inherit; /* Or specify a color, e.g., #000 */
+  padding: 0; /* Remove default padding */
+  margin: 0; /* Remove default margin */
+  cursor: pointer; /* Change cursor to pointer */
+  font-size: 18px; /* Or specify a font size */
+}
+
+.mobile-links {
+  position: absolute;
+  justify-content: center;
+  display: flex;
+  top: 100%;
+  left: 0;
+  background-color: white; /* Adjust as needed */
+  border: 5px outset white; /* Adjust as needed */
+  width: 100%; /* Adjust as needed */
+  padding: .4rem; /* Adjust as needed */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Optional for better visibility */
+  box-sizing: border-box; /* Include border in the element's total width */
+}
+
+.mobile-links a {
+  color: #000;
+  text-decoration: none;
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.mobile-navbar {
+  display: none;
+}
+
+iframe[style*="z-index: 2147483647"] {
+  z-index: 1 !important; /* Lower the z-index */
+  /* Or hide the iframe */
+  display: none !important;
+}
   
-  
-  .navbar {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      position: sticky;
-      width: 100%;
-      margin-top: 5px;
-      top: 0;
-      left: 0;
-      padding: 1rem;
-      background: transparent;
-      transition: opacity 1s ease-out;
-    }
-    
-    .navbar.fade-out {
-      opacity: 0;
-    }
-    
-    .navbar-logo {
-      margin-right: 1.5rem; 
-      margin-left: 1.5rem;
-      margin-top: 10px;
-    }
-    
-    .navbar-logo a {
-      color: #000;
-      text-decoration: none;
-      font-size: 2.5rem;
-      line-height: 0;
-      display: inline-block;
-      font-family: 'Raleway', sans-serif;
-      font-weight: 750;
-    }
 
-    .mobile-logo {
-      margin-right: 2rem; 
-      margin-top: 10px;
-    }
-    
-    .mobile-logo a {
-      color: #000;
-      text-decoration: none;
-      font-size: 2rem;
-      line-height: 0;
-      display: inline-block;
-      font-family: 'Raleway', sans-serif;
-      font-weight: 750;
-      padding: 0.5rem;
-    }
-    
-    .navbar-links {
-      display: flex;
-      justify-content: center; /* Center the links horizontally */
-      align-items: flex-end; /* Align the links to the bottom of the navbar */
-      gap: 1rem; /* Adjust the gap between links as needed */
-      align-self: flex-end; /* Align the links to the bottom of the navbar logo */
-    }
-    
-    .navbar-links div {
-      margin: 0 0.5rem; /* Adjust the margin between links as needed */
-    }
-    
-    .navbar-links a {
-      color: #000;
-      text-decoration: none;
-      font-size: 2rem;
-      font-weight: 500;
-    }
-
-
-    .mobile-links div {
-      margin: 0 0.5rem; /* Adjust the margin between links as needed */
-    }
-    
-    .mobile-menu-container {
-      position: relative;
-      display: contents;
-    }
-
-    .mobile-menu {
-      background: none;
-      border: none;
-      color: inherit; /* Or specify a color, e.g., #000 */
-      padding: 0; /* Remove default padding */
-      margin: 0; /* Remove default margin */
-      cursor: pointer; /* Change cursor to pointer */
-      font-size: 18px; /* Or specify a font size */
-    }
-
-    .mobile-links {
-      position: absolute;
-      justify-content: center;
-      display: flex;
-      top: 100%;
-      left: 0;
-      background-color: white; /* Adjust as needed */
-      border: 5px outset white; /* Adjust as needed */
-      width: 100%; /* Adjust as needed */
-      padding: .4rem; /* Adjust as needed */
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Optional for better visibility */
-      box-sizing: border-box; /* Include border in the element's total width */
-    }
-
-    .mobile-links a {
-      color: #000;
-      text-decoration: none;
-      font-size: 1.25rem;
-      font-weight: 500;
-    }
-    iframe[style*="z-index: 2147483647"] {
-      z-index: 1 !important; /* Lower the z-index */
-      /* Or hide the iframe */
-      display: none !important;
-  }
-  
-  .mobile-navbar {
-    display: none;
-  }
-/* Media query for mobile viewports */
 @media (max-width: 768px) {
   .mobile-navbar {
       display: flex;

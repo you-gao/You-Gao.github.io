@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { HashRouter, Route, Routes } from 'react-router-dom';
+import React from 'react';
+import {Route, Routes } from 'react-router-dom';
 import Home from './home/Home';
 import About from './about/About';
 import Work from './work/Work';

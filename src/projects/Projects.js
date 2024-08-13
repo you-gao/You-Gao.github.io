@@ -5,7 +5,7 @@ import './Projects.css';
 import LoadingBar from 'react-top-loading-bar';
 import { useRef } from 'react';
 
-function About() {
+function Project() {
     const [isLoaded, setIsLoaded] = useState(false);
     const loadingBarRef = useRef(null);
 
@@ -42,4 +42,4 @@ function About() {
     );
 }
 
-export default About;
+export default Project;

@@ -3,7 +3,7 @@ import Navbar from './lnavbar/Navbar';
 import Background from './background/Background';
 import LoadingBar from 'react-top-loading-bar';
 
-const About = () => {
+const Work = () => {
     const [isLoaded, setIsLoaded] = useState(false);
     const loadingBarRef = useRef(null);
 
@@ -39,4 +39,4 @@ const About = () => {
     );
 }
 
-export default About;
+export default Work;
