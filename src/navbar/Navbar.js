@@ -1,8 +1,22 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 
 const Navbar = () => {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  const toggleMobileMenu = () => {
+      setIsMobileMenuOpen(!isMobileMenuOpen);
+      // add [] around the menu text
+      const menu = document.querySelector('.mobile-menu span');
+      if (menu) {
+        if (isMobileMenuOpen) {
+          menu.textContent = 'menu';
+        } else {
+          menu.textContent = '[menu]';
+        }
+      }
+  };
   useEffect(() => {
     const navbar = document.querySelector('.navbar');
     const navbar_container = document.querySelector('.navbar-container');
@@ -21,24 +35,25 @@ const Navbar = () => {
         gsap.fromTo(navbar, { opacity: 0 }, { opacity: 1, duration: .5 });
         isFadedOut = false;
         clearInterval(interval);
-        interval = setInterval(fadeOut, 1000);
+        interval = setInterval(fadeOut, 4000);
       }
     };
 
-    interval = setInterval(fadeOut, 1000);
+    // Call fadeIn on component mount
+    fadeIn();
+
+    interval = setInterval(fadeOut, 4000);
 
     if (navbar) {
       navbar.addEventListener('mouseover', fadeIn);
     }
 
-    
     const links = document.querySelectorAll('.navbar-links div');
 
     const addBrackets = (event) => {
       const div = event.target;
       const textNode = div.firstChild;
       if (textNode && textNode.nodeType === Node.TEXT_NODE) {
-        if (textNode.textContent.includes("About")) return;
         textNode.textContent = `[${textNode.textContent}]`;
         console.log(textNode.textContent);
         div.style.color = 'grey';
@@ -49,7 +64,6 @@ const Navbar = () => {
       const div = event.target;
       const textNode = div.firstChild;
       if (textNode && textNode.nodeType === Node.TEXT_NODE) {
-        if (textNode.textContent.includes("About")) return;
         textNode.textContent = textNode.textContent.replace(/^\[|\]$/g, '');
         console.log(textNode.textContent);
         div.style.color = 'black';
@@ -63,14 +77,16 @@ const Navbar = () => {
       });
     }
 
-    const handleResize = debounce(() => {
+    const handleResize = () => {
+      // Clean up any previous settings
+      clearInterval(interval);
+    
       if (navbar) {
         gsap.set(navbar, { opacity: 1});
         isFadedOut = false;
         fadeIn();  // Reinitialize the fadeIn behavior
       }
-    }, 100);
-    
+    };
     
     window.addEventListener('resize', handleResize);
     
@@ -86,30 +102,43 @@ const Navbar = () => {
     };
   }, []);
 
-  const debounce = (func, wait) => {
-    let timeout;
-    return (...args) => {
-      clearTimeout(timeout);
-      timeout = setTimeout(() => func.apply(this, args), wait);
-    };
-  };
-
   return (
-    <div className="navbar-container">
-        <nav className="navbar" style={{opacity:'0'}}>
-            <div className="navbar-links">
-                <div><Link to="/work">Work</Link></div>
-                <div><Link to="/projects">Projects</Link></div>
-            </div>
-            <div className="navbar-logo">
-                <Link to="/">You Gao</Link>
-            </div>
-            <div className="navbar-links">
-                <div><Link to="/about">[About Me]</Link></div>
-                <div><a href="https://blog.yougao.dev/" target="_blank">To Blog</a></div>
-            </div>
-        </nav>
-    </div>
+<div className="navbar-container">
+    {/* First Navbar */}
+    <nav className="navbar" style={{opacity:'0'}}>
+        <div className="navbar-links">
+            <div><Link to="/work">Work</Link></div>
+            <div><Link to="/projects">Projects</Link></div>
+        </div>
+        <div className="navbar-logo">
+            <Link to="/">You Gao</Link>
+        </div>
+        <div className="navbar-links">
+            <div><Link to="/about">About Me</Link></div>
+            <div><a href="https://blog.yougao.dev/" target="_blank">To Blog</a></div>
+        </div>
+    </nav>
+
+    {/* Second Navbar */}
+    <nav className="mobile-navbar">
+        <div className="mobile-logo">
+            <Link to="/">You Gao</Link>
+        </div>
+        <div className="mobile-menu-container">
+        <button className="mobile-menu" onClick={toggleMobileMenu}>
+          <span className="custom-h2" style={{ margin: 0 }}>menu</span>
+        </button>
+        {isMobileMenuOpen && (
+          <div className="mobile-links">
+            <div><Link to="/work">Work</Link></div>
+            <div><Link to="/projects">Projects</Link></div>
+            <div><Link to="/about">About Me</Link></div>
+            <div><a href="https://blog.yougao.dev/" target="_blank">To Blog</a></div>
+          </div>
+        )}
+      </div>
+      </nav>
+</div>
 );
 };
 

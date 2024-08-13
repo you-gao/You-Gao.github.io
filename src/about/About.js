@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import Navbar from './navbar/Navbar';
+import Navbar from '../navbar/Navbar';
 import Background from './background/Background';
 import LoadingBar from 'react-top-loading-bar';
 import { useRef } from 'react';
@@ -8,6 +8,7 @@ import './About.css';
 function About() {
     const [isLoaded, setIsLoaded] = useState(false);
     const loadingBarRef = useRef(null);
+    const timeoutDuration = window.innerWidth < 800 ? 6000 : 500;
 
     useEffect(() => {
         loadingBarRef.current.continuousStart();
@@ -22,7 +23,7 @@ function About() {
 
         setTimeout(() => {
             handleLoad();
-        }, 500);
+        }, timeoutDuration);
 
         return () => {
         };
@@ -30,14 +31,9 @@ function About() {
 
     return (
         <div className="About">
-            {isLoaded ? (
-                <>
-                    <Navbar />
-                    <Background />
-                </>
-            ) : (
-                <LoadingBar color="#1f1f1f" ref={loadingBarRef}/>
-            )}
+            <LoadingBar color="#1f1f1f" ref={loadingBarRef} />
+            <Navbar/>
+            <Background />
         </div>
     );
 }

@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import Loading from './loading/Loading';
-import Navbar from './navbar/Navbar';
+import Navbar from '../navbar/Navbar';
 import Background from './background/Background';
 import './Home.css'; 
 import LoadingBar from 'react-top-loading-bar';

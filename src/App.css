@@ -1,4 +1,11 @@
 /* Add this to your CSS file */
+.custom-h2 {
+  display: block;
+  font-size: 1.5em;
+  color: grey;
+  font-weight: bold;
+  unicode-bidi: isolate;
+}
 
 
 .navbar-container {
@@ -89,15 +96,30 @@
       position: relative;
       display: contents;
     }
-    
+
+    .mobile-menu {
+      background: none;
+      border: none;
+      color: inherit; /* Or specify a color, e.g., #000 */
+      padding: 0; /* Remove default padding */
+      margin: 0; /* Remove default margin */
+      cursor: pointer; /* Change cursor to pointer */
+      font-size: 18px; /* Or specify a font size */
+    }
+
     .mobile-links {
       position: absolute;
+      justify-content: center;
+      display: flex;
       top: 100%;
+      margin-top: .05rem;
       left: 0;
-      background-color: white; /* Adjust as needed */
-      border: 1px solid #ccc; /* Adjust as needed */
+      background-color: transparent; /* Adjust as needed */
+      border: 5px outset white; /* Adjust as needed */
       width: 100%; /* Adjust as needed */
+      padding: .4rem; /* Adjust as needed */
       box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Optional for better visibility */
+      box-sizing: border-box; /* Include border in the element's total width */
     }
 
     .mobile-links a {
@@ -119,11 +141,11 @@
 @media (max-width: 768px) {
   .mobile-navbar {
       display: flex;
-      align-items: center;
+      align-items: flex-end;
       justify-content: space-around;
       position: sticky;
       width: 100%;
-      margin-top: 30px;
+      margin-top: 20px;
       top: 0;
       left: 0;
       background: transparent;
