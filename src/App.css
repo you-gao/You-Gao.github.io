@@ -112,9 +112,8 @@
       justify-content: center;
       display: flex;
       top: 100%;
-      margin-top: .05rem;
       left: 0;
-      background-color: transparent; /* Adjust as needed */
+      background-color: white; /* Adjust as needed */
       border: 5px outset white; /* Adjust as needed */
       width: 100%; /* Adjust as needed */
       padding: .4rem; /* Adjust as needed */
@@ -148,7 +147,7 @@
       margin-top: 20px;
       top: 0;
       left: 0;
-      background: transparent;
+      background: white;
       transition: opacity 1s ease-out;
   }
   .mobile-logo {
@@ -175,5 +174,8 @@
 
   .navbar-links a {
       font-size: 1rem;
+  }
+  .navbar-container {
+    background: white;
   }
 }

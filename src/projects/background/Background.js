@@ -9,7 +9,8 @@ gsap.registerPlugin(ScrollTrigger);
 export default function Scene() {
   const component = useRef();
   const slider = useRef();
-
+  const pix = window.innerWidth <= 600 ? 1 : 150;
+  
 const initializeAnimations = () => {
   ScrollTrigger.getAll().forEach(trigger => trigger.kill());
   let ctx = gsap.context(() => {
@@ -46,8 +47,8 @@ const initializeAnimations = () => {
                 scrollTrigger: {
                     trigger: panel, // Use the panel as the trigger
                     scrub: 1,
-                    start: `${(window.innerWidth * i + i * 150)}px`,
-                    end: `${(window.innerWidth * i + i * 150)}px`,
+                    start: `${(window.innerWidth * i + i * pix)}px`,
+                    end: `${(window.innerWidth * i + i * pix)}px`,
                     onEnter: () => console.log("ScrollTrigger entered"), // Log when the trigger is entered
                 },
             }
@@ -66,8 +67,8 @@ const initializeAnimations = () => {
                 scrollTrigger: {
                     trigger: panel,
                     scrub: 1,
-                    start: `${(window.innerWidth * i + i * 150)}px`,
-                    end: `${(window.innerWidth * i + i * 150)}px`,
+                    start: `${(window.innerWidth * i + i * pix)}px`,
+                    end: `${(window.innerWidth * i + i * pix)}px`,
                 },
             }
         );
@@ -81,8 +82,8 @@ const initializeAnimations = () => {
                 scrollTrigger: {
                     trigger: panel,
                     scrub: 1,
-                    start: `${(window.innerWidth * i + i * 150)}px`,
-                    end: `${(window.innerWidth * i + i * 150)}px`,
+                    start: `${(window.innerWidth * i + i * pix)}px`,
+                    end: `${(window.innerWidth * i + i * pix)}px`,
                 },
             }
         );
@@ -96,8 +97,8 @@ const initializeAnimations = () => {
                 scrollTrigger: {
                     trigger: panel,
                     scrub: 1,
-                    start: `${(window.innerWidth * i + i * 150)}px`,
-                    end: `${(window.innerWidth * i + i * 150)}px`,
+                    start: `${(window.innerWidth * i + i * pix)}px`,
+                    end: `${(window.innerWidth * i + i * pix)}px`,
                 },
             }
         );
@@ -241,7 +242,7 @@ const initializeAnimations = () => {
               <a href="https://blog.yougao.dev/">
               <h1>Personal Blog</h1>
               </a>
-              <h2>Jekyll, HTML/CSS/JS</h2>
+              <h2>Jekyll, HTML/CSS/JS</h2> 
               <p className="">My personal blog where I share my thoughts on various topics.</p>
               <img src="/blog.png"/>
             </div>

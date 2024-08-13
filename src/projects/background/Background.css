@@ -122,3 +122,40 @@
     font-weight: bold;
     animation: idleX 1.5s infinite;
 }
+
+@media (max-width: 768px) {
+  .project-container h1 {
+    font-size: 1.5rem;
+  }
+
+  .project-container h2 {
+    font-size: 1rem;
+  }
+
+  .project-container p {
+    font-size: 1rem;
+  }
+
+  .project-container img {
+    width: 100%;
+    height: auto;
+  }
+
+  .project-container {
+    justify-content: flex-start;
+    margin-top: 50%;
+  }
+
+  .project-container ul {
+    text-align: left;
+    align-items: left;
+    margin-top: 5px;
+    line-height: 1.5;
+  }
+  .project-container li {
+    text-align: left;
+    align-items: left;
+    font-size: .8rem;
+
+  }
+}

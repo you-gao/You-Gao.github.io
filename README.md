@@ -5,6 +5,7 @@ This project was bootstrapped with [Create React App](https://github.com/faceboo
 ## To-Do:
 * Mobile Responsiveness
 * Work Decor
+* Font Resizing and Viewport
 
 ## Bugs:
 * 110% Zoom Breaks Last Project Panel (idk)

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import Navbar from '../navbar/Navbar';
+import Navbar from './navbar/Navbar';
 import Background from './background/Background';
 import LoadingBar from 'react-top-loading-bar';
 import { useRef } from 'react';
