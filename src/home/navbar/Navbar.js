@@ -1,8 +1,13 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 
 const Navbar = () => {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  const toggleMobileMenu = () => {
+      setIsMobileMenuOpen(!isMobileMenuOpen);
+  };
   useEffect(() => {
     const navbar = document.querySelector('.navbar');
     const navbar_container = document.querySelector('.navbar-container');
@@ -89,21 +94,40 @@ const Navbar = () => {
   }, []);
 
   return (
-    <div className="navbar-container">
-        <nav className="navbar" style={{opacity:'0'}}>
-            <div className="navbar-links">
-                <div><Link to="/work">Work</Link></div>
-                <div><Link to="/projects">Projects</Link></div>
-            </div>
-            <div className="navbar-logo">
-                <Link to="/">You Gao</Link>
-            </div>
-            <div className="navbar-links">
-                <div><Link to="/about">About Me</Link></div>
-                <div><a href="https://blog.yougao.dev/" target="_blank">To Blog</a></div>
-            </div>
-        </nav>
-    </div>
+<div className="navbar-container">
+    {/* First Navbar */}
+    <nav className="navbar" style={{opacity:'0'}}>
+        <div className="navbar-links">
+            <div><Link to="/work">Work</Link></div>
+            <div><Link to="/projects">Projects</Link></div>
+        </div>
+        <div className="navbar-logo">
+            <Link to="/">You Gao</Link>
+        </div>
+        <div className="navbar-links">
+            <div><Link to="/about">About Me</Link></div>
+            <div><a href="https://blog.yougao.dev/" target="_blank">To Blog</a></div>
+        </div>
+    </nav>
+
+    {/* Second Navbar */}
+    <nav className="mobile-navbar">
+        <div className="mobile-logo">
+            <Link to="/">You Gao</Link>
+        </div>
+        <div className="mobile-menu-container">
+        <button className="mobile-menu" onClick={toggleMobileMenu}>Menu</button>
+        {isMobileMenuOpen && (
+          <div className="mobile-links">
+            <div><Link to="/work">Work</Link></div>
+            <div><Link to="/projects">Projects</Link></div>
+            <div><Link to="/about">About Me</Link></div>
+            <div><a href="https://blog.yougao.dev/" target="_blank">To Blog</a></div>
+          </div>
+        )}
+      </div>
+      </nav>
+</div>
 );
 };
 

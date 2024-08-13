@@ -44,6 +44,22 @@
       font-family: 'Raleway', sans-serif;
       font-weight: 750;
     }
+
+    .mobile-logo {
+      margin-right: 2rem; 
+      margin-top: 10px;
+    }
+    
+    .mobile-logo a {
+      color: #000;
+      text-decoration: none;
+      font-size: 2rem;
+      line-height: 0;
+      display: inline-block;
+      font-family: 'Raleway', sans-serif;
+      font-weight: 750;
+      padding: 0.5rem;
+    }
     
     .navbar-links {
       display: flex;
@@ -64,18 +80,60 @@
       font-weight: 500;
     }
 
+
+    .mobile-links div {
+      margin: 0 0.5rem; /* Adjust the margin between links as needed */
+    }
+    
+    .mobile-menu-container {
+      position: relative;
+      display: contents;
+    }
+    
+    .mobile-links {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background-color: white; /* Adjust as needed */
+      border: 1px solid #ccc; /* Adjust as needed */
+      width: 100%; /* Adjust as needed */
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Optional for better visibility */
+    }
+
+    .mobile-links a {
+      color: #000;
+      text-decoration: none;
+      font-size: 1.25rem;
+      font-weight: 500;
+    }
     iframe[style*="z-index: 2147483647"] {
       z-index: 1 !important; /* Lower the z-index */
       /* Or hide the iframe */
       display: none !important;
   }
   
+  .mobile-navbar {
+    display: none;
+  }
 /* Media query for mobile viewports */
 @media (max-width: 768px) {
+  .mobile-navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      position: sticky;
+      width: 100%;
+      margin-top: 30px;
+      top: 0;
+      left: 0;
+      background: transparent;
+      transition: opacity 1s ease-out;
+  }
+  .mobile-logo {
+      margin-right: 3rem;
+  }
   .navbar {
-      flex-direction: column;
-      align-items: flex-start;
-      padding: 0.5rem;
+      display: none;
   }
 
   .navbar-logo {
@@ -84,16 +142,16 @@
   }
 
   .navbar-logo a {
-      font-size: 2rem;
+      font-size: 1.25rem;
   }
 
   .navbar-links {
       flex-direction: column;
       align-items: flex-start;
-      gap: 0.5rem;
+      gap: 0.25rem;
   }
 
   .navbar-links a {
-      font-size: 1.5rem;
+      font-size: 1rem;
   }
 }

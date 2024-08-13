@@ -238,7 +238,7 @@ return (
                 </div>
                 </div>
             </td>
-            <td className="table-cell">
+            <td className="table-cell hide-on-small">
                 <canvas ref={canvasRef} />
                 <h1 style={{textAlign: 'center'}} ref={sphereRef}>gaze into the sphere.</h1>
             </td>
