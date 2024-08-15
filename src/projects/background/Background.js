@@ -219,7 +219,6 @@ const initializeAnimations = () => {
   return () => {
     window.removeEventListener('resize', handleResize);
     ScrollTrigger.getAll().forEach(trigger => trigger.kill());
-    window.scrollTo(0, 0);
   };
 }, []);
 
