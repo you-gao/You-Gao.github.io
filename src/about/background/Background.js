@@ -300,18 +300,25 @@ export default function Scene(visible_var) {
     const handleResize = () => {
       initializeAnimations();
     };
+    const mediaQuery = window.matchMedia('(min-width: 768px)'); // Adjust the width as per your mobile breakpoint
 
-    window.addEventListener('resize', handleResize);
+    if (!mediaQuery.matches) {
+      window.addEventListener('resize', handleResize);
+    }
+
     window.onbeforeunload = function () {
       window.scrollTo(0, 0);
     }
+    
     window.addEventListener('load', function() {
       ScrollTrigger.refresh();
     });
 
   return () => {
     document.querySelectorAll('.apanel').forEach(panel => panel.remove());
-    window.removeEventListener('resize', handleResize);
+    if (!mediaQuery.matches) {
+      window.removeEventListener('resize', handleResize);
+    }
     ScrollTrigger.getAll().forEach(trigger => trigger.kill());
     window.scrollTo(0, 0);
   };

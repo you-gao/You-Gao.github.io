@@ -183,7 +183,9 @@ const initializeAnimations = () => {
       initializeAnimations();
     };
 
-    window.addEventListener('resize', handleResize);
+    if (!mediaQuery.matches) {
+      window.addEventListener('resize', handleResize);
+    }
 
     window.addEventListener('load', function() {
         window.scrollTo(0, 0);
@@ -219,7 +221,9 @@ const initializeAnimations = () => {
     fetchCommits();
 
   return () => {
-    window.removeEventListener('resize', handleResize);
+    if (!mediaQuery.matches) {
+      window.removeEventListener('resize', handleResize);
+    }
     ScrollTrigger.getAll().forEach(trigger => trigger.kill());
   };
 }, []);
