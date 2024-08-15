@@ -15,11 +15,14 @@ export default function Scene(visible_var) {
     ScrollTrigger.getAll().forEach(trigger => trigger.kill());
     const panel_length = document.querySelectorAll('.apanel').length;
     const panels = document.querySelectorAll('.apanel');
+    const end_percent = window.innerWidth <= 700 ? "+=20%" : "+=100%";
+    console.log(end_percent);
+    console.log(window.innerWidth);
     panels.forEach((panel, i) => {
       ScrollTrigger.create({
         trigger: panel,
         start: "top top", 
-        end: "+=100%",
+        end: "end_percent",
         pin: true, 
         pinSpacing: true,  
         scrub: 1,
@@ -142,32 +145,57 @@ export default function Scene(visible_var) {
             );
           });
         }
-        else{
-        liElements.forEach((li, i) => {
-          gsap.fromTo(
-            li,
-            {
-              opacity: 0,
-              x: 100 + i * 100,
-            },
-            {
-              opacity: 1,
-              x: 0,
-              duration: 2,
-              delay: 0.2,
-              ease: "power2",
-              scrollTrigger: {
-                trigger: panel,
-                start: "top",
-                end: "center",
-                scrub: true,
-                toggleActions: "play reverse play reverse",
+        else if (window.innerHeight < 800) {
+          liElements.forEach((li, i) => {
+            gsap.fromTo(
+              li,
+              {
+                opacity: 0,
+                x: 100 + i * 100,
               },
-            }
-
-          );
-        });
-      }
+              {
+                opacity: 1,
+                x: 0,
+                duration: 2,
+                delay: 0.2,
+                ease: "power2",
+                scrollTrigger: {
+                  trigger: panel,
+                  start: "top-=50 top",
+                  scrub: false,
+                  toggleActions: "play none none none",
+                  markers: true,
+                },
+              }
+  
+            );
+          });
+        } else {
+          liElements.forEach((li, i) => {
+            gsap.fromTo(
+              li,
+              {
+                opacity: 0,
+                x: 100 + i * 100,
+              },
+              {
+                opacity: 1,
+                x: 0,
+                duration: 2,
+                delay: 0.2,
+                ease: "power2",
+                scrollTrigger: {
+                  trigger: panel,
+                  start: "top",
+                  end: endValue,
+                  scrub: true,
+                  toggleActions: "play reverse play reverse",
+                },
+              }
+  
+            );
+          });
+        }
         });
 
         // for each panel get the class middle-top-img and add a fade from top
@@ -284,7 +312,7 @@ export default function Scene(visible_var) {
     document.querySelectorAll('.apanel').forEach(panel => panel.remove());
     window.removeEventListener('resize', handleResize);
     ScrollTrigger.getAll().forEach(trigger => trigger.kill());
-    window.scrollTo(0, 0);
+    // window.scrollTo(0, 0);
   };
 }, []);
 
