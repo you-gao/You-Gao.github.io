@@ -122,6 +122,7 @@ export default function Scene(visible_var) {
 
         // -- list animations --
         const liElements = panel.querySelectorAll(".under-center li");
+        const endValue = window.innerWidth <= 700 ? "" : "+=100%";
         if (i === 0) {
           liElements.forEach((li, i) => {
             gsap.fromTo(
@@ -146,6 +147,7 @@ export default function Scene(visible_var) {
           });
         }
         else if (window.innerHeight < 800) {
+          console.log("small screen");
           liElements.forEach((li, i) => {
             gsap.fromTo(
               li,
@@ -164,7 +166,6 @@ export default function Scene(visible_var) {
                   start: "top-=50 top",
                   scrub: false,
                   toggleActions: "play none none none",
-                  markers: true,
                 },
               }
   
@@ -187,7 +188,7 @@ export default function Scene(visible_var) {
                 scrollTrigger: {
                   trigger: panel,
                   start: "top",
-                  end: endValue,
+                  end: "center",
                   scrub: true,
                   toggleActions: "play reverse play reverse",
                 },
@@ -312,7 +313,7 @@ export default function Scene(visible_var) {
     document.querySelectorAll('.apanel').forEach(panel => panel.remove());
     window.removeEventListener('resize', handleResize);
     ScrollTrigger.getAll().forEach(trigger => trigger.kill());
-    // window.scrollTo(0, 0);
+    window.scrollTo(0, 0);
   };
 }, []);
 

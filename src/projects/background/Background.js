@@ -9,8 +9,10 @@ gsap.registerPlugin(ScrollTrigger);
 export default function Scene() {
   const component = useRef();
   const slider = useRef();
-  const pix = window.innerWidth <= 600 ? 1 : 150;
-  
+  const pix = window.innerWidth <= 800 ? 1 : 150;
+  const speed = window.innerWidth <= 800 ? -50 : -200;
+  const enableSnapping = window.innerWidth > 800; // Example condition
+
 const initializeAnimations = () => {
   ScrollTrigger.getAll().forEach(trigger => trigger.kill());
   let ctx = gsap.context(() => {
@@ -24,11 +26,11 @@ const initializeAnimations = () => {
               trigger: slider.current,
               scrub: 1,
               pin: true,
-              snap: {
-                  snapTo: 1 / (panels.length - 1),
-                  duration: { min: 0.1, max: 0.5 }, // Adjust duration for less snappy effect
-                  ease: "power3.inOut" // Adjust easing for smoother snapping
-              },
+              snap: enableSnapping ? {
+                snapTo: 1 / (panels.length - 1),
+                duration: { min: 0.1, max: 0.5 }, // Adjust duration for less snappy effect
+                ease: "power3.inOut" // Adjust easing for smoother snapping
+              } : false,
               start: `top+=0 top`,
               end: () => "+=" + (window.innerWidth * panels.length),
           },
@@ -59,7 +61,7 @@ const initializeAnimations = () => {
         const p = panel.querySelector("p");
 
         gsap.fromTo(h1,
-            { x: -200, opacity: 0 },
+            { x: speed, opacity: 0 },
             {
                 x: 0,
                 opacity: 1,
@@ -74,7 +76,7 @@ const initializeAnimations = () => {
         );
 
         gsap.fromTo(h2,
-            { x: -200, opacity: 0 },
+            { x: speed, opacity: 0 },
             {
                 x: 0,
                 opacity: 1,
@@ -89,7 +91,7 @@ const initializeAnimations = () => {
         );
 
         gsap.fromTo(p,
-            { x: -200, opacity: 0 },
+            { x: speed, opacity: 0 },
             {
                 x: 0,
                 opacity: 1,
@@ -116,7 +118,7 @@ const initializeAnimations = () => {
                 trigger: document.querySelector(".a img"),
                 start: "top bottom",
                 end: "bottom top",
-                toggleActions: "play reverse play reverse",
+                toggleActions: "play none play reverse",
               },
           }
       );
@@ -133,7 +135,7 @@ const initializeAnimations = () => {
                 trigger: document.querySelector(".a h1"),
                 start: "top bottom",
                 end: "bottom top",
-                toggleActions: "play reverse play reverse",
+                toggleActions: "play none play reverse",
               },
 
           }
@@ -149,7 +151,7 @@ const initializeAnimations = () => {
                 trigger: document.querySelector(".a h2"),
                 start: "top bottom",
                 end: "bottom top",
-                toggleActions: "play reverse play reverse",
+                toggleActions: "play none play reverse",
               },
 
           }
@@ -165,7 +167,7 @@ const initializeAnimations = () => {
                 trigger: document.querySelector(".a p"),
                 start: "top bottom",
                 end: "bottom top",
-                toggleActions: "play reverse play reverse",
+                toggleActions: "play none play reverse",
               },
 
           }
