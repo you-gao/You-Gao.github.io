@@ -302,10 +302,9 @@ export default function Scene(visible_var) {
     };
     const mediaQuery = window.matchMedia('(min-width: 768px)'); // Adjust the width as per your mobile breakpoint
 
-    if (!mediaQuery.matches) {
+    if (mediaQuery.matches) {
       window.addEventListener('resize', handleResize);
-    }
-
+      
     window.onbeforeunload = function () {
       window.scrollTo(0, 0);
     }
@@ -313,10 +312,12 @@ export default function Scene(visible_var) {
     window.addEventListener('load', function() {
       ScrollTrigger.refresh();
     });
+    }
+
 
   return () => {
     document.querySelectorAll('.apanel').forEach(panel => panel.remove());
-    if (!mediaQuery.matches) {
+    if (mediaQuery.matches) {
       window.removeEventListener('resize', handleResize);
     }
     ScrollTrigger.getAll().forEach(trigger => trigger.kill());

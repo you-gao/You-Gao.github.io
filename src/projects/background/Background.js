@@ -178,7 +178,7 @@ const initializeAnimations = () => {
 
   useEffect(() => {
     initializeAnimations();
-
+    const mediaQuery = window.matchMedia('(min-width: 768px)'); // Adjust the width as per your mobile breakpoint
     const handleResize = () => {
       initializeAnimations();
     };
@@ -221,7 +221,7 @@ const initializeAnimations = () => {
     fetchCommits();
 
   return () => {
-    if (!mediaQuery.matches) {
+    if (mediaQuery.matches) {
       window.removeEventListener('resize', handleResize);
     }
     ScrollTrigger.getAll().forEach(trigger => trigger.kill());
