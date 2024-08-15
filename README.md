@@ -7,6 +7,10 @@ This project was bootstrapped with [Create React App](https://github.com/faceboo
 * Work Decor
 * Font Resizing and Viewport
 
+## Mobile Complaints:
+* Scrolling is to much for GSAP
+* Projects Page Unusable
+
 ## Bugs:
 * 110% Zoom Breaks Last Project Panel (idk)
 * First Panel Animation in About Me, Desyncs (i need to learn more on css and js)
