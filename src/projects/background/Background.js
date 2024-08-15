@@ -183,7 +183,7 @@ const initializeAnimations = () => {
       initializeAnimations();
     };
 
-    if (!mediaQuery.matches) {
+    if (mediaQuery.matches) {
       window.addEventListener('resize', handleResize);
     }
 
