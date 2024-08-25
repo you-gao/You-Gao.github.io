@@ -223,6 +223,7 @@ const initializeAnimations = () => {
   return () => {
     if (mediaQuery.matches) {
       window.removeEventListener('resize', handleResize);
+      window.scrollTo(0, 0);
     }
     ScrollTrigger.getAll().forEach(trigger => trigger.kill());
   };
