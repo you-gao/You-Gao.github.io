@@ -371,8 +371,8 @@ export default function Scene(visible_var) {
         <div className="under-center">
           <h2 style={{textAlign:"center"}}>Recent Places Went:</h2>
           <ul style={{marginTop: "-25px"}}>
-            <li>Elephant Thai</li>
-            <li>Cantina Bakery</li>
+            <li>Maru</li>
+            <li>Wawas</li>
             <li>Vietnam 1</li>
           </ul>
         </div>
@@ -396,16 +396,16 @@ export default function Scene(visible_var) {
           <h2 style={{textAlign:"center"}}>Favorite Games ATM:</h2>
           <ul style={{marginTop: "-25px"}}>
             <li>Guilty Gear -Strive-</li>
-            <li>Golf with Your Friends</li>
-            <li>Pokemon Emerald</li>
+            <li>Teamfight Tactics</li>
+            <li>Kind Words 2</li>
           </ul>
         </div>
       </section>
 
       <section class="apanel">
       <div className="middle-top-img" 
-      style={{ justifyContent: "center", alignItems: "center", position: "absolute", top: "11%", left: "35%", textAlign: "center", fontSize: "30px", fontWeight: "600", whiteSpace: "nowrap"}}>
-  "Books are a uniquely portable magic."
+      style={{ justifyContent: "left", alignItems: "left", position: "absolute", width: "100%", left: "0", textAlign: "center", fontSize: "30px", fontWeight: "600", whiteSpace: "nowrap"}}>
+  "[                   ] -- insert reflective and deep quote"
       </div>      
       <img className="middle-left-rotated-img" style={{height: "40%", transform: "rotate(0deg)", left:"17%"}} src="bookie.jpg" />
       <img className="middle-right-rotated-img" style={{height: "40%", left:"68%"}} src="luffy.png" />
@@ -446,8 +446,8 @@ export default function Scene(visible_var) {
         <div className="under-center">
           <h2 style={{textAlign:"center"}}>Latest Ponderings:</h2>
           <ul style={{marginTop: "-25px"}}>
-            <li>Environmental Dissonance</li>
-            <li>Layer 8 DDoS and ChatGPT</li>
+            <li>Panpsychism</li>
+            <li>Methodological Problems of Data</li>
             <li>Learning Forwards and Backwards</li>
           </ul>
         </div>
@@ -470,8 +470,8 @@ export default function Scene(visible_var) {
         <div className="under-center">
           <h2 style={{textAlign:"center"}}>Current Interests:</h2>
           <ul style={{marginTop: "-25px"}}>
-            <li>DevOps Theory</li>
-            <li>Computer Graphics</li>
+            <li>DevOps</li>
+            <li>Compilers</li>
             <li>Operating Systems</li>
           </ul>
         </div>
