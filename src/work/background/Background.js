@@ -767,7 +767,8 @@ const Background = () => {
             const greenData = [
                 { color: 0xffff00, position: { x: 0, y: -20, z: 1 }, target: { x: 20, y: 25, z: -100, targetX: -10, targetY: 25, targetZ: -100 } },
                 { color: 0xff0000, position: { x: 0, y: -20, z: -199 }, target: { x: 20, y: 25, z: -300, targetX: -10, targetY: 25, targetZ: -300 } },
-                { color: 0x00ff00, position: { x: 0, y: -20, z: -399 }, target: { x: 20, y: 25, z: -500, targetX: -10, targetY: 25, targetZ: -500 } }
+                { color: 0x00ff00, position: { x: 0, y: -20, z: -399 }, target: { x: 20, y: 25, z: -500, targetX: -10, targetY: 25, targetZ: -500 } },
+                { color: 0x00ff00, position: { x: 0, y: -20, z: -599 }, target: { x: 20, y: 25, z: -700, targetX: 20, targetY: 25, targetZ: -720 } }
             ];
             const upArrowTexture = textureLoader.load('uparrow.png');
             // Create planes and add to the scene

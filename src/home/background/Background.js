@@ -13,6 +13,8 @@ const Background = () => {
     const headingRef = useRef(null);
     const mottoRef = useRef(null);
     const likesRef = useRef(null);
+    const mottoLiRefs = useRef([]);
+    const likesLiRefs = useRef([]);
     const bottomRef = useRef(null);
     const sphereRef = useRef(null);
     const image1Ref = useRef(null);
@@ -25,23 +27,37 @@ const Background = () => {
 
         gsap.fromTo(canvasRef.current, { opacity: 0}, { opacity: 1, duration: 2, delay: .7, ease: 'power2.inOut' });
         gsap.fromTo(headingRef.current, { opacity: 0, y: -100}, { y:0, opacity: 1, duration: 2, delay: 1, ease: 'power2.inOut' });
-        gsap.fromTo(mottoRef.current, { opacity: 0, x: -100}, { x:0, opacity: 1, duration: 2, delay: 1.5, ease: 'power2.inOut' });
-        gsap.fromTo(likesRef.current, { opacity: 0, x: -100}, { x:0, opacity: 1, duration: 2, delay: 2, ease: 'power2.inOut' });
-        gsap.fromTo(bottomRef.current, { opacity: 0, y: 100}, { y:0, opacity: 1, duration: 2, delay: 2.5, ease: 'power2.inOut' });
-        gsap.fromTo(image1Ref.current, { opacity: 0, y: 100}, { y:0, opacity: 1, duration: 2, delay: 3, ease: 'power2.inOut' });
-        gsap.fromTo(image2Ref.current, { opacity: 0, y: 75}, { y:0, opacity: 1, duration: 2, delay: 3.25, ease: 'power2.inOut' });
-        gsap.fromTo(image3Ref.current, { opacity: 0, y: 50}, { y:0, opacity: 1, duration: 2, delay: 3.5, ease: 'power2.inOut' });
-        gsap.fromTo(sphereRef.current, { opacity: 0}, { opacity: 1, duration: 2, delay: 4, ease: 'power2.inOut' });
-        
+        gsap.fromTo(mottoRef.current, { opacity: 0, x: -100}, { x:0, opacity: 1, duration: 1.5, delay: 1.5, ease: 'power2.inOut' });
+        gsap.fromTo(likesRef.current, { opacity: 0, x: -100}, { x:0, opacity: 1, duration: 1.5, delay: 3, ease: 'power2.inOut' });
+        gsap.fromTo(bottomRef.current, { opacity: 0, y: 100}, { y:0, opacity: 1, duration: 2, delay: 5.5, ease: 'power2.inOut' });
+        gsap.fromTo(image1Ref.current, { opacity: 0, y: 100}, { y:0, opacity: 1, duration: 2, delay: 6, ease: 'power2.inOut' });
+        gsap.fromTo(image2Ref.current, { opacity: 0, y: 75}, { y:0, opacity: 1, duration: 2, delay: 6.25, ease: 'power2.inOut' });
+        gsap.fromTo(image3Ref.current, { opacity: 0, y: 50}, { y:0, opacity: 1, duration: 2, delay: 6.5, ease: 'power2.inOut' });
+        gsap.fromTo(sphereRef.current, { opacity: 0}, { opacity: 1, duration: 2, delay: 6.75, ease: 'power2.inOut' });
+
+        mottoLiRefs.current.forEach((li, index) => {
+            gsap.fromTo(li, 
+                { opacity: 0, x: -100}, 
+                { opacity: 1, x:0, duration: 1.5, delay: 2.5 + index * .5 }
+            );
+        });
+
+        likesLiRefs.current.forEach((li, index) => {
+            gsap.fromTo(li, 
+                { opacity: 0, x: -100}, 
+                { opacity: 1, x:0, duration: 1, delay: 4 + index * .5 }
+            );
+        });
+
         gsap.to([sphereRef.current], {
             color: '#ffffff', // Target color
             duration: 1,
-            repeat: 6,
+            repeat: 7,
             yoyo: true,
             ease: 'power2.inOut',
             onComplete: () => {
                 gsap.to([sphereRef.current], {
-                    color: '#000000', // Set back to black
+                    color: '#ffffff', // Set back to black
                     duration: 1,
                     ease: 'power2.inOut'
                 });
@@ -80,7 +96,7 @@ const Background = () => {
             const particles_z = new THREE.Group();
 
             const particlesGeometry = new THREE.SphereGeometry(0.1, 32, 32);
-            const particlesMaterial = new THREE.PointsMaterial({ color: 0x000000, size: 0.02 });
+            const particlesMaterial = new THREE.PointsMaterial({ color: 0x000000, size: 0.03 });
             for (let i = 0; i < 20; i++) {
                 const particle = new THREE.Points(particlesGeometry, particlesMaterial);
                 particle.position.x = Math.sin(i / 20 * Math.PI * 2) * 1.5;
@@ -207,19 +223,29 @@ return (
         <tr > 
             <td className="table-cell" style={{ textAlign: 'right' }}>
                  <div ><h1 ref={headingRef} style={{textAlign: 'right'}}>hi i'm you.</h1></div>
-                 <div ref={mottoRef} style={{marginTop:  '20px'}}>
+                 <div ref={mottoRef}  style={{marginTop:  '20px'}}>
                  <h2 className="dynamic-margin-head" style={{color: "grey"}}>my work philosophy:</h2>
-                 <h1 style={{textAlign: 'right', marginTop: '-20px'}}>minimal, sustainable,</h1>
-                 <h1 style={{textAlign: 'right', marginTop:  '-20px'}}>pragmatic & effective</h1>
+                 <ul style={{marginTop:  '-22px'}}>
+                    <li ref={el => mottoLiRefs.current[0] = el}
+                    ><h1 style={{margin: '0', marginTop: '-5px'}}>minimal, sustainable,</h1></li>
+                    <li ref={el => mottoLiRefs.current[1] = el}
+                    ><h1 style={{margin: '0', marginTop: '-5px'}}>pragmatic & effective</h1></li>
+                </ul>
                  </div>
 
 
                 <div ref={likesRef}>
                 <h2 style={{color: "grey"}}>i'm dedicated to:</h2>
-                <ul style={{marginTop:  '-18px'}}>
-                    <li><h1 style={{margin: '0', marginTop: '-5px'}}>making cool things</h1></li>
-                    <li><h1 style={{margin: '0', marginTop: '-5px'}}>learning new stuff</h1></li>
-                    <li><h1 style={{margin: '0', marginTop: '-5px'}}>helping people</h1></li>
+                <ul style={{marginTop: '-25px'}}>
+                    <li ref={el => likesLiRefs.current[0] = el}>
+                        <h1 style={{margin: '0', marginTop: '-5px'}}>making cool things</h1>
+                    </li>
+                    <li ref={el => likesLiRefs.current[1] = el}>
+                        <h1 style={{margin: '0', marginTop: '-5px'}}>learning new stuff</h1>
+                    </li>
+                    <li ref={el => likesLiRefs.current[2] = el}>
+                        <h1 style={{margin: '0', marginTop: '-5px'}}>helping people</h1>
+                    </li>
                 </ul>
                 </div>
 
