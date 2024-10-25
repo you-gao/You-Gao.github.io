@@ -372,7 +372,7 @@ export default function Scene(visible_var) {
           <h2 style={{textAlign:"center"}}>Recent Places Went:</h2>
           <ul style={{marginTop: "-25px"}}>
             <li>Bulpan Korean BBQ</li>
-            <li>Umma&#39;</li>
+            <li>Umma&#39;s</li>
             <li>Thai Cuisine & Noodle House</li>
           </ul>
         </div>
