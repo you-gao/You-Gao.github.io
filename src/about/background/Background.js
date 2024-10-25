@@ -347,7 +347,7 @@ export default function Scene(visible_var) {
           <h2 style={{textAlign:"center"}}>Relevant Information:</h2>
           <ul style={{marginTop: "-25px"}}>
             <li>CS & GDS Majors</li>
-            <li>Data Science Minor</li>
+            <li>DS Minor</li>
             <li>2 More Years.....</li>
           </ul>
         </div>
@@ -371,9 +371,9 @@ export default function Scene(visible_var) {
         <div className="under-center">
           <h2 style={{textAlign:"center"}}>Recent Places Went:</h2>
           <ul style={{marginTop: "-25px"}}>
-            <li>Maru</li>
-            <li>Wawas</li>
-            <li>Vietnam 1</li>
+            <li>Bulpan Korean BBQ</li>
+            <li>Umma&#39;</li>
+            <li>Thai Cuisine & Noodle House</li>
           </ul>
         </div>
       </section>
@@ -397,16 +397,18 @@ export default function Scene(visible_var) {
           <ul style={{marginTop: "-25px"}}>
             <li>Guilty Gear -Strive-</li>
             <li>Teamfight Tactics</li>
-            <li>Kind Words 2</li>
+            <li>League of Legends...</li>
           </ul>
         </div>
       </section>
 
       <section class="apanel">
+      <a href="https://www.goodreads.com/user/show/183098989-you-gao" target="_blank">
       <div className="middle-top-img" 
       style={{ justifyContent: "left", alignItems: "left", position: "absolute", width: "100%", left: "0", textAlign: "center", fontSize: "30px", fontWeight: "600", whiteSpace: "nowrap"}}>
   "[                   ] -- insert reflective and deep quote"
-      </div>      
+      </div>
+      </a>
       <img className="middle-left-rotated-img" style={{height: "40%", transform: "rotate(0deg)", left:"17%"}} src="bookie.jpg" />
       <img className="middle-right-rotated-img" style={{height: "40%", left:"68%"}} src="luffy.png" />
       <img className="middle-bottom-img" src="reading.png" />
@@ -422,9 +424,9 @@ export default function Scene(visible_var) {
         <div className="under-center">
           <h2 style={{textAlign:"center"}}>Planned Reads:</h2>
           <ul style={{marginTop: "-25px"}}>
-            <li>The Pragmatic Programmer</li>
-            <li>The Idea of Phenomenology</li>
-            <li>Homo Sacer</li>
+            <li>Technics and Civilization</li>
+            <li>Prisms</li>
+            <li>A Humanist Manifesto</li>
           </ul>
         </div>
       </section>
@@ -446,9 +448,9 @@ export default function Scene(visible_var) {
         <div className="under-center">
           <h2 style={{textAlign:"center"}}>Latest Ponderings:</h2>
           <ul style={{marginTop: "-25px"}}>
-            <li>Panpsychism</li>
-            <li>Methodological Problems of Data</li>
-            <li>Learning Forwards and Backwards</li>
+            <li>&quot;Great Minds&quot;</li>
+            <li>Curriculum Tier List</li>
+            <li>Anatomy of a Quote</li>
           </ul>
         </div>
       </section>
