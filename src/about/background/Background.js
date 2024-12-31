@@ -348,7 +348,7 @@ export default function Scene(visible_var) {
           <ul style={{marginTop: "-25px"}}>
             <li>CS & GDS Majors</li>
             <li>DS Minor</li>
-            <li>2 More Years.....</li>
+            <li>1 1/2 More Years.....</li>
           </ul>
         </div>
       </section>
@@ -396,8 +396,8 @@ export default function Scene(visible_var) {
           <h2 style={{textAlign:"center"}}>Favorite Games ATM:</h2>
           <ul style={{marginTop: "-25px"}}>
             <li>Guilty Gear -Strive-</li>
-            <li>Teamfight Tactics</li>
-            <li>League of Legends...</li>
+            <li>Maplestory</li>
+            <li>Roblox</li>
           </ul>
         </div>
       </section>
@@ -425,8 +425,8 @@ export default function Scene(visible_var) {
           <h2 style={{textAlign:"center"}}>Planned Reads:</h2>
           <ul style={{marginTop: "-25px"}}>
             <li>Technics and Civilization</li>
-            <li>Prisms</li>
-            <li>A Humanist Manifesto</li>
+            <li>The Logic of Collective Action</li>
+            <li></li>
           </ul>
         </div>
       </section>
@@ -448,9 +448,9 @@ export default function Scene(visible_var) {
         <div className="under-center">
           <h2 style={{textAlign:"center"}}>Latest Ponderings:</h2>
           <ul style={{marginTop: "-25px"}}>
-            <li>&quot;Great Minds&quot;</li>
-            <li>Curriculum Tier List</li>
-            <li>Anatomy of a Quote</li>
+            <li>Future Studies</li>
+            <li>Amusing Ourselves to Death</li>
+            <li>Digital Privacy</li>
           </ul>
         </div>
       </section>
@@ -472,9 +472,9 @@ export default function Scene(visible_var) {
         <div className="under-center">
           <h2 style={{textAlign:"center"}}>Current Interests:</h2>
           <ul style={{marginTop: "-25px"}}>
-            <li>DevOps</li>
-            <li>Compilers</li>
-            <li>Operating Systems</li>
+            <li>Distributed Systems</li>
+            <li>Kernel Modules</li>
+            <li>Virtualization</li>
           </ul>
         </div>
         
