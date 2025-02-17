@@ -220,12 +220,12 @@ return (
 <div>
     <div>   
     <table className="table-container">
-        <tr > 
+        <tr> 
             <td className="table-cell" style={{ textAlign: 'right' }}>
                  <div ><h1 ref={headingRef} style={{textAlign: 'right'}}>hi i'm you.</h1></div>
                  <div ref={mottoRef}  style={{marginTop:  '20px'}}>
-                 <h2 className="dynamic-margin-head" style={{color: "grey"}}>my work philosophy:</h2>
-                 <ul style={{marginTop:  '-22px'}}>
+                 <h2 className="dynamic-margin-head" style={{color: "grey", marginBot: "0px"}}>my work philosophy:</h2>
+                 <ul> 
                     <li ref={el => mottoLiRefs.current[0] = el}
                     ><h1 style={{margin: '0', marginTop: '-5px'}}>minimal, sustainable,</h1></li>
                     <li ref={el => mottoLiRefs.current[1] = el}
@@ -235,8 +235,8 @@ return (
 
 
                 <div ref={likesRef}>
-                <h2 style={{color: "grey"}}>i'm dedicated to:</h2>
-                <ul style={{marginTop: '-25px'}}>
+                <h2 style={{color: "grey"}} class="dynamic-margin-head">i'm dedicated to:</h2>
+                <ul>
                     <li ref={el => likesLiRefs.current[0] = el}>
                         <h1 style={{margin: '0', marginTop: '-5px'}}>making cool things</h1>
                     </li>

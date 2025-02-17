@@ -2,7 +2,7 @@ body {
     margin: auto;
     overflow: hidden;
   }
-  
+
 .outer {
   display: grid;
   grid-template: 1fr / 1fr;

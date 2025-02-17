@@ -30,16 +30,17 @@ function Home() {
         return () => {
         };
     }, []);
+
     return (
         <div className="Home">
             {isLoaded ? (
                 <>
                     <div class="outer">
                         <Navbar />
-                        <div class="bottom">
+                        <div id="under-navbar">
                         <Background />
                         </div>
-                        <div class="bottom noclick">
+                        <div id="under-navbar" class="noclick">
                         </div>
                     </div>
 
