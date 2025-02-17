@@ -371,9 +371,9 @@ export default function Scene(visible_var) {
         <div className="under-center">
           <h2 style={{textAlign:"center"}}>Recent Places Went:</h2>
           <ul style={{marginTop: "-25px"}}>
-            <li>Bulpan Korean BBQ</li>
-            <li>Umma&#39;s</li>
             <li>Thai Cuisine & Noodle House</li>
+            <li>Umma&#39;s</li>
+            <li>Seoul Korean BBQ</li>
           </ul>
         </div>
       </section>
@@ -395,9 +395,9 @@ export default function Scene(visible_var) {
         <div className="under-center">
           <h2 style={{textAlign:"center"}}>Favorite Games ATM:</h2>
           <ul style={{marginTop: "-25px"}}>
-            <li>Guilty Gear -Strive-</li>
-            <li>Maplestory</li>
+            <li>Civilization 5</li>
             <li>Roblox</li>
+            <li>Pokemon Showdown</li>
           </ul>
         </div>
       </section>
@@ -424,9 +424,9 @@ export default function Scene(visible_var) {
         <div className="under-center">
           <h2 style={{textAlign:"center"}}>Planned Reads:</h2>
           <ul style={{marginTop: "-25px"}}>
-            <li>Technics and Civilization</li>
-            <li>The Logic of Collective Action</li>
-            <li></li>
+            <li>The Great Gatsby</li>
+            <li>The Art of Computer Programming</li>
+            <li>The Fifth Discipline</li>
           </ul>
         </div>
       </section>
@@ -448,9 +448,9 @@ export default function Scene(visible_var) {
         <div className="under-center">
           <h2 style={{textAlign:"center"}}>Latest Ponderings:</h2>
           <ul style={{marginTop: "-25px"}}>
-            <li>Future Studies</li>
-            <li>Amusing Ourselves to Death</li>
-            <li>Digital Privacy</li>
+            <li>Next-Level Pomodoro</li>
+            <li>Bad Design</li>
+            <li>Pragmatic Programmer</li>
           </ul>
         </div>
       </section>
@@ -473,8 +473,8 @@ export default function Scene(visible_var) {
           <h2 style={{textAlign:"center"}}>Current Interests:</h2>
           <ul style={{marginTop: "-25px"}}>
             <li>Distributed Systems</li>
-            <li>Kernel Modules</li>
-            <li>Virtualization</li>
+            <li>Operating Systems</li>
+            <li>Linux Kernel</li>
           </ul>
         </div>
         
