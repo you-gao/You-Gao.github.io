@@ -85,7 +85,7 @@ const Background = () => {
 
 
             // Ceiling
-            const ceilingGeometry = new THREE.PlaneGeometry(200, 1200);
+            const ceilingGeometry = new THREE.PlaneGeometry(200, 1000);
             const ceilingMaterial = new THREE.MeshBasicMaterial({ color: 0xFA9C21, side: THREE.DoubleSide });
             const ceiling = new THREE.Mesh(ceilingGeometry, ceilingMaterial);
             ceiling.position.set(0, -50, -300);
@@ -367,6 +367,15 @@ const Background = () => {
                 scene.add(desk);
 
             });
+
+	    // --- LAST ROOM WALL --- 
+		const combinedWallGeometry = new THREE.PlaneGeometry(70 + 47 + 70, 195);
+		const combinedWallMaterial = new THREE.MeshBasicMaterial({ color: 0xADD8E6, side: THREE.DoubleSide });
+		const combinedWall = new THREE.Mesh(combinedWallGeometry, combinedWallMaterial);
+		combinedWall.position.set(0, -25, 0 + 4 * -200);
+		combinedWall.rotation.z = Math.PI / 2;
+		scene.add(combinedWall);
+
             // --- Room 1 ---
 
             // Text
@@ -787,7 +796,8 @@ const Background = () => {
             const redData = [
                 { color: 0xffff00, position: { x: 0, y: -20, z: -1 },  target: { x: 0, y: 25, z: 150, targetX: 0, targetY: 25, targetZ: 100 } },
                 { color: 0xff0000, position: { x: 0, y: -20, z: -209 }, target: { x: 20, y: 25, z: -100, targetX: -10, targetY: 25, targetZ: -100 }},
-                { color: 0x00ff00, position: { x: 0, y: -20, z: -409 }, target: { x: 20, y: 25, z: -300, targetX: -10, targetY: 25, targetZ: -300 }  }
+                { color: 0x00ff00, position: { x: 0, y: -20, z: -409 }, target: { x: 20, y: 25, z: -300, targetX: -10, targetY: 25, targetZ: -300 }},
+		{ color: 0x0000ff, position: { x: 0, y: -20, z: -609 }, target: { x: 20, y: 25, z: -500, targetX: -10, targetY: 25, targetZ: -500 }}
             ];
             const downTexture = textureLoader.load('downarrow.png');
             // Create planes and add to the scene
