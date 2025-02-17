@@ -70,7 +70,7 @@ const Background = () => {
             scene.background = new THREE.Color(0xffffff);
 
             camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-            camera.position.set(.5, .7, 2.5); 
+            camera.position.set(.5, .2, 2.5); 
             
             renderer = new THREE.WebGLRenderer({ canvas: canvasRef.current });
             renderer.setSize(window.innerWidth / 2, window.innerHeight / 1.65);
@@ -159,7 +159,24 @@ const Background = () => {
 		const particleLine_z = new THREE.Line(particlesGeometry_z, particlesMaterial);
 		particles_z.add(particleLine_z);
 		scene.add(particles_z);
-			
+
+		const particles_x_clone = new THREE.Group()
+		// Create particles_x (around X-axis)
+		for (let i = 0; i < 21; i++) {
+		    const angle = i / 20 * Math.PI * 2;
+		    const x = Math.sin(angle) * 1.5;
+		    const y = Math.cos(angle) * 1.5;
+		    const z = 0;
+		    positions.push(x, y, z);
+		}
+
+		particlesGeometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+
+		// Create the line object for particles_x
+		const particleLine_x_clone = new THREE.Line(particlesGeometry, particlesMaterial);
+		particles_x_clone.add(particleLine_x_clone);
+		scene.add(particles_x_clone);
+
         // Function to handle window resize
         function onWindowResize() {
             // Update camera aspect ratio and projection matrix
@@ -184,17 +201,22 @@ const Background = () => {
                 // If enough time has passed, render the frame
                 if (delta > interval) {
                     // Spin the Middle Sphere
-                    middle_points.rotation.x += 0.01;
+                    middle_points.rotation.x += 0.05;
 
                     // Update Rotations
+
+		    particles_x.rotation.x += 0.03;
                     particles_x.rotation.y += 0.03;
-                    particles_x.rotation.z += 0.03;
+                    particles_x.rotation.z += 0.05;
+		    
+		    particles_x_clone.rotation.x -= 0.03;
+                    particles_x_clone.rotation.y += 0.03;
+                    particles_x_clone.rotation.z -= 0.05;
 
-
-                    particles_y.rotation.y += 0.03;
+                    particles_y.rotation.y += 0.05;
 
                     particles_z.rotation.y += 0.03;
-                    particles_z.rotation.z += 0.03;
+                    particles_z.rotation.z += 0.05;
 
                     lastTime = time - (delta % interval);        
                     controls.update();
