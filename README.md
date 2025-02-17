@@ -1,22 +1,14 @@
-# Getting Started with Create React App
+# My Developer Page 
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
 ## To-Do:
-* Mobile Responsiveness
 * Work Decor
+* Clean Public Files
 * Font Resizing and Viewport
-
-## Mobile Complaints:
-* Scrolling is to much for GSAP
-* Projects Page Unusable
 
 ## Bugs:
 * 110% Zoom Breaks Last Project Panel (idk)
 * First Panel Animation in About Me, Desyncs (i need to learn more on css and js)
-* Work Movement is still iffy (i can fix this)
-* Grammarly + My Site makes Navbar fail
-(they have an iframe that is the max 32 int size for the z-index...)
 
 ## Available Scripts
 
