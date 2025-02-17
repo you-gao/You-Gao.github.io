@@ -70,7 +70,7 @@ const Background = () => {
             scene.background = new THREE.Color(0xffffff);
 
             camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-            camera.position.set(.5, 0, 2.75); 
+            camera.position.set(.5, .7, 2.5); 
             
             renderer = new THREE.WebGLRenderer({ canvas: canvasRef.current });
             renderer.setSize(window.innerWidth / 2, window.innerHeight / 1.65);
@@ -85,48 +85,81 @@ const Background = () => {
             controls.enableDamping = true; // an animation loop is required when either damping or auto-rotation are enabled
             controls.dampingFactor = 0.25;
 
-            // 50 Particles at each angle rotating in a sphere
+	    // Middle sphere
             const middle_sphere = new THREE.SphereGeometry(.8, 32, 32);
             const middle_material = new THREE.PointsMaterial({ color: 0xffffff, size: .2 });
             const middle_points = new THREE.Points(middle_sphere, middle_material);
             scene.add(middle_points);
 
-            const particles_x = new THREE.Group();
-            const particles_y = new THREE.Group();
-            const particles_z = new THREE.Group();
+	    // Particles around middle
+            // Particles around middle (convert to lines)
+		const particles_x = new THREE.Group();
+		const particles_y = new THREE.Group();
+		const particles_z = new THREE.Group();
 
-            const particlesGeometry = new THREE.SphereGeometry(0.1, 32, 32);
-            const particlesMaterial = new THREE.PointsMaterial({ color: 0x000000, size: 0.03 });
-            for (let i = 0; i < 20; i++) {
-                const particle = new THREE.Points(particlesGeometry, particlesMaterial);
-                particle.position.x = Math.sin(i / 20 * Math.PI * 2) * 1.5;
-                particle.position.y = Math.cos(i / 20 * Math.PI * 2) * 1.5;
-                particle.position.z = 0;
-                particles_x.add(particle);
-            }
-            scene.add(particles_x);
-            for (let i = 0; i < 20; i++) {
-                const particle = new THREE.Points(particlesGeometry, particlesMaterial);
-                particle.position.x = Math.sin(i / 20 * Math.PI * 2) * 2;
-                particle.position.y = 0;
-                particle.position.z = Math.cos(i / 20 * Math.PI * 2) * 2;
-                particles_y.add(particle);
-            }
-            scene.add(particles_y);
-            for (let i = 0; i < 20; i++) {
-                const particle = new THREE.Points(particlesGeometry, particlesMaterial);
-                particle.position.x = 0;
-                particle.position.y = Math.sin(i / 20 * Math.PI * 2) * 1.5;
-                particle.position.z = Math.cos(i / 20 * Math.PI * 2) * 1.5;
-                particles_z.add(particle);
-            }
-            scene.add(particles_z);
+		const particlesGeometry = new THREE.BufferGeometry();
+		const positions = [];
 
-            // Deep Copies
-            const particles_x_copy = particles_x.clone();
-            const particles_y_copy = particles_y.clone();
-            const particles_z_copy = particles_z.clone();
+		const particlesMaterial = new THREE.LineBasicMaterial({ color: 0x000000, linewidth: 8});
 
+		// Create particles_x (around X-axis)
+		for (let i = 0; i < 21; i++) {
+		    const angle = i / 20 * Math.PI * 2;
+		    const x = Math.sin(angle) * 1.5;
+		    const y = Math.cos(angle) * 1.5;
+		    const z = 0;
+		    positions.push(x, y, z);
+		}
+
+		particlesGeometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+
+		// Create the line object for particles_x
+		const particleLine_x = new THREE.Line(particlesGeometry, particlesMaterial);
+		particles_x.add(particleLine_x);
+		scene.add(particles_x);
+
+		// Create particles_y (around Y-axis)
+		const positions_y = [];
+		for (let i = 0; i < 22; i++) {
+		    const angle = i / 20 * Math.PI * 1.9;
+		    const x = Math.sin(angle) * 1.9;
+		    const y = 0;
+		    const z = Math.cos(angle) * 1.9;
+
+		    positions_y.push(x, y, z);
+		}
+
+		// Create the geometry for the line along Y-axis
+		const particlesGeometry_y = new THREE.BufferGeometry().setAttribute(
+		    'position',
+		    new THREE.Float32BufferAttribute(positions_y, 3)
+		);
+
+		const particleLine_y = new THREE.Line(particlesGeometry_y, particlesMaterial);
+		particles_y.add(particleLine_y);
+		scene.add(particles_y);
+
+		// Create particles_z (around Z-axis)
+		const positions_z = [];
+		for (let i = 0; i < 21; i++) {
+		    const angle = i / 20 * Math.PI * 2;
+		    const x = 0;
+		    const y = Math.sin(angle) * 1.5;
+		    const z = Math.cos(angle) * 1.5;
+
+		    positions_z.push(x, y, z);
+		}
+
+		// Create the geometry for the line along Z-axis
+		const particlesGeometry_z = new THREE.BufferGeometry().setAttribute(
+		    'position',
+		    new THREE.Float32BufferAttribute(positions_z, 3)
+		);
+
+		const particleLine_z = new THREE.Line(particlesGeometry_z, particlesMaterial);
+		particles_z.add(particleLine_z);
+		scene.add(particles_z);
+			
         // Function to handle window resize
         function onWindowResize() {
             // Update camera aspect ratio and projection matrix
@@ -154,19 +187,14 @@ const Background = () => {
                     middle_points.rotation.x += 0.01;
 
                     // Update Rotations
-                    particles_x.rotation.x += 0.03;
+                    particles_x.rotation.y += 0.03;
                     particles_x.rotation.z += 0.03;
 
-                    particles_x_copy.rotation.x += 0.03;
-                    particles_x_copy.rotation.y += 0.03;
 
                     particles_y.rotation.y += 0.03;
 
-                    particles_y_copy.rotation.y += 0.03;
-                    particles_y_copy.rotation.z += 0.03;
-
+                    particles_z.rotation.y += 0.03;
                     particles_z.rotation.z += 0.03;
-                    particles_z.rotation.x += 0.05;
 
                     lastTime = time - (delta % interval);        
                     controls.update();
