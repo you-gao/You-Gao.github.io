@@ -17,147 +17,34 @@
 
 .navbar {
   display: flex;
-  justify-content: center;
-  align-items: center;
+  justify-content: flex-end;
+  align-items: flex-start;
   position: sticky;
   width: 100%;
   top: 0;
   left: 0;
-  padding: 1rem;
   background: transparent;
-  transition: opacity 1s ease-out;
-  gap: 1rem;
+  padding: 15px 15px 15px 15px;
 }
 
-.navbar > p, .navbar a {
-    font-size: 0.25rem;
+.navbar a {
     color: #000;
     text-decoration: none;
-    font-size: 1.5rem;
-    font-weight: 500;
-}
-
-.navbar.fade-out {
-  opacity: 0;
+    font-size: 1rem;
+    font-weight: 200;
 }
     
 .navbar-links {
   display: flex;
   justify-content: center;
-  align-items: flex-end;
-  gap: 1rem;
 }
 
-.navbar-links div {
-  margin: 0 0.5rem;
-}
-
-.mobile-logo {
-  margin-right: 2rem; 
-  margin-top: 10px;
-}
-
-.mobile-logo a {
-  color: #000;
-  text-decoration: none;
-  font-size: 2rem;
-  line-height: 0;
-  display: inline-block;
-  font-family: 'Raleway', sans-serif;
-  font-weight: 750;
-  padding: 0.5rem;
-}
-
-.mobile-links div {
-  margin: 0 0.5rem; 
-}
-
-.mobile-menu-container {
-  position: relative;
-  display: contents;
-}
-
-.mobile-menu {
-  background: none;
-  border: none;
-  color: inherit; /* Or specify a color, e.g., #000 */
-  padding: 0; /* Remove default padding */
-  margin: 0; /* Remove default margin */
-  cursor: pointer; /* Change cursor to pointer */
-  font-size: 18px; /* Or specify a font size */
-}
-
-.mobile-links {
-  position: absolute;
-  justify-content: center;
-  display: flex;
-  top: 100%;
-  left: 0;
-  background-color: white; /* Adjust as needed */
-  border: 5px outset white; /* Adjust as needed */
-  width: 100%; /* Adjust as needed */
-  padding: .4rem; /* Adjust as needed */
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Optional for better visibility */
-  box-sizing: border-box; /* Include border in the element's total width */
-}
-
-.mobile-links a {
-  color: #000;
-  text-decoration: none;
-  font-size: 1.25rem;
-  font-weight: 500;
-}
-
-.mobile-navbar {
-  display: none;
+.navbar .dot {
+  margin: 0;
 }
 
 iframe[style*="z-index: 2147483647"] {
   z-index: 1 !important; /* Lower the z-index */
   /* Or hide the iframe */
   display: none !important;
-}
-  
-
-@media (max-width: 768px) {
-  .mobile-navbar {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-around;
-      position: sticky;
-      width: 100%;
-      margin-top: 20px;
-      top: 0;
-      left: 0;
-      background: white;
-      transition: opacity 1s ease-out;
-  }
-  .mobile-logo {
-      margin-right: 3rem;
-  }
-  .navbar {
-      display: none;
-  }
-
-  .navbar-logo {
-      margin: 0;
-      margin-bottom: 0.5rem;
-  }
-
-  .navbar-logo a {
-      font-size: 1.25rem;
-  }
-
-  .navbar-links {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 0.25rem;
-  }
-
-  .navbar-links a {
-      font-size: 1rem;
-  }
-  .navbar-container {
-    background: white;
-  }
 }

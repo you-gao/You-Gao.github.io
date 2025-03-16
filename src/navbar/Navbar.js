@@ -1,32 +1,32 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import gsap from 'gsap';
+import { Dot } from 'lucide-react';
 
-const Navbar = (visible_var) => {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const visible_str = visible_var.visible_var;
-  console.log(visible_str);
-  const toggleMobileMenu = () => {
-      setIsMobileMenuOpen(!isMobileMenuOpen);
-      // add [] around the menu text
-      const menu = document.querySelector('.mobile-menu span');
-      if (menu) {
-        if (isMobileMenuOpen) {
-          menu.textContent = 'menu';
-        } else {
-          menu.textContent = '[menu]';
-        }
+function Navbar() {
+
+  function setUnderline() {
+    const navbarLinks = document.querySelectorAll('.navbar-links div');
+    const currentPath = window.location.pathname + window.location.hash;
+    navbarLinks.forEach(link => {
+      const linkPath = link.firstChild.getAttribute('href');
+      const linkPath_fix = "/" + linkPath
+      if (linkPath_fix === currentPath) {
+        link.style.textDecoration = 'underline';
+        console.log(linkPath);
+      } else {
+        link.style.textDecoration = 'none';
       }
-  };
-  useEffect(() => {
-    const navbar = document.querySelector('.navbar');
-    const navbar_container = document.querySelector('.navbar-container');
-    let isFadedOut = false;
-    let interval;
+    });
+  }
 
-    const links = document.querySelectorAll('.navbar-links div');
+  function removeUnderline() {
+    const navbarLinks = document.querySelectorAll('.navbar-links div');
+    navbarLinks.forEach(link => {
+      link.style.textDecoration = 'none';
+    });
+  }
 
-    const addBrackets = (event) => {
+  const addBrackets = (event) => {
       const div = event.target;
       const textNode = div.firstChild;
       if (textNode && textNode.nodeType === Node.TEXT_NODE) {
@@ -36,7 +36,7 @@ const Navbar = (visible_var) => {
       }
     };
     
-    const removeBrackets = (event) => {
+  const removeBrackets = (event) => {
       const div = event.target;
       const textNode = div.firstChild;
       if (textNode && textNode.nodeType === Node.TEXT_NODE) {
@@ -46,7 +46,14 @@ const Navbar = (visible_var) => {
       }
     };
 
-    if (navbar) {
+  
+  useEffect(() => {
+    setUnderline();
+
+    const navbar = document.querySelector('.navbar');
+    const links = document.querySelectorAll('.navbar-links div');
+
+   if (navbar) {
       links.forEach(link => {
         link.addEventListener('mouseover', addBrackets);
         link.addEventListener('mouseout', removeBrackets);
@@ -55,51 +62,32 @@ const Navbar = (visible_var) => {
    
     
     return () => {
-        clearInterval(interval);      
         links.forEach(link => {
           link.removeEventListener('mouseover', addBrackets);
           link.removeEventListener('mouseout', removeBrackets);
         });
+        removeUnderline();
+
       }
-  }, []);
+  }, [window.location.pathname]);
 
   return (
-<div className="navbar-container">
-    <nav className="navbar"> 
-        <div className="navbar-links">
-            <p><Link to="/work">Work</Link></p>
-            <p>*</p>
-            <p><Link to="/projects">Projects</Link></p>
-        </div>
-        <div className="navbar-logo">
-            <Link to="/">You Gao</Link>
-        </div>
-        <div className="navbar-links">
-            <div><Link to="/about">About Me</Link></div>
-            <div><a href="https://blog.yougao.dev/" target="_blank">To Blog</a></div>
-        </div>
-    </nav>
-
-    <nav className="mobile-navbar" style={{visibility: visible_str}}>
-        <div className="mobile-logo">
-            <Link to="/">You Gao</Link>
-        </div>
-        <div className="mobile-menu-container">
-        <button className="mobile-menu" onClick={toggleMobileMenu}>
-          <span className="custom-h2" style={{ margin: 0 }}>menu</span>
-        </button>
-        {isMobileMenuOpen && (
-          <div className="mobile-links">
-            <div><Link to="/work">Work</Link></div>
-            <div><Link to="/projects">Projects</Link></div>
-            <div><Link to="/about">About Me</Link></div>
-            <div><a href="https://blog.yougao.dev/" target="_blank">To Blog</a></div>
+  <section className="navbar-container">
+      <nav className="navbar"> 
+          <div className="navbar-links">
+              <div><Link to="/work">Work</Link></div>
+              <Dot />
+              <div><Link to="/projects">Projects</Link></div>
+              <Dot />
+              <div><Link to="/">Home</Link></div>
+              <Dot />
+              <div><Link to="/about">About Me</Link></div>
+              <Dot />
+              <div><a href="https://blog.yougao.dev/" target="_blank">To Blog</a></div>
           </div>
-        )}
-      </div>
       </nav>
-</div>
-);
+ </section>
+  );
 };
 
 export default Navbar;
