@@ -1,7 +1,7 @@
-body {
+.home {
     margin: auto;
     overflow: hidden;
-  }
+}
 
 .outer {
   display: grid;

@@ -267,7 +267,7 @@ function Home() {
     }, []);
 
 return (
-<section>
+<section className="home">
     <Navbar />
     <div>   
     <table className="table-container">

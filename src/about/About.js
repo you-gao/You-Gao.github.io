@@ -6,7 +6,6 @@ import { useLayoutEffect, useRef, useEffect } from "react";
 import React from "react";
 gsap.registerPlugin(ScrollTrigger);
 
-
 function About() {
   const component = useRef();
   const slider = useRef();
@@ -71,7 +70,7 @@ function About() {
               trigger: i === 0 ? h2 : panel,
               start: i === 0 ? "top bottom" : "top center",
               end: "bottom top",
-              toggleActions: i === 0 ? "play none play reverse" : undefined,
+              toggleActions: i === 0 ? "play none none reverse" : undefined,
               scrub: i === 0 ? false : true,
             },
           }
@@ -92,11 +91,11 @@ function About() {
             duration: 2,
             delay: 0.2,
             scrollTrigger: {
-              trigger: smallScreen ? panel : li,
-              start: smallScreen ? "top-=50 top" : i === 0 ? "top 70%" : "top",
+              trigger: panel,
+              start: i === 0 ? "top 70%" : "top",
               end: smallScreen ? undefined : "center",
-              scrub: smallScreen ? false : true,
-              toggleActions: smallScreen ? "play none none none" : "play reverse play reverse",
+              scrub: false,
+              toggleActions:  "play reverse play reverse",
             },
           }
         );
@@ -139,8 +138,8 @@ function About() {
       
 
   useEffect(() => {
-    initializeAnimations();
-
+     initializeAnimations();
+     ScrollTrigger.refresh();
     const handleResize = () => {
       initializeAnimations();
     };
@@ -148,11 +147,11 @@ function About() {
 
     if (mediaQuery.matches) {
       window.addEventListener('resize', handleResize);
-      
+
     window.onbeforeunload = function () {
       window.scrollTo(0, 0);
     }
-    
+
     window.addEventListener('load', function() {
       ScrollTrigger.refresh();
     });
@@ -160,7 +159,6 @@ function About() {
 
 
   return () => {
-    document.querySelectorAll('.apanel').forEach(panel => panel.remove());
     if (mediaQuery.matches) {
       window.removeEventListener('resize', handleResize);
     }
@@ -170,10 +168,10 @@ function About() {
 }, []);
 
   return (
-    <section>
-      <Navbar />
-
-      <section id="x" class="apanel">
+    <section className="about">
+    <Navbar />
+    <div>
+      <section id="x" className="apanel">
         <img className="middle-top-img" src="uva_banner.png" />
         <img className="middle-left-rotated-img" src="uva_cav.png" />
         <img className="middle-right-rotated-img" src="uva_cs.jpg" />
@@ -197,7 +195,7 @@ function About() {
         </div>
       </section>
 
-      <section id="x" class="apanel">
+      <section id="x" className="apanel">
         <a href="https://www.yelp.com/collections/user?userid=xft100yz_n8JnvN8MUxSlw" target="_blank">
             <img className="middle-top-img" style={{height: "20%", width: "25%", top: "5%", left:"39%"}} src="yelp_t.png" />
         </a>
@@ -222,7 +220,7 @@ function About() {
         </div>
       </section>
 
-      <section id="x" class="apanel">
+      <section id="x" className="apanel">
       <img className="middle-top-img" style={{height: "20%", width: "50%", top: "5%", left:"25%"}} src="pokeballs.png" />
       <img className="middle-left-rotated-img" style={{transform: "rotate(0deg)", left:"17%"}} src="kirby.png" />
       <img className="middle-right-rotated-img" style={{transform: "scaleX(-1)", left:"67.5%"}} src="sonic.png" />
@@ -246,7 +244,7 @@ function About() {
         </div>
       </section>
 
-      <section class="apanel">
+      <section className="apanel">
       <a href="https://www.goodreads.com/user/show/183098989-you-gao" target="_blank">
       <div className="middle-top-img" 
       style={{ justifyContent: "left", alignItems: "left", position: "absolute", width: "100%", left: "0", textAlign: "center", fontSize: "30px", fontWeight: "600", whiteSpace: "nowrap"}}>
@@ -275,7 +273,7 @@ function About() {
         </div>
       </section>
 
-      <section class="apanel">
+      <section className="apanel">
       <img className="middle-top-img" style={{height: "10%", width: "40%", top: "12.5%", left:"32.5%"}} src="pen.png" />
       <img className="middle-left-rotated-img" style={{transform: "rotate(0deg)", left:"17%"}} src="notepad.png" />
       <img className="middle-right-rotated-img" style={{transform: "rotate(15deg) scaleX(-1)", left:"70%", top:"25%"}} src="thought.png" />
@@ -299,31 +297,31 @@ function About() {
         </div>
       </section>
 
-      <section id="x" class="apanel">
-      <img className="middle-top-img" style={{height: "10%", top: "10%"}} src="forkbomb.png" />
-      <img className="middle-left-rotated-img" style={{transform: "rotate(0deg)", left:"17.5%"}} src="arch.png" />
-      <img className="middle-right-rotated-img" style={{transform: "scaleX(-1)", left:"67.5%"}} src="gnu.png" />
-      <img className="middle-bottom-img" src="developer.png" />
+      <section id="x" className="apanel">
+          <img className="middle-top-img" style={{height: "10%", top: "10%"}} src="forkbomb.png" />
+          <img className="middle-left-rotated-img" style={{transform: "rotate(0deg)", left:"17.5%"}} src="arch.png" />
+          <img className="middle-right-rotated-img" style={{transform: "scaleX(-1)", left:"67.5%"}} src="gnu.png" />
+          <img className="middle-bottom-img" src="developer.png" />
 
-        <table className="center">
-          <td>
-          <div style={{marginRight:"10px", color:"grey"}}>i am a: </div>
-          </td>
-          <td style={{border: "3px solid black"}}>
-          <div id="name" style={{marginLeft:"10px",marginRight:"10px"}}>Developer</div>
-          </td>
-        </table>
-        <div className="under-center">
-          <h2 style={{textAlign:"center"}}>Current Interests:</h2>
-          <ul style={{marginTop: "-25px"}}>
-            <li>Distributed Systems</li>
-            <li>Operating Systems</li>
-            <li>Linux Kernel</li>
-          </ul>
-        </div>
-        
-      </section>
+            <table className="center">
+              <td>
+              <div style={{marginRight:"10px", color:"grey"}}>i am a: </div>
+              </td>
+              <td style={{border: "3px solid black"}}>
+              <div id="name" style={{marginLeft:"10px",marginRight:"10px"}}>Developer</div>
+              </td>
+            </table>
+            <div className="under-center">
+              <h2 style={{textAlign:"center"}}>Current Interests:</h2>
+              <ul style={{marginTop: "-25px"}}>
+                <li>Distributed Systems</li>
+                <li>Operating Systems</li>
+                <li>Linux Kernel</li>
+              </ul>
+            </div>
+          </section>
 
+    </div>
     </section>
   );
 }
