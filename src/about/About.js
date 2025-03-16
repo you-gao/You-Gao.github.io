@@ -88,11 +88,11 @@ function About() {
           {
             opacity: 1,
             x: 0,
-            duration: 2,
+            duration: 1.5,
             delay: 0.2,
             scrollTrigger: {
               trigger: panel,
-              start: i === 0 ? "top 70%" : "top",
+              start: i === 0 ? "top 70%" : "top center",
               end: smallScreen ? undefined : "center",
               scrub: false,
               toggleActions:  "play reverse play reverse",
@@ -190,7 +190,7 @@ function About() {
           <ul style={{marginTop: "-25px"}}>
             <li>CS & GDS Majors</li>
             <li>DS Minor</li>
-            <li>1 1/2 More Years.....</li>
+            <li>1 More Year...</li>
           </ul>
         </div>
       </section>
@@ -213,9 +213,9 @@ function About() {
         <div className="under-center">
           <h2 style={{textAlign:"center"}}>Recent Places Went:</h2>
           <ul style={{marginTop: "-25px"}}>
+            <li>Hotpot 757</li>
             <li>Thai Cuisine & Noodle House</li>
             <li>Umma&#39;s</li>
-            <li>Seoul Korean BBQ</li>
           </ul>
         </div>
       </section>
@@ -237,8 +237,8 @@ function About() {
         <div className="under-center">
           <h2 style={{textAlign:"center"}}>Favorite Games ATM:</h2>
           <ul style={{marginTop: "-25px"}}>
+            <li>Digimon Cyber Sleuth</li>
             <li>Civilization 5</li>
-            <li>Roblox</li>
             <li>Pokemon Showdown</li>
           </ul>
         </div>
@@ -248,7 +248,7 @@ function About() {
       <a href="https://www.goodreads.com/user/show/183098989-you-gao" target="_blank">
       <div className="middle-top-img" 
       style={{ justifyContent: "left", alignItems: "left", position: "absolute", width: "100%", left: "0", textAlign: "center", fontSize: "30px", fontWeight: "600", whiteSpace: "nowrap"}}>
-  "[                   ] -- insert reflective and deep quote"
+      <p>"[                   ] -- insert reflective and deep quote"</p>
       </div>
       </a>
       <img className="middle-left-rotated-img" style={{height: "40%", transform: "rotate(0deg)", left:"17%"}} src="bookie.jpg" />
@@ -264,17 +264,16 @@ function About() {
           </td>
         </table>
         <div className="under-center">
-          <h2 style={{textAlign:"center"}}>Planned Reads:</h2>
+          <h2 style={{textAlign:"center"}}>Current Reads:</h2>
           <ul style={{marginTop: "-25px"}}>
-            <li>The Great Gatsby</li>
-            <li>The Art of Computer Programming</li>
-            <li>The Fifth Discipline</li>
           </ul>
         </div>
       </section>
 
       <section className="apanel">
+      <a href="https://blog.yougao.dev/" target="_blank" >
       <img className="middle-top-img" style={{height: "10%", width: "40%", top: "12.5%", left:"32.5%"}} src="pen.png" />
+      </a>
       <img className="middle-left-rotated-img" style={{transform: "rotate(0deg)", left:"17%"}} src="notepad.png" />
       <img className="middle-right-rotated-img" style={{transform: "rotate(15deg) scaleX(-1)", left:"70%", top:"25%"}} src="thought.png" />
 
@@ -290,9 +289,9 @@ function About() {
         <div className="under-center">
           <h2 style={{textAlign:"center"}}>Latest Ponderings:</h2>
           <ul style={{marginTop: "-25px"}}>
-            <li>Next-Level Pomodoro</li>
-            <li>Bad Design</li>
-            <li>Pragmatic Programmer</li>
+            <li>Complexity Science</li>
+            <li>async/parallel</li>
+            <li>Bias</li>
           </ul>
         </div>
       </section>
@@ -315,7 +314,7 @@ function About() {
               <h2 style={{textAlign:"center"}}>Current Interests:</h2>
               <ul style={{marginTop: "-25px"}}>
                 <li>Distributed Systems</li>
-                <li>Operating Systems</li>
+                <li>Developer Tools</li>
                 <li>Linux Kernel</li>
               </ul>
             </div>
