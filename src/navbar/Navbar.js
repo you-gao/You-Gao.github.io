@@ -24,31 +24,6 @@ const Navbar = (visible_var) => {
     let isFadedOut = false;
     let interval;
 
-    const fadeOut = () => {
-      if (navbar) {
-        gsap.to(navbar, { opacity: 0, duration: .5 });
-        isFadedOut = true;
-      }
-    };
-
-    const fadeIn = () => {
-      if (navbar) {
-        gsap.fromTo(navbar, { opacity: 0 }, { opacity: 1, duration: .5 });
-        isFadedOut = false;
-        clearInterval(interval);
-        interval = setInterval(fadeOut, 4000);
-      }
-    };
-
-    // Call fadeIn on component mount
-    fadeIn();
-
-    interval = setInterval(fadeOut, 4000);
-
-    if (navbar) {
-      navbar.addEventListener('mouseover', fadeIn);
-    }
-
     const links = document.querySelectorAll('.navbar-links div');
 
     const addBrackets = (event) => {
@@ -77,39 +52,24 @@ const Navbar = (visible_var) => {
         link.addEventListener('mouseout', removeBrackets);
       });
     }
-
-    const handleResize = () => {
-      // Clean up any previous settings
-      clearInterval(interval);
-    
-      if (navbar) {
-        gsap.set(navbar, { opacity: 1});
-        isFadedOut = false;
-        fadeIn();  // Reinitialize the fadeIn behavior
-      }
-    };
-    
-    window.addEventListener('resize', handleResize);
+   
     
     return () => {
-      clearInterval(interval); // Cleanup the interval on component unmount
-      if (navbar) {
-        navbar.removeEventListener('mouseover', fadeIn);
+        clearInterval(interval);      
         links.forEach(link => {
           link.removeEventListener('mouseover', addBrackets);
           link.removeEventListener('mouseout', removeBrackets);
         });
       }
-    };
   }, []);
 
   return (
 <div className="navbar-container">
-    {/* First Navbar */}
-    <nav className="navbar" style={{opacity:'0'}}>
+    <nav className="navbar"> 
         <div className="navbar-links">
-            <div><Link to="/work">Work</Link></div>
-            <div><Link to="/projects">Projects</Link></div>
+            <p><Link to="/work">Work</Link></p>
+            <p>*</p>
+            <p><Link to="/projects">Projects</Link></p>
         </div>
         <div className="navbar-logo">
             <Link to="/">You Gao</Link>
@@ -120,7 +80,6 @@ const Navbar = (visible_var) => {
         </div>
     </nav>
 
-    {/* Second Navbar */}
     <nav className="mobile-navbar" style={{visibility: visible_str}}>
         <div className="mobile-logo">
             <Link to="/">You Gao</Link>
