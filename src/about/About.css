@@ -119,9 +119,10 @@
   }
   .middle-bottom-img {
     top: 55%;
-    left: 10%;
-    height: 30%;
-    width: 80%;
+    width: 50%;
+    place-content: center;
+    /* move it down left 50% */
+    transform: translate(-25%, 50%);
   }
   .center {
     transform: translateY(-350%);

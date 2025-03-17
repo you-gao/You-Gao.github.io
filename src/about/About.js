@@ -7,9 +7,6 @@ import React from "react";
 gsap.registerPlugin(ScrollTrigger);
 
 function About() {
-  const component = useRef();
-  const slider = useRef();
-
   const initializeAnimations = () => {
     ScrollTrigger.getAll().forEach(trigger => trigger.kill());
     
@@ -33,7 +30,6 @@ function About() {
         end: end_percent,
         pin: true,
         pinSpacing: true,
-        scrub: 1,
       });
   
       // Name animation
@@ -95,7 +91,7 @@ function About() {
               start: i === 0 ? "top 70%" : "top center",
               end: smallScreen ? undefined : "center",
               scrub: false,
-              toggleActions:  "play reverse play reverse",
+              toggleActions:  "play none play reverse",
             },
           }
         );
@@ -267,6 +263,8 @@ function About() {
           <h2 style={{textAlign:"center"}}>Current Reads:</h2>
           <ul>
             <li>Sakamoto Days</li>
+            <li>The Player of Games</li>
+            <li>Organizational Culture</li>
           </ul>
         </div>
       </section>

@@ -60,7 +60,7 @@ function Project() {
             data.description = data.description.slice(0, 75) + '...';
         }
         return (
-            <div className="col-sm-6 col-md-6 col-lg-4">
+            <div className="col-md-6 col-lg-4">
                 <div className="card">
                     <div className="card-body text-start">
                         <div className="card-title d-flex mb-0 align-items-baseline justify-content-between">
