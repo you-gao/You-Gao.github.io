@@ -8,10 +8,20 @@ function Project() {
     const [forkedProjects, setForkedProjects] = useState([]);
     const [classRepos, setClassRepos] = useState([]);
 
+    const [isLoaded, setIsLoaded] = useState(false);
+
     async function getProjects() {
         const response = await fetch('https://api.github.com/users/You-Gao/repos');
+        const response_p = await fetch('https://api.github.com/users/alzox/repos');
+        const data_p = await response_p.json();
         const data = await response.json();
-        return data;
+        const mergedData = data.concat(data_p);
+
+        // remove the repo named "You-Gao"
+        const index = mergedData.findIndex(project => project.name === 'You-Gao');
+        mergedData.splice(index, 1);
+
+        return mergedData;
     }
 
     function getForkedProjects(projects) {
@@ -35,6 +45,7 @@ function Project() {
             project.stargazers_count = data_p.stargazers_count;
             project.forks_count = data_p.forks_count;
             project.url = data_p.html_url;
+            project.language = data_p.language;
 
             projects.push(project);
         } 
@@ -87,6 +98,11 @@ function Project() {
 
 
                         {/* TODO: add badges for projects */}
+                        <div className="d-flex justify-content-start">
+                            {data.language ? (
+                                <div className="badge bg-primary me-2">{data.language}</div>
+                            ) : null}
+                        </div> 
 
                     </div>
                 </div>
@@ -110,10 +126,18 @@ function Project() {
                 setPersonalProjects(personalProjects);
             }
     
-            fetchData();
+            fetchData().then(() => setIsLoaded(true));
         }, []);
         return (
             <section className="project">
+                { isLoaded ? null : (
+                    <div className="d-flex justify-content-center align-items-center" style={{ height: '100vh' }}>
+                        <div className="spinner-border text-primary" role="status">
+                            <span className="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+                )}
+
                 <Navbar />
                 <div className="container mt-5">
                     <section id="personal" className="row">
