@@ -266,6 +266,7 @@ function About() {
         <div className="under-center">
           <h2 style={{textAlign:"center"}}>Current Reads:</h2>
           <ul style={{marginTop: "-25px"}}>
+            <li>Sakamoto Days</li>
           </ul>
         </div>
       </section>
