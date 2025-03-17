@@ -244,7 +244,7 @@ function About() {
       <a href="https://www.goodreads.com/user/show/183098989-you-gao" target="_blank">
       <div className="middle-top-img" 
       style={{ justifyContent: "left", alignItems: "left", position: "absolute", width: "100%", left: "0", textAlign: "center", fontSize: "30px", fontWeight: "600", whiteSpace: "nowrap"}}>
-      <p className='mb-0'>"[                   ] -- insert reflective and deep quote"</p>
+      <p className='mb-0 mt-0'>"[                   ] -- insert reflective and deep quote"</p>
       </div>
       </a>
       <img className="middle-left-rotated-img" style={{height: "40%", transform: "rotate(0deg)", left:"17%"}} src="bookie.jpg" />
