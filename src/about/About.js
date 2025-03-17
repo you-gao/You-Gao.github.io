@@ -68,7 +68,7 @@ function About() {
             delay: 0.5,
             scrollTrigger: {
               trigger: i === 0 ? h2 : panel,
-              start: i === 0 ? "top bottom" : "top center",
+              start: i === 0 ? "top center" : "top center",
               end: "bottom top",
               toggleActions: i === 0 ? "play none none reverse" : undefined,
               scrub: i === 0 ? false : true,
@@ -88,8 +88,8 @@ function About() {
           {
             opacity: 1,
             x: 0,
-            duration: 1.5,
-            delay: 0.2,
+            duration: 1.25,
+            delay: 0.1,
             scrollTrigger: {
               trigger: panel,
               start: i === 0 ? "top 70%" : "top center",
@@ -124,7 +124,7 @@ function About() {
                 trigger: panel,
                 start: "top center",
                 end: "bottom",
-                toggleActions: "play none play reverse",
+                toggleActions: "play revserse play reverse",
               },
             }
           );
@@ -187,7 +187,7 @@ function About() {
         </table>
         <div className="under-center">
           <h2 style={{textAlign:"center"}}>Relevant Information:</h2>
-          <ul style={{marginTop: "-25px"}}>
+          <ul>
             <li>CS & GDS Majors</li>
             <li>DS Minor</li>
             <li>1 More Year...</li>
@@ -212,7 +212,7 @@ function About() {
         </table>
         <div className="under-center">
           <h2 style={{textAlign:"center"}}>Recent Places Went:</h2>
-          <ul style={{marginTop: "-25px"}}>
+          <ul> 
             <li>Hotpot 757</li>
             <li>Thai Cuisine & Noodle House</li>
             <li>Umma&#39;s</li>
@@ -236,7 +236,7 @@ function About() {
         </table>
         <div className="under-center">
           <h2 style={{textAlign:"center"}}>Favorite Games ATM:</h2>
-          <ul style={{marginTop: "-25px"}}>
+          <ul>
             <li>Digimon Cyber Sleuth</li>
             <li>Civilization 5</li>
             <li>Pokemon Showdown</li>
@@ -248,7 +248,7 @@ function About() {
       <a href="https://www.goodreads.com/user/show/183098989-you-gao" target="_blank">
       <div className="middle-top-img" 
       style={{ justifyContent: "left", alignItems: "left", position: "absolute", width: "100%", left: "0", textAlign: "center", fontSize: "30px", fontWeight: "600", whiteSpace: "nowrap"}}>
-      <p>"[                   ] -- insert reflective and deep quote"</p>
+      <p className='mb-0'>"[                   ] -- insert reflective and deep quote"</p>
       </div>
       </a>
       <img className="middle-left-rotated-img" style={{height: "40%", transform: "rotate(0deg)", left:"17%"}} src="bookie.jpg" />
@@ -265,7 +265,7 @@ function About() {
         </table>
         <div className="under-center">
           <h2 style={{textAlign:"center"}}>Current Reads:</h2>
-          <ul style={{marginTop: "-25px"}}>
+          <ul>
             <li>Sakamoto Days</li>
           </ul>
         </div>
@@ -289,7 +289,7 @@ function About() {
         </table>
         <div className="under-center">
           <h2 style={{textAlign:"center"}}>Latest Ponderings:</h2>
-          <ul style={{marginTop: "-25px"}}>
+          <ul>
             <li>Complexity Science</li>
             <li>async/parallel</li>
             <li>Bias</li>
@@ -313,7 +313,7 @@ function About() {
             </table>
             <div className="under-center">
               <h2 style={{textAlign:"center"}}>Current Interests:</h2>
-              <ul style={{marginTop: "-25px"}}>
+              <ul>
                 <li>Distributed Systems</li>
                 <li>Developer Tools</li>
                 <li>Linux Kernel</li>
