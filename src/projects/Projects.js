@@ -96,8 +96,6 @@ function Project() {
 
                         <a href={data.html_url} target="_blank" rel="noreferrer" className="stretched-link"></a>
 
-
-                        {/* TODO: add badges for projects */}
                         <div className="d-flex justify-content-start">
                             {data.language ? (
                                 <div className="badge bg-primary me-2">{data.language}</div>
