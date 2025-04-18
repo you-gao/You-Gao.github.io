@@ -17,9 +17,11 @@ function Project() {
         const data = await response.json();
         const mergedData = data.concat(data_p);
 
-        // remove the repo named "You-Gao"
+        // remove the repo named "You-Gao" and "alzox.github.io"
         const index = mergedData.findIndex(project => project.name === 'You-Gao');
         mergedData.splice(index, 1);
+        const index2 = mergedData.findIndex(project => project.name === 'alzox.github.io');
+        mergedData.splice(index2, 1);
 
         return mergedData;
     }
