@@ -630,6 +630,91 @@ const Work = () => {
                 scene.add(model);
             });
         };KinsaleSection();
+
+        const LabSection = () => {
+            const desk = loader.load('lab/Desk.glb', (gltf) => {
+                model = gltf.scene;
+                model.position.set(-10, -25, -140);
+                model.scale.set(50, 40, 30); // Scale the model down
+                model.rotation.x = Math.PI; // Rotate the model to face the camera
+                model.rotation.y = .15; // Rotate the model to face the camera
+                model.rotation.z = .03; // Rotate the model to face the camera
+                scene.add(model);
+            });
+
+            const whiteboard = loader.load('lab/Whiteboard.glb', (gltf) => {
+                model = gltf.scene;
+                model.position.set(-100, -20, -200);
+                model.scale.set(7, 7, 10); // Scale the model down
+                model.rotation.x = Math.PI; // Rotate the model to face the camera
+                model.rotation.y = Math.PI / 2.5; // Rotate the model to face the camera
+                scene.add(model);
+            });
+
+            const lightbulb = loader.load('lab/Light.glb', (gltf) => {
+                model = gltf.scene;
+                model.position.set(-80, -70, -200);
+                model.scale.set(2, 2, 2); // Scale the model down
+                model.rotation.x = Math.PI; // Rotate the model to face the camera
+                model.rotation.y = Math.PI / 2.5; // Rotate the model to face the camera
+                scene.add(model);
+            });
+
+            const debris = loader.load('lab/Debris.glb', (gltf) => {
+                model = gltf.scene;
+                model.position.set(-10, -10, -210);
+                model.scale.set(100, 100, 100); // Scale the model down
+                model.rotation.x = Math.PI; // Rotate the model to face the camera
+                scene.add(model);
+            });
+
+            const calculator = loader.load('lab/Calculator.glb', (gltf) => {
+                model = gltf.scene;
+                model.position.set(60, -10, -200);
+                model.scale.set(20, 30, 15); // Scale the model own
+                model.rotation.x = Math.PI; // Rotate the model to face the camera
+                model.rotation.y = Math.PI / -1.5; // Rotate the model to face the camera
+                scene.add(model);
+            });
+
+            const airplane = loader.load('lab/Airplane.glb', (gltf) => {
+                model = gltf.scene;
+                model.position.set(80, -70, -180);
+                model.scale.set(.3, .3, .2); // Scale the model down
+                model.rotation.x = Math.PI; // Rotate the model to face the camera
+                model.rotation.y = Math.PI / 1.9; // Rotate the model to face the camera
+                scene.add(model);
+            });
+
+            const board = loader.load('lab/Board.glb', (gltf) => {
+                model = gltf.scene;
+                model.position.set(90, 0, -140);
+                model.scale.set(7, 10, 10); // Scale the model down
+                model.rotation.x = Math.PI; // Rotate the model to face the camera
+                // model.rotation.y = Math.PI / 2.5; // Rotate the model to face the camera
+                scene.add(model);
+            });
+
+            const monitor = loader.load('lab/Monitor.glb', (gltf) => {
+                model = gltf.scene;
+                model.position.set(-10, -40, -130);
+                model.scale.set(.15, .15, .15); // Scale the model down
+                model.rotation.x = Math.PI / 2; // Rotate the model to face the camera
+                model.rotation.z = Math.PI / -2; // Rotate the model to face the camera
+                scene.add(model);
+            });
+
+            const mouse = loader.load('lab/Mouse.glb', (gltf) => {
+                model = gltf.scene;
+                model.position.set(20, -39, -140);
+                model.scale.set(.15, .15, .15); // Scale the model down
+                model.rotation.x = -Math.PI; // Rotate the model to face the camera
+                // model.rotation.z = Math.PI / -2; // Rotate the model to face the camera
+                scene.add(model);
+            });
+
+
+        };LabSection();
        const animate = () => {
             if (!isAnimatingWork) return;
             requestAnimationFrame(animate);
