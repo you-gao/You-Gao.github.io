@@ -121,7 +121,7 @@ function Home() {
 
 		// Create particles_y (around Y-axis)
 		const positions_y = [];
-		for (let i = 0; i < 22; i++) {
+		for (let i = 0; i < 23; i++) {
 		    const angle = i / 20 * Math.PI * 1.9;
 		    const x = Math.sin(angle) * 1.9;
 		    const y = 0;

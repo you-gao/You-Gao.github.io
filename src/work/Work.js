@@ -10,7 +10,7 @@ import { CameraHelper } from 'three';
 
 const Work = () => {
     const canvasRef = useRef(null);
-
+    const pressedKeys = {};
 
     function hideScrollbar() {
         document.documentElement.style.overflow = 'hidden';
@@ -43,18 +43,13 @@ const Work = () => {
         controls.target.set(0, -80, -1000); // Set the target to the center of the scene
         controls.enableRotate = true;
         controls.enablePan = false;
-        controls.enableZoom = true;
+        controls.enableZoom = false;
         return controls;
     }
-    var y_heights = {
-        "Ceiling": -100,
-        "Painting": -80,
-        "Floor": 0
-    }
 
-    function moveCamera(event, camera, controls) {
+    function moveCamera(camera, controls) {
         // Speed of movement
-        const speed = 10;
+        const speed = 1;
 
         // Get the current target position
         const targetPosition = controls.target.clone();
@@ -67,40 +62,22 @@ const Work = () => {
         direction.y = 0;
         direction.normalize(); // Re-normalize after modifying the Y component
 
-        // Move the camera based on the key pressed
-        switch (event.key) {
-            case 'ArrowUp': // Move forward toward the target
-                camera.position.addScaledVector(direction, speed);
-                break;
-            case 'w': // Move forward toward the target (alternative key)
-                camera.position.addScaledVector(direction, speed);
-                break;
-            case 'ArrowDown': // Move backward away from the target
-                camera.position.addScaledVector(direction, -speed);
-                break;
-            case 's': // Move backward away from the target (alternative key)
-                camera.position.addScaledVector(direction, -speed);
-                break;
-            case 'ArrowLeft': // Strafe left (perpendicular to the direction vector)
-                const left = new THREE.Vector3();
-                left.crossVectors(direction, camera.up).normalize(); // Perpendicular vector
-                camera.position.addScaledVector(left, speed);
-                break;
-            case 'a': // Strafe left (alternative key)
-                const leftAlt = new THREE.Vector3();
-                leftAlt.crossVectors(direction, camera.up).normalize(); // Perpendicular vector
-                camera.position.addScaledVector(leftAlt, speed);
-                break;
-            case 'ArrowRight': // Strafe right (opposite of left)
-                const right = new THREE.Vector3();
-                right.crossVectors(camera.up, direction).normalize(); // Perpendicular vector
-                camera.position.addScaledVector(right, speed); 
-               break;
-            case 'd': // Strafe right (alternative key)
-                const rightAlt = new THREE.Vector3();
-                rightAlt.crossVectors(camera.up, direction).normalize(); // Perpendicular vector
-                camera.position.addScaledVector(rightAlt, speed); 
-                break;
+        // Calculate strafe direction (left/right)
+        const strafe = new THREE.Vector3();
+        strafe.crossVectors(direction, camera.up).normalize(); // Perpendicular vector
+
+        // Apply movement based on pressed keys
+        if (pressedKeys['ArrowUp'] || pressedKeys['w']) {
+            camera.position.addScaledVector(direction, speed); // Move forward
+        }
+        if (pressedKeys['ArrowDown'] || pressedKeys['s']) {
+            camera.position.addScaledVector(direction, -speed); // Move backward
+        }
+        if (pressedKeys['ArrowLeft'] || pressedKeys['a']) {
+            camera.position.addScaledVector(strafe, speed); // Strafe left
+        }
+        if (pressedKeys['ArrowRight'] || pressedKeys['d']) {
+            camera.position.addScaledVector(strafe, -speed); // Strafe right
         }
 
         // Clamp the camera's position within the bounding box
@@ -136,13 +113,9 @@ const Work = () => {
         spherical.phi -= deltaY * sensitivity;   // Vertical rotation
 
         // // Clamp the vertical angle to prevent flipping
-        // const minPhi = 0.1; // Just above the horizon
-        // const maxPhi = Math.PI - 0.1; // Just below the opposite horizon
-        // spherical.phi = Math.max(minPhi, Math.min(maxPhi, spherical.phi));
-
-        // Prevent flipping by clamping `phi` near the poles
-        const epsilon = 0.01; // Small value to prevent flipping
-        spherical.phi = Math.max(epsilon, Math.min(Math.PI - epsilon, spherical.phi));
+        const minPhi = 0.1; // Just above the horizon
+        const maxPhi = Math.PI - 0.1; // Just below the opposite horizon
+        spherical.phi = Math.max(minPhi, Math.min(maxPhi, spherical.phi));
 
         // Convert back to Cartesian coordinates
         offset.setFromSpherical(spherical);
@@ -159,25 +132,6 @@ const Work = () => {
         controls.update();
     }
 
-    function onMouseMove(event, camera, scene) {
-        // Get the mouse position in normalized device coordinates (-1 to +1)
-        const mouseX = (event.clientX / window.innerWidth) * 2 - 1;
-        const mouseY = -(event.clientY / window.innerHeight) * 2 + 1;
-        // Create a raycaster
-        const raycaster = new THREE.Raycaster();
-        // Set the raycaster from the camera to the mouse position
-        raycaster.setFromCamera(new THREE.Vector2(mouseX, mouseY), camera);
-        // Calculate objects intersecting the picking ray
-        const intersects = raycaster.intersectObjects(scene.children, true);
-        if (intersects.length > 0) {
-            const intersectedObject = intersects[0].object;
-            // Perform actions based on the intersected object
-            if (intersectedObject.name === 'yourObjectName') {
-                // For example, change the color of the intersected object
-                intersectedObject.material.color.set(0xff0000);
-            }
-        }
-    }
 
     function wrapTexture(texture) {
         texture.wrapS = THREE.RepeatWrapping;
@@ -284,41 +238,118 @@ const Work = () => {
             addTextToScene(font, scene, 'Tessera Therapeutics');
             addTextToScene(font, scene, 'UVA BME Lab', [50, -150, -250]);
             addTextToScene(font, scene, 'Kinsale Insurance', [-233, -150, -250]);
-            const textGeometry = new TextGeometry("Education", {
+            let textGeometry = new TextGeometry("Education", {
                 font: font,
                 size: 15,
                 height: 1,
                 curveSegments: 12,
                 bevelEnabled: false
             });
-            const textMaterial = new THREE.MeshBasicMaterial({ color: 0x000000 });
-            const textMesh = new THREE.Mesh(textGeometry, textMaterial);
-            textMesh.position.set(500, -150, 50);
+            let textMaterial = new THREE.MeshBasicMaterial({ color: 0x000000 });
+            let textMesh = new THREE.Mesh(textGeometry, textMaterial);
+            textMesh.position.set(500, -150, 250);
             textMesh.rotation.x = 0;
             textMesh.rotation.z = Math.PI;
             textMesh.rotation.y = -Math.PI / 2;
             scene.add(textMesh);
 
-            const textGeometryp = new TextGeometry("Present Day", {
+            textGeometry = new TextGeometry("@ UVA", {
+                font: font,
+                size: 12,
+                height: 1,
+                curveSegments: 12,
+                bevelEnabled: false
+            });
+            textMaterial = new THREE.MeshBasicMaterial({ color: 0x000000 });
+            textMesh = new THREE.Mesh(textGeometry, textMaterial);
+            textMesh.position.set(500, -125, 250);
+            textMesh.rotation.x = 0;
+            textMesh.rotation.z = Math.PI;
+            textMesh.rotation.y = -Math.PI / 2;
+            scene.add(textMesh);
+
+            textGeometry = new TextGeometry("Present", {
+                font: font,
+                size: 14,
+                height: 1,
+                curveSegments: 12,
+                bevelEnabled: false
+            });
+            textMaterial = new THREE.MeshBasicMaterial({ color: 0x000000 });
+            textMesh = new THREE.Mesh(textGeometry, textMaterial);
+            textMesh.position.set(-500, -150, 180);
+            textMesh.rotation.x = 0;
+            textMesh.rotation.z = Math.PI;
+            textMesh.rotation.y = Math.PI / 2;
+            scene.add(textMesh);
+
+            textGeometry = new TextGeometry("Platform Engineering", {
+                font: font,
+                size: 12,
+                height: 1,
+                curveSegments: 12,
+                bevelEnabled: false
+            });
+            textMaterial = new THREE.MeshBasicMaterial({ color: 0x000000 });
+            textMesh = new THREE.Mesh(textGeometry, textMaterial);
+            textMesh.position.set(-500, -125, 90);
+            textMesh.rotation.x = 0;
+            textMesh.rotation.z = Math.PI;
+            textMesh.rotation.y = Math.PI / 2;
+            scene.add(textMesh);
+
+            textGeometry = new TextGeometry("Intern @", {
+                font: font,
+                size: 12,
+                height: 1,
+                curveSegments: 12,
+                bevelEnabled: false
+            });
+            textMaterial = new THREE.MeshBasicMaterial({ color: 0x000000 });
+            textMesh = new THREE.Mesh(textGeometry, textMaterial);
+            textMesh.position.set(-500, -100, 180);
+            textMesh.rotation.x = 0;
+            textMesh.rotation.z = Math.PI;
+            textMesh.rotation.y = Math.PI / 2;
+            scene.add(textMesh);
+
+            textGeometry = new TextGeometry("Day:", {
                 font: font,
                 size: 15,
                 height: 1,
                 curveSegments: 12,
                 bevelEnabled: false
             });
-            const textMaterialp = new THREE.MeshBasicMaterial({ color: 0x000000 });
-            const textMeshp = new THREE.Mesh(textGeometryp, textMaterialp);
-            textMeshp.position.set(-500, -150, -50);
-            textMeshp.rotation.x = 0;
-            textMeshp.rotation.z = Math.PI;
-            textMeshp.rotation.y = Math.PI / 2;
-            scene.add(textMeshp);
+
+            textMaterial = new THREE.MeshBasicMaterial({ color: 0x000000 });
+            textMesh = new THREE.Mesh(textGeometry, textMaterial);
+            textMesh.position.set(-490, -150, 250);
+            textMesh.rotation.x = 0;
+            textMesh.rotation.z = Math.PI;
+            textMesh.rotation.y = Math.PI;
+            scene.add(textMesh);
+
+            textGeometry = new TextGeometry("AvidXchange", {
+                font: font,
+                size: 12,
+                height: 1,
+                curveSegments: 12,
+                bevelEnabled: false
+            });
+
+            textMaterial = new THREE.MeshBasicMaterial({ color: 0x000000 });
+            textMesh = new THREE.Mesh(textGeometry, textMaterial);
+            textMesh.position.set(-490, -125, 250);
+            textMesh.rotation.x = 0;
+            textMesh.rotation.z = Math.PI;
+            textMesh.rotation.y = Math.PI;
+            scene.add(textMesh);
         });
 
         // Text on Floor
         fontLoader.load('https://threejs.org/examples/fonts/helvetiker_regular.typeface.json', (font) => {
             addTextToFloor(font, scene, 'Biomanufacturing Intern', [410, 0, -50]);
-            addTextToFloor(font, scene, 'Research Assistant', [35, -5, -50]);
+            addTextToFloor(font, scene, 'Research Assistant', [55, -5, -50]);
             addTextToFloor(font, scene, 'Devops Intern', [-265, -5, -50]);
         });
 
@@ -332,7 +363,7 @@ const Work = () => {
        const animate = () => {
             if (!isAnimatingWork) return;
             requestAnimationFrame(animate);
-            // Update the camera position to smoothly move towards the target position
+            moveCamera(camera, controls);
             controls.update();
             renderer.render(scene, camera);
 
@@ -364,7 +395,22 @@ const Work = () => {
             if (document.pointerLockElement === canvasRef.current) {
                 panCamera(event, controls);
             }
+        });
+        window.addEventListener('wheel', (event) => {
+            if (event.deltaY < 0) {
+                moveCamera({ key: 'wheeldown' }, camera, controls);
+            }
+            if (event.deltaY > 0) {
+                moveCamera({ key: 'wheelup' }, camera, controls);
+            }
+        });
 
+        window.addEventListener('keydown', (event) => {
+            pressedKeys[event.key] = true;
+        });
+
+        window.addEventListener('keyup', (event) => {
+            pressedKeys[event.key] = false;
         });
 
 
