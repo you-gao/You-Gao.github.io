@@ -480,7 +480,7 @@ const Work = () => {
         fontLoader.load('https://threejs.org/examples/fonts/helvetiker_regular.typeface.json', (font) => {
             addTextToScene(font, scene, '2023', [300, 0, -80]);
             addTextToScene(font, scene, '2023', [-50, 0, -80]);
-            addTextToScene(font, scene, '2023', [-350, 0, -80]);
+            addTextToScene(font, scene, '2024', [-350, 0, -80]);
         });
 
 
@@ -573,6 +573,63 @@ const Work = () => {
 
         };EducationSection();
 
+        const WorkSection = () => {
+            const construction = loader.load('currentJob/Construction.glb', (gltf) => {
+                model = gltf.scene;
+                model.position.set(-450, -40, 200);
+                model.scale.set(70, 70, 70); // Scale the model down
+                model.rotation.y = Math.PI / -1.1; // Rotate the model to face the camera
+                model.rotation.x = Math.PI; // Rotate the model to face the camera
+                scene.add(model);
+            });
+        };WorkSection();
+
+        const KinsaleSection = () => {
+            const duck = loader.load('kinsale/Duck.glb', (gltf) => {
+                model = gltf.scene;
+                model.position.set(-425, -5, -110);
+                model.scale.set(5, 5, 5); // Scale the model down
+                model.rotation.y = Math.PI / 1.1; // Rotate the model to face the camera
+                model.rotation.x = Math.PI; // Rotate the model to face the camera
+                scene.add(model);
+            });
+
+            const duck1 = loader.load('kinsale/Duck.glb', (gltf) => {
+                model = gltf.scene;
+                model.position.set(-220, -5, -110);
+                model.scale.set(5, 5, 5); // Scale the model down
+                model.rotation.y = Math.PI / -1.1; // Rotate the model to face the camera
+                model.rotation.x = Math.PI; // Rotate the model to face the camera
+                scene.add(model);
+            });
+
+            const arcade = loader.load('kinsale/Arcade.glb', (gltf) => {
+                model = gltf.scene;
+                model.position.set(-325, -40, -150);
+                model.scale.set(15, 15, 15); // Scale the model down
+                // model.rotation.y = Mat; // Rotate the model to face the camera
+                model.rotation.x = Math.PI; // Rotate the model to face the camera
+                scene.add(model);
+            });
+
+            const doorway = loader.load('kinsale/Doorway.glb', (gltf) => {
+                model = gltf.scene;
+                model.position.set(-410, 0, -230);
+                model.scale.set(100, 100, 100); // Scale the model down
+                model.rotation.y = Math.PI / -1.5; // Rotate the model to face the camera
+                model.rotation.x = Math.PI; // Rotate the model to face the camera
+                scene.add(model);
+            });
+
+            const train = loader.load('kinsale/Train.glb', (gltf) => {
+                model = gltf.scene;
+                model.position.set(-250, -10, -200);
+                model.scale.set(50, 50, 50); // Scale the model down
+                model.rotation.y = Math.PI / -1.5; // Rotate the model to face the camera
+                model.rotation.x = Math.PI; // Rotate the model to face the camera
+                scene.add(model);
+            });
+        };KinsaleSection();
        const animate = () => {
             if (!isAnimatingWork) return;
             requestAnimationFrame(animate);
