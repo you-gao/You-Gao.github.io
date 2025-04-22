@@ -7,6 +7,8 @@ import { FontLoader } from 'three/examples/jsm/loaders/FontLoader';
 import { TextGeometry } from 'three/examples/jsm/geometries/TextGeometry';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader';
 import { CameraHelper } from 'three';
+import { DirectionalLightHelper } from 'three';
+import { PointLightHelper } from 'three';
 
 const Work = () => {
     const canvasRef = useRef(null);
@@ -48,6 +50,14 @@ const Work = () => {
     }
 
     function moveCamera(camera, controls) {
+
+        if (!camera || !camera.position) {
+            console.error("Camera is not properly initialized.");
+            return;
+        }      
+        if (camera.position.y > -50) {
+            camera.position.y = -50; // Prevent camera from going below a certain height
+        }
         // Speed of movement
         const speed = 1;
 
@@ -91,7 +101,6 @@ const Work = () => {
             minZ: -225,
             maxZ: 225,
         };
-        console.log(camera.position.x, camera.position.z);
 
         camera.position.x = Math.max(boundingBox.minX, Math.min(boundingBox.maxX, camera.position.x));
         camera.position.z = Math.max(boundingBox.minZ, Math.min(boundingBox.maxZ, camera.position.z));
@@ -116,10 +125,8 @@ const Work = () => {
         spherical.theta += deltaX * sensitivity; // Horizontal rotation
         spherical.phi -= deltaY * sensitivity;   // Vertical rotation
 
-        // // Clamp the vertical angle to prevent flipping
-        const minPhi = 0.1; // Just above the horizon
-        const maxPhi = Math.PI - 0.1; // Just below the opposite horizon
-        spherical.phi = Math.max(minPhi, Math.min(maxPhi, spherical.phi));
+         const epsilon = 0.02; // Small value to prevent flipping
+        spherical.phi = Math.max(epsilon, Math.min(Math.PI - epsilon, spherical.phi));
 
         // Convert back to Cartesian coordinates
         offset.setFromSpherical(spherical);
@@ -147,10 +154,10 @@ const Work = () => {
         
         let planeMaterial;
         if (typeof texture === 'object' && texture.color) {
-            planeMaterial = new THREE.MeshBasicMaterial({ color: texture.color, side: THREE.DoubleSide });
+            planeMaterial = new THREE.MeshStandardMaterial({ color: texture.color, side: THREE.DoubleSide });
         }
         else if (texture instanceof THREE.Texture) {
-            planeMaterial = new THREE.MeshBasicMaterial({ map: texture, side: THREE.DoubleSide });
+            planeMaterial = new THREE.MeshStandardMaterial({ map: texture, side: THREE.DoubleSide });
         }
         const plane = new THREE.Mesh(planeGeometry, planeMaterial);
         plane.position.set(...location);
@@ -163,10 +170,10 @@ const Work = () => {
 
         let wallMaterial;
         if (typeof texture === 'object' && texture.color) {
-            wallMaterial = new THREE.MeshBasicMaterial({ color: texture.color, side: THREE.DoubleSide });
+            wallMaterial = new THREE.MeshStandardMaterial({ color: texture.color, side: THREE.DoubleSide });
         }
         else if (texture instanceof THREE.Texture) {
-            wallMaterial = new THREE.MeshBasicMaterial({ map: texture, side: THREE.DoubleSide });
+            wallMaterial = new THREE.MeshStandardMaterial({ map: texture, side: THREE.DoubleSide });
         }   
         const wall = new THREE.Mesh(wallGeometry, wallMaterial);
         wall.position.set(...location);
@@ -179,10 +186,10 @@ const Work = () => {
 
         let wallMaterial;
         if (typeof texture === 'object' && texture.color) {
-            wallMaterial = new THREE.MeshBasicMaterial({ color: texture.color, side: THREE.DoubleSide });
+            wallMaterial = new THREE.MeshStandardMaterial({ color: texture.color, side: THREE.DoubleSide });
         }
         else if (texture instanceof THREE.Texture) {
-            wallMaterial = new THREE.MeshBasicMaterial({ map: texture, side: THREE.DoubleSide });
+            wallMaterial = new THREE.MeshStandardMaterial({ map: texture, side: THREE.DoubleSide });
         }   
         const wall = new THREE.Mesh(wallGeometry, wallMaterial);
         wall.position.set(...location);
@@ -190,6 +197,36 @@ const Work = () => {
         return wall;
     }
 
+    function setUpLights(scene) {
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.25); // Ambient light for overall illumination
+        scene.add(ambientLight);
+
+        const light = new THREE.PointLight(0xffffff, 50000, 0); // PointLight for 3D lighting
+        console.log(light.position);
+        light.position.set(0, -200, 50); // Set the light position
+        scene.add(light);
+
+        const light2 = new THREE.PointLight(0xffffff, 50000, 0); // PointLight for 3D lighting
+        console.log(light2.position);
+        light2.position.set(200, -200, 50); // Set the light position
+        scene.add(light2);
+
+        const light3 = new THREE.PointLight(0xffffff, 50000, 0); // PointLight for 3D lighting
+        light3.position.set(-200, -200, 50); // Set the light position
+        scene.add(light3);
+
+        const light4 = new THREE.PointLight(0xffffff, 10000, 0); // PointLight for 3D lighting
+        light4.position.set(400, -200, 50); // Set the light position
+        scene.add(light4);
+
+        const light5 = new THREE.PointLight(0xffffff, 10000, 0); // PointLight for 3D lighting
+        light5.position.set(-400, -200, 50); // Set the light position
+        scene.add(light5);
+
+        // Add a helper for the light
+        const lightHelper = new THREE.PointLightHelper(light, 10); // 10 is the size of the helper
+        scene.add(lightHelper);
+    }
 
     useEffect(() => {
         hideScrollbar();
@@ -211,7 +248,11 @@ const Work = () => {
         // scene.add(cameraHelper);
 
         // MAIN STAGE
-        
+        const ambientLight = new THREE.AmbientLight(0xffffff, 4); // Ambient light for overall illumination
+        scene.add(ambientLight);
+
+        // setUpLights(scene);
+            
         texture = { color: 0xfffff0 };
         plane = buildFloor(texture, [1000, 500], [0, 0, 0]);
         scene.add(plane);
@@ -228,7 +269,18 @@ const Work = () => {
         plane = buildYWall(texture, [500, 1000], [-500, 0, 0]);
         scene.add(plane);
 
+        // Pin Board
+        texture = { color: 0xf5f5dc };
+        plane = buildZWall(texture, [125, 150], [-200, -100, 249]);
+        scene.add(plane);
+        plane = buildZWall(texture, [125, 150], [250, -100, 249]);
+        scene.add(plane);
+        plane = buildZWall(texture, [125, 150], [25, -100, 249]);
+        scene.add(plane);
+
+
         // Platforms
+        texture = { color: 0xdadada };
         plane = buildFloor(texture, [250, 200], [325, -5, -200]);
         scene.add(plane);
         plane = buildFloor(texture, [250, 200], [-325, -5, -200]);
@@ -243,14 +295,14 @@ const Work = () => {
             addTextToScene(font, scene, 'Kinsale Insurance', [-233, -150, -250]);
             let textGeometry = new TextGeometry("Education", {
                 font: font,
-                size: 15,
+                size: 9,
                 height: 1,
                 curveSegments: 12,
                 bevelEnabled: false
             });
-            let textMaterial = new THREE.MeshBasicMaterial({ color: 0x000000 });
+            let textMaterial = new THREE.MeshStandardMaterial({ color: 0x000000 });
             let textMesh = new THREE.Mesh(textGeometry, textMaterial);
-            textMesh.position.set(500, -150, 250);
+            textMesh.position.set(500, -145, 250);
             textMesh.rotation.x = 0;
             textMesh.rotation.z = Math.PI;
             textMesh.rotation.y = -Math.PI / 2;
@@ -263,7 +315,7 @@ const Work = () => {
                 curveSegments: 12,
                 bevelEnabled: false
             });
-            textMaterial = new THREE.MeshBasicMaterial({ color: 0x000000 });
+            textMaterial = new THREE.MeshStandardMaterial({ color: 0x000000 });
             textMesh = new THREE.Mesh(textGeometry, textMaterial);
             textMesh.position.set(500, -125, 250);
             textMesh.rotation.x = 0;
@@ -278,7 +330,7 @@ const Work = () => {
                 curveSegments: 12,
                 bevelEnabled: false
             });
-            textMaterial = new THREE.MeshBasicMaterial({ color: 0x000000 });
+            textMaterial = new THREE.MeshStandardMaterial({ color: 0x000000 });
             textMesh = new THREE.Mesh(textGeometry, textMaterial);
             textMesh.position.set(500, -100, 250);
             textMesh.rotation.x = 0;
@@ -293,7 +345,7 @@ const Work = () => {
                 curveSegments: 12,
                 bevelEnabled: false
             });
-            textMaterial = new THREE.MeshBasicMaterial({ color: 0x000000 });
+            textMaterial = new THREE.MeshStandardMaterial({ color: 0x000000 });
             textMesh = new THREE.Mesh(textGeometry, textMaterial);
             textMesh.position.set(470, -125, 250);
             textMesh.rotation.x = 0;
@@ -308,7 +360,7 @@ const Work = () => {
                 curveSegments: 12,
                 bevelEnabled: false
             });
-            textMaterial = new THREE.MeshBasicMaterial({ color: 0x000000 });
+            textMaterial = new THREE.MeshStandardMaterial({ color: 0x000000 });
             textMesh = new THREE.Mesh(textGeometry, textMaterial);
             textMesh.position.set(445, -100, 250);
             textMesh.rotation.x = 0;
@@ -316,31 +368,31 @@ const Work = () => {
             textMesh.rotation.y = Math.PI;
             scene.add(textMesh);
 
-            textGeometry = new TextGeometry("Present", {
+            textGeometry = new TextGeometry("Current", {
                 font: font,
-                size: 14,
+                size: 9,
                 height: 1,
                 curveSegments: 12,
                 bevelEnabled: false
             });
-            textMaterial = new THREE.MeshBasicMaterial({ color: 0x000000 });
+            textMaterial = new THREE.MeshStandardMaterial({ color: 0x000000 });
             textMesh = new THREE.Mesh(textGeometry, textMaterial);
-            textMesh.position.set(-500, -150, 180);
+            textMesh.position.set(-500, -145, 205);
             textMesh.rotation.x = 0;
             textMesh.rotation.z = Math.PI;
             textMesh.rotation.y = Math.PI / 2;
             scene.add(textMesh);
 
-            textGeometry = new TextGeometry("Platform Engineering", {
+            textGeometry = new TextGeometry("Platform", {
                 font: font,
-                size: 12,
+                size: 10,
                 height: 1,
                 curveSegments: 12,
                 bevelEnabled: false
             });
-            textMaterial = new THREE.MeshBasicMaterial({ color: 0x000000 });
+            textMaterial = new THREE.MeshStandardMaterial({ color: 0x000000 });
             textMesh = new THREE.Mesh(textGeometry, textMaterial);
-            textMesh.position.set(-500, -125, 90);
+            textMesh.position.set(-500, -125, 195);
             textMesh.rotation.x = 0;
             textMesh.rotation.z = Math.PI;
             textMesh.rotation.y = Math.PI / 2;
@@ -353,25 +405,41 @@ const Work = () => {
                 curveSegments: 12,
                 bevelEnabled: false
             });
-            textMaterial = new THREE.MeshBasicMaterial({ color: 0x000000 });
+            textMaterial = new THREE.MeshStandardMaterial({ color: 0x000000 });
             textMesh = new THREE.Mesh(textGeometry, textMaterial);
-            textMesh.position.set(-500, -100, 180);
+            textMesh.position.set(-500, -105, 185);
             textMesh.rotation.x = 0;
             textMesh.rotation.z = Math.PI;
             textMesh.rotation.y = Math.PI / 2;
             scene.add(textMesh);
 
-            textGeometry = new TextGeometry("Day:", {
+            textGeometry = new TextGeometry("Role:", {
                 font: font,
-                size: 15,
+                size: 9,
                 height: 1,
                 curveSegments: 12,
                 bevelEnabled: false
             });
 
-            textMaterial = new THREE.MeshBasicMaterial({ color: 0x000000 });
+            textMaterial = new THREE.MeshStandardMaterial({ color: 0x000000 });
             textMesh = new THREE.Mesh(textGeometry, textMaterial);
-            textMesh.position.set(-490, -150, 250);
+            textMesh.position.set(-490, -145, 250);
+            textMesh.rotation.x = 0;
+            textMesh.rotation.z = Math.PI;
+            textMesh.rotation.y = Math.PI;
+            scene.add(textMesh);
+
+            textGeometry = new TextGeometry("Engineering", {
+                font: font,
+                size: 11,
+                height: 1,
+                curveSegments: 12,
+                bevelEnabled: false
+            });
+
+            textMaterial = new THREE.MeshStandardMaterial({ color: 0x000000 });
+            textMesh = new THREE.Mesh(textGeometry, textMaterial);
+            textMesh.position.set(-490, -125, 250);
             textMesh.rotation.x = 0;
             textMesh.rotation.z = Math.PI;
             textMesh.rotation.y = Math.PI;
@@ -385,13 +453,20 @@ const Work = () => {
                 bevelEnabled: false
             });
 
-            textMaterial = new THREE.MeshBasicMaterial({ color: 0x000000 });
+            textMaterial = new THREE.MeshStandardMaterial({ color: 0x000000 });
             textMesh = new THREE.Mesh(textGeometry, textMaterial);
-            textMesh.position.set(-490, -125, 250);
+            textMesh.position.set(-490, -105, 250);
             textMesh.rotation.x = 0;
             textMesh.rotation.z = Math.PI;
             textMesh.rotation.y = Math.PI;
             scene.add(textMesh);
+        });
+
+        // Text on Back Wall
+        fontLoader.load('https://threejs.org/examples/fonts/helvetiker_regular.typeface.json', (font) => {
+            addTextToSceneBack(font, scene, 'Tooling', [-250, -150, 250]);
+            addTextToSceneBack(font, scene, 'Frameworks', [-40, -125, 250]);
+            addTextToSceneBack(font, scene, 'Languages', [200, -100, 250]);
         });
 
         // Text on Floor
@@ -407,6 +482,96 @@ const Work = () => {
             addTextToScene(font, scene, '2023', [-50, 0, -80]);
             addTextToScene(font, scene, '2023', [-350, 0, -80]);
         });
+
+
+        const EducationSection = () => {
+            // load education/bookshelf.glb model
+            const bookshelf = loader.load('education/bookshelf.glb', (gltf) => {
+                model = gltf.scene;
+                model.position.set(495, -60, 90);
+                model.scale.set(15, 25, 10); // Scale the model down
+                model.rotation.y = Math.PI / 2; // Rotate the model to face the camera
+                scene.add(model);
+            });
+
+            const desk = loader.load('education/Desk.glb', (gltf) => {
+                model = gltf.scene;
+                model.position.set(475, 0, 220);
+                model.scale.set(90, 100, 80); // Scale the model down
+                model.rotation.y = -Math.PI / 2; // Rotate the model to face the camera
+                model.rotation.x = Math.PI ; // Rotate the model to face the camera
+                scene.add(model);
+            });
+
+            const chair = loader.load('education/ExecutiveChair.glb', (gltf) => {
+                model = gltf.scene;
+                model.position.set(450, -15, 200);
+                model.scale.set(50, 50, 50); // Scale the model down
+                model.rotation.y = Math.PI / 2; // Rotate the model to face the camera
+                model.rotation.x = Math.PI; // Rotate the model to face the camera
+                scene.add(model);
+            });
+
+            const laptop = loader.load('education/Laptop.glb', (gltf) => {
+                model = gltf.scene;
+                model.position.set(475, -43, 200);
+                model.scale.set(.75, .75, .75); // Scale the model down
+                model.rotation.z = -Math.PI / 2; // Rotate the model to face the camera
+                model.rotation.x = Math.PI / 2; // Rotate the model to face the camera
+                // model.rotation.y = Math.PI; // Rotate the model to face the camera
+                scene.add(model);
+            });
+
+            const wallart = loader.load('education/WallArt.glb', (gltf) => {
+                model = gltf.scene;
+                model.position.set(495, -110, 160);
+                model.scale.set(70, 70, 70); // Scale the model down
+                model.rotation.y = Math.PI / 2; // Rotate the model to face the camera
+                scene.add(model);
+            });
+
+            const plant = loader.load('education/Plant.glb', (gltf) => {
+                model = gltf.scene;
+                model.position.set(490, -55, 155);
+                model.scale.set(10, 10, 10); // Scale the model down
+                model.rotation.x = Math.PI; // Rotate the model to face the camera
+                scene.add(model);
+            });
+
+            const flowerpot = loader.load('education/FlowerPot.glb', (gltf) => {
+                model = gltf.scene;
+                model.position.set(480, -170, 85);
+                model.scale.set(30, 30, 30); // Scale the model down
+                model.rotation.x = Math.PI; // Rotate the model to face the camera
+                scene.add(model);
+            });
+
+            const soda = loader.load('education/Soda.glb', (gltf) => {
+                model = gltf.scene;
+                model.position.set(440, 0, 235);
+                model.scale.set(1, 1, 1); // Scale the model down
+                model.rotation.x = Math.PI; // Rotate the model to face the camera
+                scene.add(model);
+            });
+
+            const soda2 = loader.load('education/Soda.glb', (gltf) => {
+                model = gltf.scene;
+                model.position.set(430, -3, 235);
+                model.scale.set(1, 1, 1); // Scale the model down
+                model.rotation.x = Math.PI / 2; // Rotate the model to face the camera
+                scene.add(model);
+            });
+
+            const Snorlax = loader.load('education/Snorlax.glb', (gltf) => {
+                model = gltf.scene;
+                model.position.set(375, -30, 230);
+                model.scale.set(125, 125, 125); // Scale the model down
+                model.rotation.y = Math.PI; // Rotate the model to face the camera
+                model.rotation.x = Math.PI; // Rotate the model to face the camera
+                scene.add(model);
+            });
+
+        };EducationSection();
 
        const animate = () => {
             if (!isAnimatingWork) return;
@@ -424,7 +589,6 @@ const Work = () => {
             renderer.setSize(window.innerWidth, window.innerHeight);
         });
 
-        window.addEventListener('keydown', (event) => moveCamera(event, camera, controls));
         window.addEventListener('pointerlockchange', () => {
             camera.position.set(0, -50, 100); // Reset camera position on resize
             if (document.pointerLockElement === canvasRef.current) {
@@ -442,14 +606,6 @@ const Work = () => {
         window.addEventListener('mousemove', (event) => {
             if (document.pointerLockElement === canvasRef.current) {
                 panCamera(event, controls);
-            }
-        });
-        window.addEventListener('wheel', (event) => {
-            if (event.deltaY < 0) {
-                moveCamera({ key: 'wheeldown' }, camera, controls);
-            }
-            if (event.deltaY > 0) {
-                moveCamera({ key: 'wheelup' }, camera, controls);
             }
         });
 
@@ -506,11 +662,28 @@ function addTextToScene(font, scene, text, location = [433, -150, -250]) {
         curveSegments: 12,
         bevelEnabled: false
     });
-    const textMaterial = new THREE.MeshBasicMaterial({ color: 0x000000 });
+    const textMaterial = new THREE.MeshStandardMaterial({ color: 0x000000 });
     const textMesh = new THREE.Mesh(textGeometry, textMaterial);
     textMesh.position.set(...location);
     textMesh.rotation.x = 0;
     textMesh.rotation.z = Math.PI;
+    scene.add(textMesh);
+}
+
+function addTextToSceneBack(font, scene, text, location = [433, -150, -250]) {
+    const textGeometry = new TextGeometry(text, {
+        font: font,
+        size: 10,
+        height: 2,
+        curveSegments: 12,
+        bevelEnabled: false
+    });
+    const textMaterial = new THREE.MeshStandardMaterial({ color: 0x000000 });
+    const textMesh = new THREE.Mesh(textGeometry, textMaterial);
+    textMesh.position.set(...location);
+    textMesh.rotation.x = 0;
+    textMesh.rotation.z = Math.PI;
+    textMesh.rotation.y = Math.PI; // Rotate the text to face the camera
     scene.add(textMesh);
 }
 
@@ -522,7 +695,7 @@ function addTextToFloor(font, scene, text, location = [433, 0, -250]) {
         curveSegments: 12,
         bevelEnabled: false
     });
-    const textMaterial = new THREE.MeshBasicMaterial({ color: 0x000000 });
+    const textMaterial = new THREE.MeshStandardMaterial({ color: 0x000000 });
     const textMesh = new THREE.Mesh(textGeometry, textMaterial);
     textMesh.position.set(...location);
     textMesh.rotation.x = -Math.PI / 2; // Rotate the text to be flat on the floor

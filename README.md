@@ -1,14 +1,9 @@
 # My Developer Page 
 
+## Attributions
 
-## To-Do:
-* Work Decor
-* Clean Public Files
-* Font Resizing and Viewport
+* Bookshelf by Wanja Pflüger [CC-BY] via Poly Pizza
 
-## Bugs:
-* 110% Zoom Breaks Last Project Panel (idk)
-* First Panel Animation in About Me, Desyncs (i need to learn more on css and js)
 
 ## Available Scripts
 
