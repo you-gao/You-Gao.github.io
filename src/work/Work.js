@@ -51,8 +51,12 @@ const Work = () => {
         // Speed of movement
         const speed = 1;
 
-        // Get the current target position
-        const targetPosition = controls.target.clone();
+        try {
+            // Get the current target position
+            var targetPosition = controls.target.clone();
+        } catch {
+            return;
+        }
 
         // Calculate the direction vector from the camera to the target
         const direction = new THREE.Vector3();
@@ -131,7 +135,6 @@ const Work = () => {
         // Notify controls to update
         controls.update();
     }
-
 
     function wrapTexture(texture) {
         texture.wrapS = THREE.RepeatWrapping;
@@ -266,6 +269,51 @@ const Work = () => {
             textMesh.rotation.x = 0;
             textMesh.rotation.z = Math.PI;
             textMesh.rotation.y = -Math.PI / 2;
+            scene.add(textMesh);
+
+            textGeometry = new TextGeometry("+ DS", {
+                font: font,
+                size: 12,
+                height: 1,
+                curveSegments: 12,
+                bevelEnabled: false
+            });
+            textMaterial = new THREE.MeshBasicMaterial({ color: 0x000000 });
+            textMesh = new THREE.Mesh(textGeometry, textMaterial);
+            textMesh.position.set(500, -100, 250);
+            textMesh.rotation.x = 0;
+            textMesh.rotation.z = Math.PI;
+            textMesh.rotation.y = -Math.PI / 2;
+            scene.add(textMesh);
+
+            textGeometry = new TextGeometry("CS", {
+                font: font,
+                size: 12,
+                height: 1,
+                curveSegments: 12,
+                bevelEnabled: false
+            });
+            textMaterial = new THREE.MeshBasicMaterial({ color: 0x000000 });
+            textMesh = new THREE.Mesh(textGeometry, textMaterial);
+            textMesh.position.set(470, -125, 250);
+            textMesh.rotation.x = 0;
+            textMesh.rotation.z = Math.PI;
+            textMesh.rotation.y = Math.PI;
+            scene.add(textMesh);
+
+            textGeometry = new TextGeometry("& GDS", {
+                font: font,
+                size: 12,
+                height: 1,
+                curveSegments: 12,
+                bevelEnabled: false
+            });
+            textMaterial = new THREE.MeshBasicMaterial({ color: 0x000000 });
+            textMesh = new THREE.Mesh(textGeometry, textMaterial);
+            textMesh.position.set(445, -100, 250);
+            textMesh.rotation.x = 0;
+            textMesh.rotation.z = Math.PI;
+            textMesh.rotation.y = Math.PI;
             scene.add(textMesh);
 
             textGeometry = new TextGeometry("Present", {
