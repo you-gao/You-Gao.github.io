@@ -460,102 +460,11 @@ const Work = () => {
             lamp_light1.decay = .2; // Set the decay of the light
             scene.add(lamp_light1);
 
+            const lamp_light_helper1 = new THREE.PointLightHelper(lamp_light1, 10); // 10 is the size of the helper
+            scene.add(lamp_light_helper1);
+
         });
-        // const wall = loader.load('stage/WallNormal.glb', (gltf) => {
-        //     model = gltf.scene;
-        //     model.position.set(400, 40, -240);
-        //     model.scale.set(60, 50, 10); // Scale the model down
-        //     model.rotation.x = Math.PI; // Rotate the model to face the camera
-        //     model.rotation.y = Math.PI; // Rotate the model to face the camera
-        //     scene.add(model);
 
-        //     const wall1 = model.clone();
-        //     model.position.set(175, 40, -240);
-        //     scene.add(wall1);
-
-        //     const wall2 = model.clone();
-        //     model.position.set(-50, 40, -240);
-        //     scene.add(wall2);
-
-        //     const wall3 = model.clone();
-        //     model.position.set(-275, 40, -240);
-        //     scene.add(wall3);
-
-        //     const wall4 = model.clone();
-        //     model.position.set(-500, 40, -240);
-        //     scene.add(wall4);
-
-        //     const wall5 = model.clone();
-        //     model.position.set(400, 40, 275);
-        //     scene.add(wall5);
-
-        //     const wall6 = model.clone();
-        //     model.position.set(175, 40, 275);
-        //     scene.add(wall6);
-
-        //     const wall7 = model.clone();
-        //     model.position.set(-50, 40, 275);
-        //     scene.add(wall7);
-
-        //     const wall8 = model.clone();
-        //     model.position.set(-275, 40, 275);
-        //     scene.add(wall8);
-
-        //     const wall9 = model.clone();
-        //     model.position.set(-500, 40, 275);
-        //     scene.add(wall9);
-        // });
-
-        // const sidewalls = loader.load('stage/Wall.glb', (gltf) => {
-        //     model = gltf.scene;
-        //     model.position.set(482, 40, 220);
-        //     model.scale.set(30, 50, 10); // Scale the model down
-        //     model.rotation.x = Math.PI; // Rotate the model to face the camera
-        //     model.rotation.y = Math.PI/-2; // Rotate the model to face the camera
-        //     scene.add(model);
-
-        //     const sidewall1 = model.clone();
-        //     model.position.set(482, 40, 100);
-        //     scene.add(sidewall1);
-
-        //     const sidewall2 = model.clone();
-        //     model.position.set(482, 40, -20);
-        //     scene.add(sidewall2);
-
-        //     const sidewall3 = model.clone();
-        //     model.position.set(482, 40, -140);
-        //     scene.add(sidewall3);
-
-        //     const sidewall4 = model.clone();
-        //     model.position.set(482, 40, -260);
-        //     scene.add(sidewall4);
-
-        //     const sidewall5 = model.clone();
-        //     model.position.set(-482, 40, 220);
-        //     model.rotation.y = Math.PI/2; // Rotate the model to face the camera
-        //     scene.add(sidewall5);
-
-        //     const sidewall6 = model.clone();
-        //     model.position.set(-482, 40, 100);
-        //     model.rotation.y = Math.PI/2; // Rotate the model to face the camera
-        //     scene.add(sidewall6);
-
-        //     const sidewall7 = model.clone();
-        //     model.position.set(-482, 40, -20);
-        //     model.rotation.y = Math.PI/2; // Rotate the model to face the camera
-        //     scene.add(sidewall7);
-
-        //     const sidewall8 = model.clone();
-        //     model.position.set(-482, 40, -140);
-        //     model.rotation.y = Math.PI/2; // Rotate the model to face the camera
-        //     scene.add(sidewall8);
-
-        //     const sidewall9 = model.clone();
-        //     model.position.set(-482, 40, -260);
-        //     model.rotation.y = Math.PI/2; // Rotate the model to face the camera
-        //     scene.add(sidewall9);
-
-        // });
         texture = { color: 0xe6e6e6 };
         plane = buildZWall(texture, [500, 1000], [0, -100, 250]);
         scene.add(plane);
@@ -595,19 +504,11 @@ const Work = () => {
 
         });
 
-        // texture = { color: 0xdadada };
-        // plane = buildFloor(texture, [250, 200], [325, -5, -200]);
-        // scene.add(plane);
-        // plane = buildFloor(texture, [250, 200], [-325, -5, -200]);
-        // scene.add(plane);
-        // plane = buildFloor(texture, [250, 200], [0, -5, -200]);
-        // scene.add(plane);
-
         // Text on Walls
         fontLoader.load('https://threejs.org/examples/fonts/helvetiker_regular.typeface.json', (font) => {
             addTextToScene(font, scene, 'Tessera Therapeutics');
             addTextToScene(font, scene, '/Biomanufacturing Intern', [441, -130, -250]);
-            addTextToScene(font, scene, 'UVA BME Lab', [70, -160, -250]);
+            addTextToScene(font, scene, 'Fallahi-Si Lab', [70, -160, -250]);
             addTextToScene(font, scene, '/Research Assistant', [78, -130, -250]);
             addTextToScene(font, scene, 'Kinsale Insurance', [-245, -160, -250]);
             addTextToScene(font, scene, '/Devops Intern', [-240, -130, -250]);
@@ -781,82 +682,82 @@ const Work = () => {
         });
 
         // // Epigraphs
-        // const Epigraphs = () => {
-        //     const graph1 = textureLoader.load('text/kinsale.jpeg', (texture) => {
-        //         texture.magFilter = THREE.LinearFilter; // Set the magFilter to LinearFilter
-        //         texture.minFilter = THREE.LinearMipMapLinearFilter; // Set the minFilter to LinearMipMapLinearFilter
-        //         texture.anisotropy = renderer.capabilities.getMaxAnisotropy(); // Set anisotropy to the maximum supported value
-        //         const planeGeometry = new THREE.PlaneGeometry(20, 20);
-        //         const planeMaterial = new THREE.MeshBasicMaterial({ map: texture , side: THREE.DoubleSide,
-        //             transparent: true,
-        //             alphaTest: 0.5,
-        //         });
-        //         const plane = new THREE.Mesh(planeGeometry, planeMaterial);
-        //         plane.scale.set(7, 5, 1); 
-        //         plane.position.set(-325, -85, -247);
-        //         plane.rotation.x = Math.PI; 
-        //         plane.rotation.y = Math.PI; 
-        //         scene.add(plane);
-        //     });
-        //     // frame.glb
-        //     const frame1  = loader.load('text/frame.glb', (gltf) => {
-        //         model = gltf.scene;
-        //         model.position.set(-325, -85, -247);
-        //         model.scale.set(50, 200, 285); // Scale the model down
-        //         model.rotation.x = Math.PI; // Rotate the model to face the camera
-        //         model.rotation.y = Math.PI/2; // Rotate the model to face the camera
-        //         scene.add(model);
-        //     });
+        const Epigraphs = () => {
+            const graph1 = textureLoader.load('text/kinsale.png', (texture) => {
+                texture.magFilter = THREE.LinearFilter; // Set the magFilter to LinearFilter
+                texture.minFilter = THREE.LinearMipMapLinearFilter; // Set the minFilter to LinearMipMapLinearFilter
+                texture.anisotropy = renderer.capabilities.getMaxAnisotropy(); // Set anisotropy to the maximum supported value
+                const planeGeometry = new THREE.PlaneGeometry(20, 20);
+                const planeMaterial = new THREE.MeshBasicMaterial({ map: texture , side: THREE.DoubleSide,
+                    transparent: true,
+                    alphaTest: 0.5,
+                });
+                const plane = new THREE.Mesh(planeGeometry, planeMaterial);
+                plane.scale.set(4, 3, 1); 
+                plane.position.set(-315, -65, -247);
+                plane.rotation.x = Math.PI; 
+                plane.rotation.y = Math.PI; 
+                scene.add(plane);
+            });
+            // frame.glb
+            const frame1  = loader.load('text/frame.glb', (gltf) => {
+                model = gltf.scene;
+                model.position.set(-315, -65, -247);
+                model.scale.set(10, 120, 160); // Scale the model down
+                model.rotation.x = Math.PI; // Rotate the model to face the camera
+                model.rotation.y = Math.PI/2; // Rotate the model to face the camera
+                scene.add(model);
+            });
 
-        //     const graph2 = textureLoader.load('text/uvabme.png', (texture) => {
-        //         const planeGeometry = new THREE.PlaneGeometry(20, 20);
-        //         const planeMaterial = new THREE.MeshBasicMaterial({ map: texture , side: THREE.DoubleSide,
-        //             transparent: true,
-        //             alphaTest: 0.5,
-        //         });
-        //         const plane = new THREE.Mesh(planeGeometry, planeMaterial);
-        //         plane.scale.set(7, 5, 1); 
-        //         plane.position.set(0, -85, -247);
-        //         plane.rotation.x = Math.PI; 
-        //         plane.rotation.y = Math.PI; 
-        //         scene.add(plane);
-        //     });
-        //     // frame.glb
-        //     const frame2  = loader.load('text/frame.glb', (gltf) => {
-        //         model = gltf.scene;
-        //         model.position.set(0, -85, -247);
-        //         model.scale.set(50, 200, 285); // Scale the model down
-        //         model.rotation.x = Math.PI; // Rotate the model to face the camera
-        //         model.rotation.y = Math.PI/2; // Rotate the model to face the camera
-        //         scene.add(model);
-        //     });
+            const graph2 = textureLoader.load('text/lab.png', (texture) => {
+                const planeGeometry = new THREE.PlaneGeometry(20, 20);
+                const planeMaterial = new THREE.MeshBasicMaterial({ map: texture , side: THREE.DoubleSide,
+                    transparent: true,
+                    alphaTest: 0.5,
+                });
+                const plane = new THREE.Mesh(planeGeometry, planeMaterial);
+                plane.scale.set(4, 3, 1); 
+                plane.position.set(0, -65, -247);
+                plane.rotation.x = Math.PI; 
+                plane.rotation.y = Math.PI; 
+                scene.add(plane);
+            });
+            // frame.glb
+            const frame2  = loader.load('text/frame.glb', (gltf) => {
+                model = gltf.scene;
+                model.position.set(0, -65, -247);
+                model.scale.set(10, 120, 160); // Scale the model down
+                model.rotation.x = Math.PI; // Rotate the model to face the camera
+                model.rotation.y = Math.PI/2; // Rotate the model to face the camera
+                scene.add(model);
+            });
 
-        //     const tessera = textureLoader.load('text/tessera.png', (texture) => {
-        //         const planeGeometry = new THREE.PlaneGeometry(20, 20);
-        //         const planeMaterial = new THREE.MeshBasicMaterial({ map: texture , side: THREE.DoubleSide,
-        //             transparent: true,
-        //             alphaTest: 0.5,
-        //         });
-        //         const plane = new THREE.Mesh(planeGeometry, planeMaterial);
-        //         plane.scale.set(7, 5, 1); 
-        //         plane.position.set(325, -85, -247);
-        //         plane.rotation.x = Math.PI; 
-        //         plane.rotation.y = Math.PI; 
-        //         scene.add(plane);
-        //     });
+            const tessera = textureLoader.load('text/tessera.png', (texture) => {
+                const planeGeometry = new THREE.PlaneGeometry(20, 20);
+                const planeMaterial = new THREE.MeshBasicMaterial({ map: texture , side: THREE.DoubleSide,
+                    transparent: true,
+                    alphaTest: 0.5,
+                });
+                const plane = new THREE.Mesh(planeGeometry, planeMaterial);
+                plane.scale.set(4, 3, 1); 
+                plane.position.set(325, -65, -247);
+                plane.rotation.x = Math.PI; 
+                plane.rotation.y = Math.PI; 
+                scene.add(plane);
+            });
 
-        //     // frame.glb
-        //     const frame3  = loader.load('text/frame.glb', (gltf) => {
-        //         model = gltf.scene;
-        //         model.position.set(325, -85, -247);
-        //         model.scale.set(50, 200, 285); // Scale the model down
-        //         model.rotation.x = Math.PI; // Rotate the model to face the camera
-        //         model.rotation.y = Math.PI/2; // Rotate the model to face the camera
-        //         scene.add(model);
-        //     });
+            // frame.glb
+            const frame3  = loader.load('text/frame.glb', (gltf) => {
+                model = gltf.scene;
+                model.position.set(325, -65, -247);
+                model.scale.set(10, 120, 160); // Scale the model down
+                model.rotation.x = Math.PI; // Rotate the model to face the camera
+                model.rotation.y = Math.PI/2; // Rotate the model to face the camera
+                scene.add(model);
+            });
 
 
-        // };Epigraphs();
+        };Epigraphs();
 
         // Text on Back Wall
         fontLoader.load('https://threejs.org/examples/fonts/helvetiker_regular.typeface.json', (font) => {
