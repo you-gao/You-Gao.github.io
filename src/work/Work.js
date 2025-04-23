@@ -487,7 +487,7 @@ const Work = () => {
 
         const EducationSection = () => {
             // load education/bookshelf.glb model
-            const bookshelf = loader.load('education/bookshelf.glb', (gltf) => {
+            // const bookshelf = loader.load('education/Bookshelf.glb', (gltf) => {
                 model = gltf.scene;
                 model.position.set(495, -60, 90);
                 model.scale.set(15, 25, 10); // Scale the model down
