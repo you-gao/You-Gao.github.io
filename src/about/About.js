@@ -288,9 +288,9 @@ function About() {
         <div className="under-center">
           <h2 style={{textAlign:"center"}}>Latest Ponderings:</h2>
           <ul>
-            <li>Complexity Science</li>
-            <li>async/parallel</li>
-            <li>Bias</li>
+            <li>photography</li>
+            <li>typography</li>
+            <li>design</li>
           </ul>
         </div>
       </section>
