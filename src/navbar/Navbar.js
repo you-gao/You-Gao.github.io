@@ -81,9 +81,9 @@ function Navbar() {
               <Dot />
               <div><Link to="/">Home</Link></div>
               <Dot />
-              <div><Link to="/about">About Me</Link></div>
+              <div><Link to="/about">About</Link></div>
               <Dot />
-              <div><a href="https://blog.yougao.dev/" target="_blank">To Blog</a></div>
+              <div><a href="https://blog.yougao.dev/" target="_blank">Blog</a></div>
           </div>
       </nav>
  </section>
