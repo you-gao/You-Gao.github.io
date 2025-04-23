@@ -700,7 +700,7 @@ const Work = () => {
                 scene.add(plane);
             });
             // frame.glb
-            const frame1  = loader.load('text/frame.glb', (gltf) => {
+            const frame1  = loader.load('text/Frame.glb', (gltf) => {
                 model = gltf.scene;
                 model.position.set(-315, -65, -247);
                 model.scale.set(10, 120, 160); // Scale the model down
@@ -723,7 +723,7 @@ const Work = () => {
                 scene.add(plane);
             });
             // frame.glb
-            const frame2  = loader.load('text/frame.glb', (gltf) => {
+            const frame2  = loader.load('text/Frame.glb', (gltf) => {
                 model = gltf.scene;
                 model.position.set(0, -65, -247);
                 model.scale.set(10, 120, 160); // Scale the model down
@@ -747,7 +747,7 @@ const Work = () => {
             });
 
             // frame.glb
-            const frame3  = loader.load('text/frame.glb', (gltf) => {
+            const frame3  = loader.load('text/Frame.glb', (gltf) => {
                 model = gltf.scene;
                 model.position.set(325, -65, -247);
                 model.scale.set(10, 120, 160); // Scale the model down
