@@ -1457,9 +1457,9 @@ const Work = () => {
                 strafe.crossVectors(direction, camera.up).normalize();
 
                 // Apply movement
-                const speed = 0.1;
+                const speed = 1;
                 camera.position.addScaledVector(direction, -deltaY * speed); // Forward/backward
-                camera.position.addScaledVector(strafe, deltaX * speed); // Left/right
+                camera.position.addScaledVector(strafe, -deltaX * speed); // Left/right
 
                 // Update controls
                 controls.update();
