@@ -487,7 +487,7 @@ const Work = () => {
 
         const EducationSection = () => {
             // load education/bookshelf.glb model
-            // const bookshelf = loader.load('education/Bookshelf.glb', (gltf) => {
+            const bookshelf = loader.load('education/Bookshelf.glb', (gltf) => {
                 model = gltf.scene;
                 model.position.set(495, -60, 90);
                 model.scale.set(15, 25, 10); // Scale the model down
@@ -575,7 +575,7 @@ const Work = () => {
         };EducationSection();
 
         const WorkSection = () => {
-            const construction = loader.load('currentJob/Construction.glb', (gltf) => {
+            const construction = loader.load('currentjob/Construction.glb', (gltf) => {
                 model = gltf.scene;
                 model.position.set(-450, -40, 200);
                 model.scale.set(70, 70, 70); // Scale the model down
