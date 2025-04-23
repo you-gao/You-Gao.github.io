@@ -75,7 +75,7 @@ function Navbar() {
   <section className="navbar-container">
       <nav className="navbar"> 
           <div className="navbar-links">
-              <div><Link to="/work">Work</Link></div>
+              <div><Link to="/work">Career</Link></div>
               <Dot />
               <div><Link to="/projects">Projects</Link></div>
               <Dot />

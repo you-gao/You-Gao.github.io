@@ -9,6 +9,7 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader';
 import { CameraHelper } from 'three';
 import { DirectionalLightHelper } from 'three';
 import { PointLightHelper } from 'three';
+import { Frame } from 'lucide-react';
 
 const Work = () => {
     const canvasRef = useRef(null);
@@ -198,7 +199,7 @@ const Work = () => {
     }
 
     function setUpLights(scene) {
-        const ambientLight = new THREE.AmbientLight(0xffffff, 0.25); // Ambient light for overall illumination
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.05); // Ambient light for overall illumination
         scene.add(ambientLight);
 
         const light = new THREE.PointLight(0xffffff, 50000, 0); // PointLight for 3D lighting
@@ -248,18 +249,18 @@ const Work = () => {
         // scene.add(cameraHelper);
 
         // MAIN STAGE
-        const ambientLight = new THREE.AmbientLight(0xffffff, 4); // Ambient light for overall illumination
+        const ambientLight = new THREE.AmbientLight(0xffffff, 3); // Ambient light for overall illumination
         scene.add(ambientLight);
 
         // setUpLights(scene);
             
-        texture = { color: 0xfffff0 };
+        texture = { color: 0xffffff };
         plane = buildFloor(texture, [1000, 500], [0, 0, 0]);
         scene.add(plane);
         plane = buildFloor(texture, [1000, 500], [0, -200, 0]);
         scene.add(plane);
 
-        texture = { color: 0xdadada };
+        texture = { color: 0xe6e6e6 };
         plane = buildZWall(texture, [500, 1000], [0, -100, 250]);
         scene.add(plane);
         plane = buildZWall(texture, [500, 1000], [0, -100, -250]);
@@ -270,7 +271,7 @@ const Work = () => {
         scene.add(plane);
 
         // Pin Board
-        texture = { color: 0xf5f5dc };
+        texture = { color: 0xffffff };
         plane = buildZWall(texture, [125, 150], [-200, -100, 249]);
         scene.add(plane);
         plane = buildZWall(texture, [125, 150], [250, -100, 249]);
@@ -291,7 +292,7 @@ const Work = () => {
         // Text on Walls
         fontLoader.load('https://threejs.org/examples/fonts/helvetiker_regular.typeface.json', (font) => {
             addTextToScene(font, scene, 'Tessera Therapeutics');
-            addTextToScene(font, scene, 'UVA BME Lab', [50, -150, -250]);
+            addTextToScene(font, scene, 'UVA BME Lab', [60, -150, -250]);
             addTextToScene(font, scene, 'Kinsale Insurance', [-233, -150, -250]);
             let textGeometry = new TextGeometry("Education", {
                 font: font,
@@ -464,8 +465,8 @@ const Work = () => {
 
         // Text on Back Wall
         fontLoader.load('https://threejs.org/examples/fonts/helvetiker_regular.typeface.json', (font) => {
-            addTextToSceneBack(font, scene, 'Tooling', [-250, -150, 250]);
-            addTextToSceneBack(font, scene, 'Frameworks', [-40, -125, 250]);
+            addTextToSceneBack(font, scene, 'Tools', [-250, -150, 250]);
+            addTextToSceneBack(font, scene, 'Frameworks', [-40, -115, 250]);
             addTextToSceneBack(font, scene, 'Languages', [200, -100, 250]);
         });
 
@@ -588,45 +589,45 @@ const Work = () => {
             const duck = loader.load('kinsale/Duck.glb', (gltf) => {
                 model = gltf.scene;
                 model.position.set(-425, -5, -110);
-                model.scale.set(5, 5, 5); // Scale the model down
-                model.rotation.y = Math.PI / 1.1; // Rotate the model to face the camera
-                model.rotation.x = Math.PI; // Rotate the model to face the camera
+                model.scale.set(5, 5, 5); 
+                model.rotation.y = Math.PI / 1.1;
+                model.rotation.x = Math.PI; 
                 scene.add(model);
             });
 
             const duck1 = loader.load('kinsale/Duck.glb', (gltf) => {
                 model = gltf.scene;
                 model.position.set(-220, -5, -110);
-                model.scale.set(5, 5, 5); // Scale the model down
-                model.rotation.y = Math.PI / -1.1; // Rotate the model to face the camera
-                model.rotation.x = Math.PI; // Rotate the model to face the camera
+                model.scale.set(5, 5, 5); 
+                model.rotation.y = Math.PI / -1.1; 
+                model.rotation.x = Math.PI; 
                 scene.add(model);
             });
 
             const arcade = loader.load('kinsale/Arcade.glb', (gltf) => {
                 model = gltf.scene;
                 model.position.set(-325, -40, -150);
-                model.scale.set(15, 15, 15); // Scale the model down
-                // model.rotation.y = Mat; // Rotate the model to face the camera
-                model.rotation.x = Math.PI; // Rotate the model to face the camera
+                model.scale.set(15, 15, 15); 
+              
+                model.rotation.x = Math.PI;
                 scene.add(model);
             });
 
             const doorway = loader.load('kinsale/Doorway.glb', (gltf) => {
                 model = gltf.scene;
                 model.position.set(-410, 0, -230);
-                model.scale.set(100, 100, 100); // Scale the model down
-                model.rotation.y = Math.PI / -1.5; // Rotate the model to face the camera
-                model.rotation.x = Math.PI; // Rotate the model to face the camera
+                model.scale.set(100, 100, 100);
+                model.rotation.y = Math.PI / -1.5; 
+                model.rotation.x = Math.PI; 
                 scene.add(model);
             });
 
             const train = loader.load('kinsale/Train.glb', (gltf) => {
                 model = gltf.scene;
                 model.position.set(-250, -10, -200);
-                model.scale.set(50, 50, 50); // Scale the model down
-                model.rotation.y = Math.PI / -1.5; // Rotate the model to face the camera
-                model.rotation.x = Math.PI; // Rotate the model to face the camera
+                model.scale.set(50, 50, 50); 
+                model.rotation.y = Math.PI / -1.5; 
+                model.rotation.x = Math.PI; 
                 scene.add(model);
             });
         };KinsaleSection();
@@ -635,86 +636,434 @@ const Work = () => {
             const desk = loader.load('lab/Desk.glb', (gltf) => {
                 model = gltf.scene;
                 model.position.set(-10, -25, -140);
-                model.scale.set(50, 40, 30); // Scale the model down
-                model.rotation.x = Math.PI; // Rotate the model to face the camera
-                model.rotation.y = .15; // Rotate the model to face the camera
-                model.rotation.z = .03; // Rotate the model to face the camera
+                model.scale.set(50, 40, 30); 
+                model.rotation.x = Math.PI;
+                model.rotation.y = .15;
+                model.rotation.z = .03; 
                 scene.add(model);
             });
 
             const whiteboard = loader.load('lab/Whiteboard.glb', (gltf) => {
                 model = gltf.scene;
                 model.position.set(-100, -20, -200);
-                model.scale.set(7, 7, 10); // Scale the model down
-                model.rotation.x = Math.PI; // Rotate the model to face the camera
-                model.rotation.y = Math.PI / 2.5; // Rotate the model to face the camera
+                model.scale.set(7, 7, 10);
+                model.rotation.x = Math.PI;
+                model.rotation.y = Math.PI / 2.5;
                 scene.add(model);
             });
 
             const lightbulb = loader.load('lab/Light.glb', (gltf) => {
                 model = gltf.scene;
                 model.position.set(-80, -70, -200);
-                model.scale.set(2, 2, 2); // Scale the model down
-                model.rotation.x = Math.PI; // Rotate the model to face the camera
-                model.rotation.y = Math.PI / 2.5; // Rotate the model to face the camera
+                model.scale.set(2, 2, 2);
+                model.rotation.x = Math.PI;
+                model.rotation.y = Math.PI / 2.5;
                 scene.add(model);
             });
 
             const debris = loader.load('lab/Debris.glb', (gltf) => {
                 model = gltf.scene;
                 model.position.set(-10, -10, -210);
-                model.scale.set(100, 100, 100); // Scale the model down
-                model.rotation.x = Math.PI; // Rotate the model to face the camera
+                model.scale.set(100, 100, 100);
+                model.rotation.x = Math.PI;
                 scene.add(model);
             });
 
             const calculator = loader.load('lab/Calculator.glb', (gltf) => {
                 model = gltf.scene;
                 model.position.set(60, -10, -200);
-                model.scale.set(20, 30, 15); // Scale the model own
-                model.rotation.x = Math.PI; // Rotate the model to face the camera
-                model.rotation.y = Math.PI / -1.5; // Rotate the model to face the camera
+                model.scale.set(20, 30, 15);
+                model.rotation.x = Math.PI;
+                model.rotation.y = Math.PI / -1.5
                 scene.add(model);
             });
 
             const airplane = loader.load('lab/Airplane.glb', (gltf) => {
                 model = gltf.scene;
                 model.position.set(80, -70, -180);
-                model.scale.set(.3, .3, .2); // Scale the model down
-                model.rotation.x = Math.PI; // Rotate the model to face the camera
-                model.rotation.y = Math.PI / 1.9; // Rotate the model to face the camera
+                model.scale.set(.3, .3, .2); 
+                model.rotation.x = Math.PI; 
+                model.rotation.y = Math.PI / 1.9; 
                 scene.add(model);
             });
 
             const board = loader.load('lab/Board.glb', (gltf) => {
                 model = gltf.scene;
                 model.position.set(90, 0, -140);
-                model.scale.set(7, 10, 10); // Scale the model down
-                model.rotation.x = Math.PI; // Rotate the model to face the camera
-                // model.rotation.y = Math.PI / 2.5; // Rotate the model to face the camera
+                model.scale.set(7, 10, 10); 
+                model.rotation.x = Math.PI; 
                 scene.add(model);
             });
 
             const monitor = loader.load('lab/Monitor.glb', (gltf) => {
                 model = gltf.scene;
                 model.position.set(-10, -40, -130);
-                model.scale.set(.15, .15, .15); // Scale the model down
-                model.rotation.x = Math.PI / 2; // Rotate the model to face the camera
-                model.rotation.z = Math.PI / -2; // Rotate the model to face the camera
+                model.scale.set(.15, .15, .15); 
+                model.rotation.x = Math.PI / 2; 
+                model.rotation.z = Math.PI / -2; 
                 scene.add(model);
             });
 
             const mouse = loader.load('lab/Mouse.glb', (gltf) => {
                 model = gltf.scene;
                 model.position.set(20, -39, -140);
-                model.scale.set(.15, .15, .15); // Scale the model down
-                model.rotation.x = -Math.PI; // Rotate the model to face the camera
-                // model.rotation.z = Math.PI / -2; // Rotate the model to face the camera
+                model.scale.set(.15, .15, .15); 
+                model.rotation.x = -Math.PI; 
                 scene.add(model);
             });
 
 
         };LabSection();
+
+        const TesseraSection = () => {
+            const factory = loader.load("tessera/Factory.glb", (gltf) => {
+                model = gltf.scene;
+                model.position.set(310,-40,-160);
+                model.scale.set(50,50,50);
+                model.rotation.x = -Math.PI;
+                model.rotation.y = -Math.PI;
+                scene.add(model);
+            })
+
+            const papers = loader.load("tessera/Papers.glb", (gltf) => {
+                model = gltf.scene;
+                model.position.set(230, -5, -160);
+                model.scale.set(150,100,100);
+                model.rotation.y = -.5;
+                scene.add(model);
+            })
+
+            const desk = loader.load("tessera/Desk.glb", (gltf) => {
+                model = gltf.scene;
+                model.position.set(400, -15, -160);
+                model.scale.set(50,50,50);
+                model.rotation.x = -Math.PI;
+                model.rotation.y = -Math.PI;
+                scene.add(model);
+            })
+
+        };TesseraSection();
+
+
+        const Languages = () => {
+            const bash = textureLoader.load('languages/bash.png', (texture) => {
+                const planeGeometry = new THREE.PlaneGeometry(20, 20);
+                const planeMaterial = new THREE.MeshStandardMaterial({ map: texture , side: THREE.DoubleSide,
+                    transparent: true,
+                    alphaTest: 0.5,
+                });
+                const plane = new THREE.Mesh(planeGeometry, planeMaterial);
+                plane.position.set(210, -80, 247);
+                plane.rotation.x = Math.PI; 
+                scene.add(plane);
+            });
+
+            const python = textureLoader.load('languages/python.png', (texture) => {
+                const planeGeometry = new THREE.PlaneGeometry(20, 20);
+                                const planeMaterial = new THREE.MeshStandardMaterial({ map: texture , side: THREE.DoubleSide,
+                    transparent: true,
+                    alphaTest: 0.5,
+                });
+                const plane = new THREE.Mesh(planeGeometry, planeMaterial);
+                plane.position.set(240, -80, 247);
+                plane.rotation.x = Math.PI; 
+                scene.add(plane);
+            });
+
+            const javascript = textureLoader.load('languages/javascript.png', (texture) => {
+                const planeGeometry = new THREE.PlaneGeometry(20, 20);
+                                const planeMaterial = new THREE.MeshStandardMaterial({ map: texture , side: THREE.DoubleSide,
+                    transparent: true,
+                    alphaTest: 0.5,
+                });
+                const plane = new THREE.Mesh(planeGeometry, planeMaterial);
+                plane.position.set(270, -80, 247);
+                plane.rotation.x = Math.PI; 
+                scene.add(plane);
+            });
+
+            const html = textureLoader.load('languages/html.png', (texture) => {
+                const planeGeometry = new THREE.PlaneGeometry(15, 20);
+                const planeMaterial = new THREE.MeshStandardMaterial({ map: texture , side: THREE.DoubleSide,
+                    transparent: true,
+                    alphaTest: 0.5,
+                });
+                const plane = new THREE.Mesh(planeGeometry, planeMaterial);
+                plane.position.set(295, -80, 247);
+                plane.rotation.x = Math.PI; 
+                scene.add(plane);
+            });
+
+            const css = textureLoader.load('languages/css.png', (texture) => {
+                const planeGeometry = new THREE.PlaneGeometry(15, 15);
+                const planeMaterial = new THREE.MeshStandardMaterial({ map: texture , side: THREE.DoubleSide,
+                    transparent: true,
+                    alphaTest: 0.5,
+                });
+                const plane = new THREE.Mesh(planeGeometry, planeMaterial);
+                plane.position.set(285, -105, 247);
+                plane.rotation.x = Math.PI; 
+                scene.add(plane);
+            });
+
+            const c = textureLoader.load('languages/c.png', (texture) => {
+                const planeGeometry = new THREE.PlaneGeometry(20, 20);
+                const planeMaterial = new THREE.MeshStandardMaterial({ map: texture , side: THREE.DoubleSide,
+                    transparent: true,
+                    alphaTest: 0.5,
+                });
+                const plane = new THREE.Mesh(planeGeometry, planeMaterial);
+                plane.position.set(210, -125, 247);
+                plane.rotation.x = Math.PI; 
+                scene.add(plane);
+            });
+
+            const cpp = textureLoader.load('languages/c++.png', (texture) => {
+                const planeGeometry = new THREE.PlaneGeometry(20, 20);
+                const planeMaterial = new THREE.MeshStandardMaterial({ map: texture , side: THREE.DoubleSide,
+                    transparent: true,
+                    alphaTest: 0.5,
+                });
+                const plane = new THREE.Mesh(planeGeometry, planeMaterial);
+                plane.position.set(240, -125, 247);
+                plane.rotation.x = Math.PI; 
+                scene.add(plane);
+            });
+
+            const php = textureLoader.load('languages/php.png', (texture) => {
+                const planeGeometry = new THREE.PlaneGeometry(30, 20);
+                const planeMaterial = new THREE.MeshStandardMaterial({ map: texture , side: THREE.DoubleSide,
+                    transparent: true,
+                    alphaTest: 0.5,
+                });
+                const plane = new THREE.Mesh(planeGeometry, planeMaterial);
+                plane.position.set(270, -125, 247);
+                plane.rotation.x = Math.PI; 
+                scene.add(plane);
+            });
+
+            const java = textureLoader.load('languages/java.png', (texture) => {
+                const planeGeometry = new THREE.PlaneGeometry(20, 20);
+                const planeMaterial = new THREE.MeshStandardMaterial({ map: texture , side: THREE.DoubleSide,
+                    transparent: true,
+                    alphaTest: 0.5,
+                });
+                const plane = new THREE.Mesh(planeGeometry, planeMaterial);
+                plane.position.set(310, -55, 247);
+                plane.rotation.x = Math.PI; 
+                scene.add(plane);
+            });
+
+        };Languages();
+
+        const Frameworks = () => {
+            const bootstrap = textureLoader.load('frameworks/bootstrap.png', (texture) => {
+                const planeGeometry = new THREE.PlaneGeometry(15, 15);
+                const planeMaterial = new THREE.MeshStandardMaterial({ map: texture , side: THREE.DoubleSide,
+                    transparent: true,
+                    alphaTest: 0.5,
+                });
+                const plane = new THREE.Mesh(planeGeometry, planeMaterial);
+                plane.position.set(-30, -137, 247);
+                plane.rotation.x = Math.PI; 
+                scene.add(plane);
+            });
+
+            const django = textureLoader.load('frameworks/django.png', (texture) => {
+                const planeGeometry = new THREE.PlaneGeometry(20, 20);
+                const planeMaterial = new THREE.MeshStandardMaterial({ map: texture , side: THREE.DoubleSide,
+                    transparent: true,
+                    alphaTest: 0.5,
+                });
+                const plane = new THREE.Mesh(planeGeometry, planeMaterial);
+                plane.position.set(-5, -137, 247);
+                plane.rotation.x = Math.PI; 
+                scene.add(plane);
+            });
+
+            const flask = textureLoader.load('frameworks/flask.png', (texture) => {
+                const planeGeometry = new THREE.PlaneGeometry(20, 20);
+                const planeMaterial = new THREE.MeshStandardMaterial({ map: texture , side: THREE.DoubleSide,
+                    transparent: true,
+                    alphaTest: 0.5,
+                });
+                const plane = new THREE.Mesh(planeGeometry, planeMaterial);
+                plane.position.set(25, -137, 247);
+                plane.rotation.x = Math.PI; 
+                scene.add(plane);
+            });
+
+            const react = textureLoader.load('frameworks/react.png', (texture) => {
+                const planeGeometry = new THREE.PlaneGeometry(20, 20);
+                const planeMaterial = new THREE.MeshStandardMaterial({ map: texture , side: THREE.DoubleSide,
+                    transparent: true,
+                    alphaTest: 0.5,
+                });
+                const plane = new THREE.Mesh(planeGeometry, planeMaterial);
+                plane.position.set(-30, -97, 247);
+                plane.rotation.x = Math.PI; 
+                scene.add(plane);
+            });
+
+            const angular = textureLoader.load('frameworks/angular.png', (texture) => {
+                const planeGeometry = new THREE.PlaneGeometry(20, 20);
+                const planeMaterial = new THREE.MeshStandardMaterial({ map: texture , side: THREE.DoubleSide,
+                    transparent: true,
+                    alphaTest: 0.5,
+                });
+                const plane = new THREE.Mesh(planeGeometry, planeMaterial);
+                plane.position.set(0, -97, 247);
+                plane.rotation.x = Math.PI; 
+                scene.add(plane);
+            });
+        };Frameworks();
+
+        const Tools = () => {
+           const docker = textureLoader.load("tools/docker.png", (texture) => {
+                const planeGeometry = new THREE.PlaneGeometry(20, 20);
+                const planeMaterial = new THREE.MeshStandardMaterial({ map: texture , side: THREE.DoubleSide,
+                    transparent: true,
+                    alphaTest: 0.5,
+                });
+                const plane = new THREE.Mesh(planeGeometry, planeMaterial);
+                plane.position.set(-165, -147, 247);
+                plane.rotation.x = Math.PI; 
+                scene.add(plane);
+            });
+
+            const kubernetes = textureLoader.load("tools/kubernets.png", (texture) => {
+                const planeGeometry = new THREE.PlaneGeometry(20, 20);
+                const planeMaterial = new THREE.MeshStandardMaterial({ map: texture , side: THREE.DoubleSide,
+                    transparent: true,
+                    alphaTest: 0.5,
+                });
+                const plane = new THREE.Mesh(planeGeometry, planeMaterial);
+                plane.position.set(-140, -147, 247);
+                plane.rotation.x = Math.PI; 
+                scene.add(plane);
+            });
+
+            const consul = textureLoader.load("tools/consul.png", (texture) => {
+                const planeGeometry = new THREE.PlaneGeometry(20, 20);
+                const planeMaterial = new THREE.MeshStandardMaterial({ map: texture , side: THREE.DoubleSide,
+                    transparent: true,
+                    alphaTest: 0.5,
+                });
+                const plane = new THREE.Mesh(planeGeometry, planeMaterial);
+                plane.position.set(-165, -122, 247);
+                plane.rotation.x = Math.PI; 
+                scene.add(plane);
+            });
+
+            const terraform = textureLoader.load("tools/terraform.png", (texture) => {
+                const planeGeometry = new THREE.PlaneGeometry(20, 20);
+                const planeMaterial = new THREE.MeshStandardMaterial({ map: texture , side: THREE.DoubleSide,
+                    transparent: true,
+                    alphaTest: 0.5,
+                });
+                const plane = new THREE.Mesh(planeGeometry, planeMaterial);
+                plane.position.set(-140, -122, 247);
+                plane.rotation.x = Math.PI; 
+                scene.add(plane);
+            });
+
+            const mongo = textureLoader.load("tools/mongodb.png", (texture) => {
+                const planeGeometry = new THREE.PlaneGeometry(20, 20);
+                const planeMaterial = new THREE.MeshStandardMaterial({ map: texture , side: THREE.DoubleSide,
+                    transparent: true,
+                    alphaTest: 0.5,
+                });
+                const plane = new THREE.Mesh(planeGeometry, planeMaterial);
+                plane.position.set(-260, -57, 247);
+                plane.rotation.x = Math.PI; 
+                scene.add(plane);
+            });
+
+            const redis = textureLoader.load("tools/redis.png", (texture) => {
+                const planeGeometry = new THREE.PlaneGeometry(20, 20);
+                const planeMaterial = new THREE.MeshStandardMaterial({ map: texture , side: THREE.DoubleSide,
+                    transparent: true,
+                    alphaTest: 0.5,
+                });
+                const plane = new THREE.Mesh(planeGeometry, planeMaterial);
+                plane.position.set(-245, -82, 247);
+                plane.rotation.x = Math.PI; 
+                scene.add(plane);
+            });
+
+            const postgres = textureLoader.load("tools/postgresql.png", (texture) => {
+                const planeGeometry = new THREE.PlaneGeometry(20, 20);
+                const planeMaterial = new THREE.MeshStandardMaterial({ map: texture , side: THREE.DoubleSide,
+                    transparent: true,
+                    alphaTest: 0.5,
+                });
+                const plane = new THREE.Mesh(planeGeometry, planeMaterial);
+                plane.position.set(-235, -57, 247);
+                plane.rotation.x = Math.PI; 
+                scene.add(plane);
+            });
+
+            const github = textureLoader.load("tools/github.png", (texture) => {
+                const planeGeometry = new THREE.PlaneGeometry(20, 20);
+                const planeMaterial = new THREE.MeshStandardMaterial({ map: texture , side: THREE.DoubleSide,
+                    transparent: true,
+                    alphaTest: 0.5,
+                });
+                const plane = new THREE.Mesh(planeGeometry, planeMaterial);
+                plane.position.set(-260, -132, 247);
+                plane.rotation.x = Math.PI; 
+                scene.add(plane);
+            });
+
+            const gitlab = textureLoader.load("tools/gitlab.png", (texture) => {
+                const planeGeometry = new THREE.PlaneGeometry(20, 20);
+                const planeMaterial = new THREE.MeshStandardMaterial({ map: texture , side: THREE.DoubleSide,
+                    transparent: true,
+                    alphaTest: 0.5,
+                });
+                const plane = new THREE.Mesh(planeGeometry, planeMaterial);
+                plane.position.set(-235, -132, 247);
+                plane.rotation.x = Math.PI; 
+                scene.add(plane);
+            });
+
+            const argo = textureLoader.load("tools/argo.png", (texture) => {
+                const planeGeometry = new THREE.PlaneGeometry(20, 20);
+                const planeMaterial = new THREE.MeshStandardMaterial({ map: texture , side: THREE.DoubleSide,
+                    transparent: true,
+                    alphaTest: 0.5,
+                });
+                const plane = new THREE.Mesh(planeGeometry, planeMaterial);
+                plane.position.set(-210, -132, 247);
+                plane.rotation.x = Math.PI; 
+                scene.add(plane);
+            });
+
+            const aws = textureLoader.load("tools/aws.png", (texture) => {
+                const planeGeometry = new THREE.PlaneGeometry(20, 20);
+                const planeMaterial = new THREE.MeshStandardMaterial({ map: texture , side: THREE.DoubleSide,
+                    transparent: true,
+                    alphaTest: 0.5,
+                });
+                const plane = new THREE.Mesh(planeGeometry, planeMaterial);
+                plane.position.set(-215, -97, 247);
+                plane.rotation.x = Math.PI; 
+                scene.add(plane);
+            });
+
+            const azure = textureLoader.load("tools/azure.png", (texture) => {
+                const planeGeometry = new THREE.PlaneGeometry(20, 20);
+                const planeMaterial = new THREE.MeshStandardMaterial({ map: texture , side: THREE.DoubleSide,
+                    transparent: true,
+                    alphaTest: 0.5,
+                });
+                const plane = new THREE.Mesh(planeGeometry, planeMaterial);
+                plane.position.set(-185, -97, 247);
+                plane.rotation.x = Math.PI; 
+                scene.add(plane);
+            });
+
+           };Tools();
        const animate = () => {
             if (!isAnimatingWork) return;
             requestAnimationFrame(animate);
@@ -732,7 +1081,6 @@ const Work = () => {
         });
 
         window.addEventListener('pointerlockchange', () => {
-            camera.position.set(0, -50, 100); // Reset camera position on resize
             if (document.pointerLockElement === canvasRef.current) {
                 console.log('Pointer lock enabled');
             } else {
