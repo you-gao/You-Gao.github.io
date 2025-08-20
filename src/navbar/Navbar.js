@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Dot } from 'lucide-react';
+import { Slash } from 'lucide-react';
 
 function Navbar() {
 
@@ -8,13 +8,16 @@ function Navbar() {
     const navbarLinks = document.querySelectorAll('.navbar-links div');
     const currentPath = window.location.pathname + window.location.hash;
     navbarLinks.forEach(link => {
-      const linkPath = link.firstChild.getAttribute('href');
-      const linkPath_fix = "/" + linkPath
-      if (linkPath_fix === currentPath) {
-        link.style.textDecoration = 'underline';
-        console.log(linkPath);
-      } else {
-        link.style.textDecoration = 'none';
+      const firstChild = link.firstChild;
+      if (firstChild && firstChild.nodeType === Node.ELEMENT_NODE && firstChild.getAttribute('href')) {
+        const linkPath = firstChild.getAttribute('href');
+        const linkPath_fix = "/" + linkPath;
+        if (linkPath_fix === currentPath) {
+          link.style.textDecoration = 'underline';
+          console.log(linkPath);
+        } else {
+          link.style.textDecoration = 'none';
+        }
       }
     });
   }
@@ -26,23 +29,22 @@ function Navbar() {
     });
   }
 
-  const addBrackets = (event) => {
+  const addUnderline = (event) => {
       const div = event.target;
       const textNode = div.firstChild;
+      if (textNode && textNode.nodeType === Node.TEXT_NODE && textNode.textContent.trim() === "//") {
+        return;
+      }
       if (textNode && textNode.nodeType === Node.TEXT_NODE) {
-        textNode.textContent = `[${textNode.textContent}]`;
-        console.log(textNode.textContent);
-        div.style.color = 'grey';
+        div.style.textDecoration = "underline"
       }
     };
     
-  const removeBrackets = (event) => {
+  const remUnderline = (event) => {
       const div = event.target;
       const textNode = div.firstChild;
       if (textNode && textNode.nodeType === Node.TEXT_NODE) {
-        textNode.textContent = textNode.textContent.replace(/^\[|\]$/g, '');
-        console.log(textNode.textContent);
-        div.style.color = 'black';
+        div.style.textDecoration = "none";
       }
     };
 
@@ -55,16 +57,16 @@ function Navbar() {
 
    if (navbar) {
       links.forEach(link => {
-        link.addEventListener('mouseover', addBrackets);
-        link.addEventListener('mouseout', removeBrackets);
+        link.addEventListener('mouseover', addUnderline);
+        link.addEventListener('mouseout', remUnderline);
       });
     }
    
     
     return () => {
         links.forEach(link => {
-          link.removeEventListener('mouseover', addBrackets);
-          link.removeEventListener('mouseout', removeBrackets);
+          link.removeEventListener('mouseover', addUnderline);
+          link.removeEventListener('mouseout', remUnderline);
         });
         removeUnderline();
 
@@ -76,13 +78,13 @@ function Navbar() {
       <nav className="navbar"> 
           <div className="navbar-links">
               <div><Link to="/work">Career</Link></div>
-              <Dot />
+              <div>&nbsp;//&nbsp;</div>
               <div><Link to="/projects">Projects</Link></div>
-              <Dot />
+              <div>&nbsp;//&nbsp;</div>
               <div><Link to="/">Home</Link></div>
-              <Dot />
+              <div>&nbsp;//&nbsp;</div>
               <div><Link to="/about">About</Link></div>
-              <Dot />
+              <div>&nbsp;//&nbsp;</div>
               <div><a href="https://blog.yougao.dev/" target="_blank">Blog</a></div>
           </div>
       </nav>

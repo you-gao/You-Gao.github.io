@@ -100,7 +100,7 @@ function Project() {
 
                         <div className="d-flex justify-content-start">
                             {data.language ? (
-                                <div className="badge bg-primary me-2">{data.language}</div>
+                                <div className="badge black me-2">{data.language}</div>
                             ) : null}
                         </div> 
 
@@ -130,15 +130,8 @@ function Project() {
         }, []);
         return (
             <section className="project">
-                { isLoaded ? null : (
-                    <div className="d-flex justify-content-center align-items-center" style={{ height: '100vh' }}>
-                        <div className="spinner-border text-primary" role="status">
-                            <span className="visually-hidden">Loading...</span>
-                        </div>
-                    </div>
-                )}
-
                 <Navbar />
+                { isLoaded ? (
                 <div className="container mt-5">
                     <section id="personal" className="row">
                         <div className="col-md-12 text-start mb-2">
@@ -161,6 +154,14 @@ function Project() {
                         {classRepos.map(project => makeCard(project))}
                     </section>
                 </div>
+                ): (
+                    <div className="d-flex justify-content-center align-items-center" style={{ height: '100vh' }}>
+                        <div className="spinner-border black-spinner" role="status">
+                            <span className="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+                )}
+
             </section>
         );
 }

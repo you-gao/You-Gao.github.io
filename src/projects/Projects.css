@@ -21,6 +21,15 @@
     box-shadow: 5px 4px 10px -2px #e9ecef;
 }
 
+.black-spinner {
+    color: #000;
+}
+
+.black {
+    background-color: #000;
+    color: #fff;
+}
+
 [class^="col-"] {
     margin-bottom: 1em;
 }

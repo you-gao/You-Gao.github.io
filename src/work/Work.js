@@ -6,10 +6,6 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls';
 import { FontLoader } from 'three/examples/jsm/loaders/FontLoader';
 import { TextGeometry } from 'three/examples/jsm/geometries/TextGeometry';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader';
-import { CameraHelper } from 'three';
-import { DirectionalLightHelper } from 'three';
-import { PointLightHelper } from 'three';
-import { Frame } from 'lucide-react';
 
 const Work = () => {
     const canvasRef = useRef(null);
@@ -37,7 +33,7 @@ const Work = () => {
 
     function initRenderer(canvas) {
         const renderer = new THREE.WebGLRenderer({ canvas });
-        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setSize(canvas.clientWidth, window.innerHeight * .8);
         return renderer;
     }
 
@@ -1390,7 +1386,8 @@ const Work = () => {
         window.addEventListener('resize', () => {
             camera.aspect = window.innerWidth / window.innerHeight;
             camera.updateProjectionMatrix();
-            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setSize(window.innerWidth * .8, window.innerHeight * .8);
+
         });
 
         window.addEventListener('pointerlockchange', () => {
@@ -1503,8 +1500,15 @@ const Work = () => {
     return (
         <section className="work">
             <Navbar />
+            <div id="game-container" className="row justify-content-around pt-5">
+                <div className="col-10"> 
+                    <br/>
+                    <h3>A 3D INTERACTIVE CAREER GALLERY</h3>
+                    <canvas ref={canvasRef} />
+                </div>
+            </div>
+
             <div id ="change-mode" className="change-mode">Pan Mode (tap to change)</div>
-            <canvas ref={canvasRef} />
         </section>
     );
 };

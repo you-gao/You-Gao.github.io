@@ -1,5 +1,4 @@
 .work canvas {
-    position: absolute; /* Ensure the canvas is positioned absolutely */
     top: 0px; /* Move the canvas up by 5px */
     left: 0px; /* Move the canvas left by 5px */
     z-index: 0;

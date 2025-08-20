@@ -43,8 +43,7 @@
 }
 
 .table-cell {
-    width: 100%;
-    margin-right: 100px;
+  width: 50%;
 }
 
 .table-cell h1 {
@@ -144,4 +143,19 @@ ul {
   .hide-on-small {
       display: none;
   }
+}
+
+
+#motto_container {
+    background: #f0f0f0; /* Light gray background */
+    width: fit-content;
+    padding: 30px 60px;
+    margin: auto;
+    outline: 5px dashed black;
+    outline-offset: 15px; /* Creates space between element and dashed line */
+}
+
+#animation_container {
+  width: fit-content;
+  margin: auto;
 }
