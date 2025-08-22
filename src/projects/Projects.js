@@ -64,6 +64,7 @@ function Project() {
     
     function makeCard(data) {
         const description = data.description;
+        const size = window.innerWidth < 768 ? 10 : 16
         console.log(description);
         //  ensure its a string
         data.description = description ? description : '';
@@ -77,16 +78,16 @@ function Project() {
                 <div className="card">
                     <div className="card-body text-start">
                         <div className="card-title d-flex mb-0 align-items-baseline justify-content-between">
-                            <h5>{data.name}</h5>
+                            <h4>{data.name}</h4>
                             {/* only return stars and forks for forked projects  */}
                             {data.stargazers_count && data.forks_count && data.fork ? (
                                 <div className="d-flex align-items-center">
-                                    <Star size={16} />
-                                    <span>{data.stargazers_count}</span>
+                                    <Star size={size} />
+                                    <p style={{ margin: 0 }}>{data.stargazers_count}</p>
                                     <span style={{ margin: '0 8px' }}></span>
                                     <div className="d-flex align-items-center">
-                                        <GitFork size={16} />
-                                        <span>{data.forks_count}</span>
+                                        <GitFork size={size} />
+                                        <p style={{ margin: 0 }}>{data.forks_count}</p>
                                     </div>
                                 </div>
                             ) : null}
@@ -100,7 +101,7 @@ function Project() {
 
                         <div className="d-flex justify-content-start">
                             {data.language ? (
-                                <div className="badge black me-2">{data.language}</div>
+                                <div className="badge black me-2"><p style={{ margin: 0 }}>{data.language}</p></div>
                             ) : null}
                         </div> 
 
@@ -131,7 +132,6 @@ function Project() {
         return (
             <section className="project">
                 <Navbar />
-                <br/>
                 { isLoaded ? (
                 <div className="container pt-5">
                     <section id="personal" className="row">

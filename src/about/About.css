@@ -1,3 +1,6 @@
+.about-new {
+  width: 100% !important;
+}
 
 .bottom-left {
   position: absolute;
@@ -30,105 +33,26 @@
   max-width: 200px;
 }
 
+/* Select component sizing */
+.select-size {
+  min-width: 150px;
+  max-width: 200px;
+  font-size: 16px;
+}
+
+
 .info-container {
   border: 5px solid #ddd;
   max-height: 75vh;
-  margin: auto;
 }
 
 .info-box {
   column-gap: 2rem;
 }
 
-
-/* OLD ABOUT ME */
-
-@keyframes idleY {
-  0% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(10px);
-  }
-  100% {
-    transform: translateY(0);
-  }
-}
-
-.overlay-text-down {
-  position: absolute;
-  top: 90%; /* Adjust as needed */
-  left: 90%; /* Adjust as needed */
-  color: black; /* Adjust text color as needed */
-  font-size: 25px; /* Adjust font size as needed */
-  pointer-events: none; /* Ensure the text doesn't interfere with canvas interactions */
-  font-weight: 400;
-  animation: idleY 1.5s infinite;
-}
-
-.middle-top-img {
-  position: absolute;
-  top: 7%; /* Adjust as needed */
-  left: 33%; /* Adjust as needed */
-  height: 15%;
-  width: 35%;
-  object-fit: fill;
-
-}
-
-.middle-left-rotated-img {
-  position: absolute;
-  top: 30%; /* Adjust as needed */
-  left: 15%; /* Adjust as needed */
-  height: 30%;
-  width: 15%;
-  object-fit: fill;
-  transform: rotate(-30deg);
-}
-
-.middle-right-rotated-img {
-  position: absolute;
-  top: 30%; /* Adjust as needed */
-  left: 70%; /* Adjust as needed */
-  height: 35%;
-  width: 18%;
-  object-fit: fill;
-}
-
-.middle-bottom-img {
-  position: absolute;
-  top: 65%; /* Adjust as needed */
-  left: 37.5%; /* Adjust as needed */
-  height: 30%;
-  width: 25%;
-  object-fit: fill;
-}
-
 /* Media query for mobile viewports */
 @media (max-width: 768px) {
-  .middle-top-img,
-  .middle-left-rotated-img,
-  .middle-right-rotated-img {
+  .hide-on-small {
     display: none;
-  }
-  .middle-bottom-img {
-    top: 55%;
-    width: 50%;
-    place-content: center;
-    /* move it down left 50% */
-    transform: translate(-25%, 50%);
-  }
-  .center {
-    transform: translateY(-350%);
-  }
-  .under-center {
-    font-size: 20px;
-    transform: translateY(-40%);
-  }
-  .overlay-text-down {
-    top: 93%;
-    left: 78%;
-    font-size: 20px;
-    white-space: nowrap;
   }
 }

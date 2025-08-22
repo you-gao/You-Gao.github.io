@@ -36,7 +36,7 @@ function Home() {
         gsap.fromTo(image1Ref.current, { opacity: 0, y: 0}, { y:0, opacity: 1, duration: 2, delay: 5.5, ease: 'power2.inOut' });
         gsap.fromTo(image2Ref.current, { opacity: 0, y: 0}, { y:0, opacity: 1, duration: 2, delay: 5.75, ease: 'power2.inOut' });
         gsap.fromTo(image3Ref.current, { opacity: 0, y: 0}, { y:0, opacity: 1, duration: 2, delay: 6, ease: 'power2.inOut' });
-        gsap.fromTo(sphereRef.current, { opacity: 0}, { opacity: 1, duration: 2, delay: 6.75, ease: 'power2.inOut' });
+        gsap.fromTo(sphereRef.current, { opacity: 0}, { opacity: 1, duration: 2, delay: .2, ease: 'power2.inOut' });
 
         mottoLiRefs.current.forEach((li, index) => {
             gsap.fromTo(li, 
@@ -53,18 +53,18 @@ function Home() {
         });
 
         gsap.to([sphereRef.current], {
-            color: '#ffffff', // Target color
+            color: '#000000ff', // Target color
             duration: 1,
-            repeat: 7,
-            yoyo: true,
+            // repeat: 7,
+            // yoyo: true,
             ease: 'power2.inOut',
-            onComplete: () => {
-                gsap.to([sphereRef.current], {
-                    color: '#ffffff', // Set back to black
-                    duration: 1,
-                    ease: 'power2.inOut'
-                });
-            }
+            // onComplete: () => {
+            //     gsap.to([sphereRef.current], {
+            //         color: '#ffffff', // Set back to black
+            //         duration: 1,
+            //         ease: 'power2.inOut'
+            //     });
+            // }
         });
 
         function init() {
@@ -332,7 +332,7 @@ return (
             <div className="col-md-6 table-cell">
                 <div id="animation_container">
                 <canvas ref={canvasRef} />
-                <h1 style={{textAlign: 'center'}} ref={sphereRef}>spinny thing fun.</h1>
+                <h1 style={{textAlign: 'center'}} ref={sphereRef}>an animation in webgl.</h1>
                 </div>
             </div>
         </div>

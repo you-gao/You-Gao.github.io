@@ -21,7 +21,7 @@
   display: flex;
   justify-content: flex-end;
   align-items: flex-start;
-  width: 100%;
+  width: 100vw;
   background: #ffffff;
   padding: 7px 15px 15px 15px;
 }

@@ -83,7 +83,7 @@ function Navbar() {
 
   return (
   <section className="navbar-container">
-      <nav className="navbar"> 
+      <nav className="navbar pe-4"> 
           {/* Mobile Logo (visible on mobile) not the menu logo */}
           <div className="navbar-logo-mobile">U高,</div>
           
@@ -103,7 +103,7 @@ function Navbar() {
           
           {/* Hamburger Menu Button */}
           <div className="hamburger-menu" onClick={toggleMobileMenu}>
-            <p style={{ margin: 0 }}><strong>{isMobileMenuOpen ? "close" : "menu"}</strong></p>
+            <h2 style={{ margin: 0 }}><strong>{isMobileMenuOpen ? "close" : "menu"}</strong></h2>
           </div>
       </nav>
       

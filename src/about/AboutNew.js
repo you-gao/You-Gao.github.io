@@ -72,15 +72,14 @@ function AboutNew() {
     return (
         <section className="about-new">
             <Navbar />
-            <br/>
-            <div className="row pt-5 justify-content-center">
-                <div className="col-10 d-flex align-items-end justify-content-between mb-2">
+            <div className="px-5 mt-2 pt-5">
+                <div className="d-flex align-items-end justify-content-between mb-2">
                     <div className="input-container">
                         <h4 className="inline-label">I am a: </h4>
                         <Select
                             options={allOptions}
                             placeholder="GUESS"
-                            className="inline-input"
+                            className="select-size"
                             isSearchable={true}
                             filterOption={filterOption}
                             onChange={handleChange}
@@ -90,9 +89,9 @@ function AboutNew() {
                     </div>
 
                     <h5 style={{ margin: "0px" }}> {numFound}/{allOptions.length} Discovered</h5>
-                    <h5 style={{ margin: "0px" }} className="math-simple">{"∑"}Identities = A Person</h5>
+                    <h5 className="hide-on-small" style={{ margin: "0px" }}>{"∑"}Identities = A Person</h5>
                 </div>
-                <div className="col-10 info-container">
+                <div className="d-flex info-container">
                     {selectedOption ? (
                         optionContent[selectedOption.value]
                     ) : (

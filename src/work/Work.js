@@ -1502,7 +1502,6 @@ const Work = () => {
             <Navbar />
             <div id="game-container" className="row justify-content-around pt-5">
                 <div className="col-10"> 
-                    <br/>
                     <h3>A 3D INTERACTIVE CAREER GALLERY</h3>
                     <canvas ref={canvasRef} />
                 </div>
