@@ -1,5 +1,6 @@
 .about-new {
   width: 100% !important;
+  overflow-x: hidden;
 }
 
 .bottom-left {
@@ -43,7 +44,7 @@
 
 .info-container {
   border: 5px solid #ddd;
-  max-height: 75vh;
+  /* max-height: 75vh; */
 }
 
 .info-box {
@@ -54,5 +55,11 @@
 @media (max-width: 768px) {
   .hide-on-small {
     display: none;
+  }
+
+  .info-box {
+    display: flex;
+    flex-wrap: wrap;
+    max-height: none !important;
   }
 }

@@ -78,7 +78,7 @@ function Project() {
                 <div className="card">
                     <div className="card-body text-start">
                         <div className="card-title d-flex mb-0 align-items-baseline justify-content-between">
-                            <h4>{data.name}</h4>
+                            <h3>{data.name}</h3>
                             {/* only return stars and forks for forked projects  */}
                             {data.stargazers_count && data.forks_count && data.fork ? (
                                 <div className="d-flex align-items-center">

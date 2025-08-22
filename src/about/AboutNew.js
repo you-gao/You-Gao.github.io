@@ -72,7 +72,7 @@ function AboutNew() {
     return (
         <section className="about-new">
             <Navbar />
-            <div className="px-5 mt-2 pt-5">
+            <div className="container mt-1 pt-5">
                 <div className="d-flex align-items-end justify-content-between mb-2">
                     <div className="input-container">
                         <h4 className="inline-label">I am a: </h4>
@@ -133,27 +133,27 @@ function StudentInfo({ selectedOption }) {
 
     return (
         <div className="info-content">
-            <div className="info-box d-flex flex-wrap flex-column ms-3 mt-3" style={{ maxHeight: "70vh", overflowY: "auto", }}>
-                <div className='col-5'>
+            <div className="info-box d-flex flex-wrap flex-column mx-4 mt-4 mb-4" style={{ maxHeight: "70vh", overflowY: "auto", }}>
+                <div className='col-md-5'>
                     <h3 ref={studentRef}>University of Virginia</h3>
                 </div>
-                <div className="col-5 mt-2">
+                <div className="col-md-5 mt-2">
                     <p style={{ marginTop: 0 }}>
                         I am a 4th-year student at the University of Virginia with majors in Computer Science and Global Studies and a minor in Data Science.
                     </p>
                 </div>
-                <div className="col-5">
+                <div className="col-md-5">
                     <p style={{ marginTop: 0 }}>
                         I've grown to like the place quite a bit during my time here and have made some fond memories on campus. Our terrible dining halls, constant construction, and humid summers are just some examples.
                     </p>
                 </div>
-                <div className="col-5">
+                <div className="col-md-5">
                     <p style={{ marginTop: 0 }}>
                         The coursework has been fun and rewarding. I never knew what I wanted to do going in, but I think I have knack for programming. Some of my favorites include: "Defense Against the Dark Arts", "Compilers", & "Cloud Computing".
                     </p>
                 </div>
 
-                <div className="col-5 mb-2">
+                <div className="col-md-5 mb-2">
                 <img
                     src="https://media.gettyimages.com/id/1244775713/photo/the-university-of-virginia-campus-is-seen-on-october-12-2022-in-charlottesville-virginia.jpg?s=612x612&w=0&k=20&c=VRUMfWg7mcsIaaZ6lOnAGXsIBA45egeyP3X3TW-T9z4="
                     alt="University of Virginia"
@@ -178,12 +178,11 @@ function ProgrammerInfo({ selectedOption }) {
 
     return (
         <div className="info-content">
-            <div className="info-box d-flex flex-wrap flex-column px-2 pt-3" style={{ maxHeight: "70vh", overflowY: "auto", }}>
-
+            <div className="info-box d-flex flex-wrap flex-column mx-4 mt-4 mb-4" style={{ maxHeight: "70vh", overflowY: "auto", }}>
                 <div className="col-4">
                     <h3 ref={programmerRef}>Programming</h3>
                 </div>
-                <div className="col-5 mt-2">
+                <div className="col-md-5 mt-2">
                     <p style={{ marginTop: 0 }}>
                         I derive intrinsic joy from writing software that does cool things, often broken, sometimes useful things. 
                     </p>
@@ -196,19 +195,19 @@ function ProgrammerInfo({ selectedOption }) {
                     </p>
                 </div>
 
-                <div className="col-5">
+                <div className="col-md-5">
                     <p>
                         Browse some of <a href="/#/projects" target="_blank">my projects</a> :D.
                     </p>
                 </div>
 
-                <div className="col-5">
+                <div className="col-md-5">
                     <p>
                         My current career path is <a href="https://www.youtube.com/watch?v=rXPpkzdS-q4" target="_blank">this</a>.
                     </p>
                 </div>
           
-                <div className="col-5 d-flex flex-column justify-content-center">
+                <div className="col-md-5 d-flex flex-column justify-content-center">
                     <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=You-Gao&hide=Jupyter%20Notebook&layout=compact"
                         alt="Programming Languages"
                         className="img-fluid"
@@ -228,12 +227,12 @@ function ProgrammerInfo({ selectedOption }) {
 function DesignerInfo({ selectedOption }) {
     return (
         <div className="info-content">
-            <div className="info-box d-flex flex-wrap flex-column px-2 pt-3" style={{ maxHeight: "70vh", overflowY: "auto", }}>
+            <div className="info-box d-flex flex-wrap flex-column mx-4 mt-4 mb-4" style={{ maxHeight: "70vh", overflowY: "auto", }}>
                 <div className="col-4">
                     <h3>Designing</h3>
                 </div>
 
-                <div className="col-5 mt-2">
+                <div className="col-md-5 mt-2">
                     <p style={{ marginTop: 0 }}>
                         Good design to me is understanding what being human is and creating artifacts to further that purpose. I by no means do it as a career, but I'm of the belief that everyone finds joy in making and creating.
                     </p>
@@ -243,13 +242,13 @@ function DesignerInfo({ selectedOption }) {
                     </p>
                 </div>
 
-                <div className="col-5">
+                <div className="col-md-5">
                     <p>
                         Anyhow, I take joy in making things that are 1. carefully crafted and 2. enjoyed. This and being able to push what I can do is what motivates me.
                     </p>
                 </div>
 
-                <div className="col-5">
+                <div className="col-md-5">
                     <p>
                         I enjoy minimalism, but I'm intrigued by other aesthetics as well.
                     </p>
@@ -269,11 +268,11 @@ function DesignerInfo({ selectedOption }) {
 function BloggerInfo({ selectedOption }) {
     return (
         <div className="info-content">
-            <div className="info-box d-flex flex-wrap flex-column px-2 pt-3" style={{ maxHeight: "70vh", overflowY: "auto", }}>
+            <div className="info-box d-flex flex-wrap flex-column mx-4 mt-4 mb-4" style={{ maxHeight: "70vh", overflowY: "auto", }}>
                 <div className="col-4">
                     <h3>Blogging</h3>
                 </div>
-                <div className="col-5 mt-2">
+                <div className="col-md-5 mt-2">
                     <p style={{ marginTop: 0 }}>
                         I have a <a href="https://blog.yougao.dev/">blog</a>; I started it about 2 years ago over the summer to review some of the books I was reading at the time. 
                     </p>
@@ -291,19 +290,19 @@ function BloggerInfo({ selectedOption }) {
                     </p>
                 </div>
 
-                <div className="col-5 mt-5">
+                <div className="col-md-5 mt-5">
                     <iframe
                         src="https://blog.yougao.dev/"
                         style={{ border: "none", width: "100%", height: "50vh" }}
                     />
                 </div>
 
-                <div className="col-5">
+                <div className="col-md-5">
                     <p>
                     </p>
                 </div>
 
-                <div className="col-5">
+                <div className="col-md-5">
                     <p>
                     </p>
                 </div>
@@ -316,12 +315,12 @@ function GamerInfo({ selectedOption }) {
 
     return (
         <div className="info-content">
-            <div className="info-box d-flex flex-wrap flex-column px-2 pt-3" style={{ maxHeight: "70vh", overflowY: "auto", }}>
+            <div className="info-box d-flex flex-wrap flex-column mx-4 mt-4 mb-4" style={{ maxHeight: "70vh", overflowY: "auto", }}>
                 <div className="col-4">
                     <h3>Gaming</h3>
                 </div>
 
-                <div className="col-5 mt-2">
+                <div className="col-md-5 mt-2">
                     <p>
                         Consoles Owned: PSP, GBA, NDS, N3DS, Wii, Switch, & PC. I was never a true "console" gamer. 
                     </p>
@@ -331,7 +330,7 @@ function GamerInfo({ selectedOption }) {
                     </p>
                 </div>
 
-                <div className='col-5' style={{ textAlign: "center" }}>
+                <div className='col-md-5' style={{ textAlign: "center" }}>
                     <img 
                         src="https://upload.wikimedia.org/wikipedia/en/7/70/DigimonMastersLogo.jpg" 
                         className="img-fluid mb-3"
@@ -343,7 +342,7 @@ function GamerInfo({ selectedOption }) {
                     </p>
                 </div>
 
-                <div className='col-5' style={{ textAlign: "center" }}>
+                <div className='col-md-5' style={{ textAlign: "center" }}>
                     <img 
                         src="https://upload.wikimedia.org/wikipedia/en/5/5f/Tf2_standalonebox.jpg" 
                         className="img-fluid mb-3"
@@ -355,7 +354,7 @@ function GamerInfo({ selectedOption }) {
                     </p>
                 </div>
 
-                <div className='col-5 mt-3' style={{ textAlign: "center" }}>
+                <div className='col-md-5 mt-3' style={{ textAlign: "center" }}>
                     <img 
                         src="https://cdn2.steamgriddb.com/logo/1042ee016ad60422f90a4a82ddd9fa40.png" 
                         className="img-fluid mb-3"
@@ -367,7 +366,7 @@ function GamerInfo({ selectedOption }) {
                     </p>
                 </div>
 
-                <div className='col-5 mt-3' style={{ textAlign: "center" }}>
+                <div className='col-md-5 mt-3' style={{ textAlign: "center" }}>
                     <img 
                         src="https://www.clipartmax.com/png/middle/249-2494864_roblox-logo-0-roblox-logo-2015.png" 
                         className="img-fluid mb-3"
@@ -379,7 +378,7 @@ function GamerInfo({ selectedOption }) {
                     </p>
                 </div>
 
-                <div className='col-5 mt-3' style={{ textAlign: "center" }}>
+                <div className='col-md-5 mt-3' style={{ textAlign: "center" }}>
                     <img 
                         src="https://upload.wikimedia.org/wikipedia/en/f/fa/Elsword_logo.png" 
                         className="img-fluid mb-3"
@@ -391,7 +390,7 @@ function GamerInfo({ selectedOption }) {
                     </p>
                 </div>
 
-                <div className='col-5 mt-3' style={{ textAlign: "center" }}>
+                <div className='col-md-5 mt-3' style={{ textAlign: "center" }}>
                     <img 
                         src="https://images.seeklogo.com/logo-png/53/2/counter-strike-2-logo-png_seeklogo-534313.png" 
                         className="img-fluid mb-3"
@@ -403,7 +402,7 @@ function GamerInfo({ selectedOption }) {
                     </p>
                 </div>
 
-                <div className='col-5 mt-3' style={{ textAlign: "center" }}>
+                <div className='col-md-5 mt-3' style={{ textAlign: "center" }}>
                     <img 
                         src="https://images.seeklogo.com/logo-png/41/1/valorant-logo-png_seeklogo-411191.png" 
                         className="img-fluid mb-3"
@@ -416,7 +415,7 @@ function GamerInfo({ selectedOption }) {
                 </div>
 
 
-                <div className='col-5 mt-3' style={{ textAlign: "center" }}>
+                <div className='col-md-5 mt-3' style={{ textAlign: "center" }}>
                     <img 
                         src="https://upload.wikimedia.org/wikipedia/en/7/7d/Guilty_Gear_Strive.jpg" 
                         className="img-fluid mb-3"
@@ -429,7 +428,7 @@ function GamerInfo({ selectedOption }) {
                 </div>
 
 
-                <div className='col-5 mt-3' style={{ textAlign: "center" }}>
+                <div className='col-md-5 mt-3' style={{ textAlign: "center" }}>
                     <img 
                         src="https://images.seeklogo.com/logo-png/48/2/teamfight-tactics-logo-png_seeklogo-487286.png" 
                         className="img-fluid mb-3"
@@ -443,7 +442,7 @@ function GamerInfo({ selectedOption }) {
 
 
 
-                <div className='col-5 mt-3'>
+                <div className='col-md-5 mt-3'>
                     <p>
                         I'm sure I have missed a lot of titles (like mobile games) I've played, but I think the ones that I spent the most time on were displayed.
                     </p>
@@ -466,23 +465,23 @@ function ReaderInfo({ selectedOption }) {
 
     return (
         <div className="info-content">
-            <div className="info-box d-flex flex-wrap flex-column px-2 pt-3" style={{ maxHeight: "70vh", overflowY: "auto", }}>
+            <div className="info-box d-flex flex-wrap flex-column mx-4 mt-4 mb-4" style={{ maxHeight: "70vh", overflowY: "auto", }}>
                 <div className="col-4">
                     <h3>Reading Books</h3>
                 </div>
 
-                <div className='col-5 mt-2'>
+                <div className='col-md-5 mt-2'>
                     <p>I would say I like reading books. I like the idea of books in general. I even started a series where I would try to get through my <a href='https://blog.yougao.dev/life/clemon-series/'>school's library catalogue</a>. A series that I don't think I will end up finishing.</p>
 
                     <p>The main genre I read is non-fiction, specifically related to technology, design, and philosophy. Those are just the books I tend to gravitate towards and linger on. Though I have been recently sold on the lifestyle genre i.e. cookbooks, travel, fashion.</p>
 
                 </div>
 
-                <div className="col-5" style={{ textAlign: "right" }}>
+                <div className="col-md-5" style={{ textAlign: "right" }}>
                     <p><strong>My 50 last read books ----&gt;</strong></p>
                 </div>
 
-                <div className="col-5 mt-5 mb-3">
+                <div className="col-md-5 mt-5 mb-3">
                     <BookshelfWidget/>
                 </div>
 
@@ -570,8 +569,8 @@ function BookshelfWidget() {
 function FoodieInfo({ selectedOption }) {
     return (
         <div className="info-content">
-            <div className="info-box d-flex flex-wrap flex-column ms-3 mt-3" style={{ maxHeight: "70vh", overflowY: "auto", }}>
-                <div className='col-5'>
+            <div className="info-box d-flex flex-wrap flex-column mx-4 mt-4 mb-4" style={{ maxHeight: "70vh", overflowY: "auto", }}>
+                <div className='col-md-5'>
                     <h3>Foodie</h3>
                 </div>
             </div>

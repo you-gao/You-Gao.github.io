@@ -33,3 +33,15 @@
 .project [class^="col-"] {
     margin-bottom: 1em;
 }
+
+.project h3 {
+    font-size: 1.33rem;
+    font-weight: 500;
+}
+
+@media (max-width: 576px) {
+    .project h3 {
+        font-size: inherit;
+        font-weight: 500;
+    }
+}

@@ -55,16 +55,7 @@ function Home() {
         gsap.to([sphereRef.current], {
             color: '#000000ff', // Target color
             duration: 1,
-            // repeat: 7,
-            // yoyo: true,
             ease: 'power2.inOut',
-            // onComplete: () => {
-            //     gsap.to([sphereRef.current], {
-            //         color: '#ffffff', // Set back to black
-            //         duration: 1,
-            //         ease: 'power2.inOut'
-            //     });
-            // }
         });
 
         function init() {

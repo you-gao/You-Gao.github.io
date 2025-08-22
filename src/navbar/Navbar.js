@@ -83,7 +83,7 @@ function Navbar() {
 
   return (
   <section className="navbar-container">
-      <nav className="navbar pe-4"> 
+      <nav className="navbar"> 
           {/* Mobile Logo (visible on mobile) not the menu logo */}
           <div className="navbar-logo-mobile">U高,</div>
           
