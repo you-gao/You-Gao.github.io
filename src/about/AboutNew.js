@@ -70,11 +70,11 @@ function AboutNew() {
     }, []);
 
     return (
-        <section className="about-new pt-5">
+        <section className="about-new">
             <Navbar />
+            <br/>
             <div className="row pt-5 justify-content-center">
                 <div className="col-10 d-flex align-items-end justify-content-between mb-2">
-                    
                     <div className="input-container">
                         <h4 className="inline-label">I am a: </h4>
                         <Select

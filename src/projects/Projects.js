@@ -131,8 +131,9 @@ function Project() {
         return (
             <section className="project">
                 <Navbar />
+                <br/>
                 { isLoaded ? (
-                <div className="container mt-5">
+                <div className="container pt-5">
                     <section id="personal" className="row">
                         <div className="col-md-12 text-start mb-2">
                             <h4>personal</h4>

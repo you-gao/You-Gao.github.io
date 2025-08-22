@@ -25,6 +25,8 @@ function Home() {
     useEffect(() => {
         let scene, camera, renderer, model;
         let isAnimatingHome = true;
+        let sphereSize = window.innerWidth <= 768 ? .05 : .075;
+        let zoomLevel = window.innerWidth <= 768 ? .9 : .75;
 
         gsap.fromTo(canvasRef.current, { opacity: 0}, { opacity: 1, duration: 2, delay: .2, ease: 'power2.inOut' });
         gsap.fromTo(headingRef.current, { opacity: 0, y: 0}, { y:0, opacity: 1, duration: 2, delay: .2, ease: 'power2.inOut' });
@@ -71,10 +73,19 @@ function Home() {
             scene.background = new THREE.Color(0xffffff);
 
             camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 10);
-            camera.position.set(.3, .1,.75); 
+            camera.position.set(.3, .1, zoomLevel); 
             
             renderer = new THREE.WebGLRenderer({ canvas: canvasRef.current });
-            renderer.setSize(window.innerWidth / 2.25, window.innerHeight / 1.65);
+            // Set renderer size to match the width and height of the main_container
+            const mainContainer = document.getElementById('main_container');
+            if (mainContainer) {
+                const width = mainContainer.offsetWidth;
+                const height = mainContainer.offsetHeight;
+                renderer.setSize(width - 25, height + 25);
+                console.log(`Renderer size set to: ${width}, ${height}`);
+            } else {
+                renderer.setSize(window.innerWidth / 2, window.innerHeight);
+            }
 
             // Darken Scene
             const ambientLight = new THREE.AmbientLight(0x404040);
@@ -86,7 +97,7 @@ function Home() {
             controls.dampingFactor = 0.25;
 
             // Middle sphere
-            const middle_sphere = new THREE.SphereGeometry(.1, 6, 6);
+            const middle_sphere = new THREE.SphereGeometry(sphereSize, 6, 6);
             const middle_material = new THREE.PointsMaterial({ color: 0x606060, size: .1 });
             const middle_points = new THREE.Points(middle_sphere, middle_material);
             scene.add(middle_points);
@@ -167,12 +178,27 @@ function Home() {
 
         // Function to handle window resize
         function onWindowResize() {
-            // Update camera aspect ratio and projection matrix
-            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.aspect = (window.innerWidth / window.innerHeight);
             camera.updateProjectionMatrix();
 
-            // Update renderer size 
-            renderer.setSize(window.innerWidth / 2.5 , window.innerHeight / 1.65);
+            if (window.innerWidth <= 768) {
+                sphereSize = .05;
+                zoomLevel = .9;
+            }
+            else {
+                sphereSize = .075;
+                zoomLevel = .75;
+            }
+
+            const mainContainer = document.getElementById('main_container');
+            if (mainContainer) {
+                const width = mainContainer.offsetWidth;
+                const height = mainContainer.offsetHeight;
+                renderer.setSize(width, height);
+                console.log(`Renderer size set to: ${width}, ${height}`);
+            } else {
+                renderer.setSize(window.innerWidth / 2, window.innerHeight);
+            }
         }
         window.addEventListener('resize', onWindowResize, false);
 
@@ -254,11 +280,11 @@ function Home() {
 return (
 <section className="home">
     <Navbar />
-    <div>   
-    <table className="table-container">
-        <tr>
-          
-            <td className="table-cell" style={{ textAlign: 'right' }}>
+    <div className="container-fluid table-container pt-5">   
+
+        <br/>
+        <div className="row h-100 align-items-center justify-content-between">
+            <div id="main_container" className="col-md-6 table-cell" style={{ textAlign: 'right' }}>
                 <div id="motto_container">
                  <div ><h1 ref={headingRef} style={{textAlign: 'right'}}>hi i'm you :)</h1></div>
                  <div ref={mottoRef}>
@@ -300,17 +326,16 @@ return (
                     </a>
                 </div>
                 </div>
+                </div>
             </div>
-        </td>
-  <td className="table-cell hide-on-small">
+
+            <div className="col-md-6 table-cell">
                 <div id="animation_container">
                 <canvas ref={canvasRef} />
                 <h1 style={{textAlign: 'center'}} ref={sphereRef}>spinny thing fun.</h1>
-
                 </div>
-            </td>
-        </tr>
-    </table>
+            </div>
+        </div>
     </div>
 </section>
 );
