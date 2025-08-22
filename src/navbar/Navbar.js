@@ -103,7 +103,7 @@ function Navbar() {
           
           {/* Hamburger Menu Button */}
           <div className="hamburger-menu" onClick={toggleMobileMenu}>
-            <h2 style={{ margin: 0 }}><strong>{isMobileMenuOpen ? "close" : "menu"}</strong></h2>
+            <h3 style={{ margin: 0 }}><strong>{isMobileMenuOpen ? "close" : "menu"}</strong></h3>
           </div>
       </nav>
       

@@ -18,7 +18,7 @@ function AboutNew() {
 
         { value: 'Gamer', label: 'Gamer' },
         { value: 'Reader', label: 'Reader' },
-        { value: 'Foodie', label: 'Foodie' },
+        // { value: 'Foodie', label: 'Foodie' },
         // { value: 'Collector', label: 'Collector' },
         // { value: 'Keeb', label: 'Keeb' },
         // { value: 'Melophile', label: 'Melophile' }
@@ -31,7 +31,7 @@ function AboutNew() {
         Blogger: <BloggerInfo selectedOption={selectedOption} />,
         Gamer: <GamerInfo selectedOption={selectedOption} />,
         Reader: <ReaderInfo selectedOption={selectedOption} />,
-        Foodie: <FoodieInfo selectedOption={selectedOption} />,
+        // Foodie: <FoodieInfo selectedOption={selectedOption} />,
         // Collector: <CollectorInfo selectedOption={selectedOption} />,
         // Keeb: <KeebInfo selectedOption={selectedOption} />,
         // Melophile: <MelophileInfo selectedOption={selectedOption} />
@@ -72,7 +72,7 @@ function AboutNew() {
     return (
         <section className="about-new">
             <Navbar />
-            <div className="container mt-1 pt-5">
+            <div className="container mt-1 pt-5 mb-3">
                 <div className="d-flex align-items-end justify-content-between mb-2">
                     <div className="input-container">
                         <h4 className="inline-label">I am a: </h4>
