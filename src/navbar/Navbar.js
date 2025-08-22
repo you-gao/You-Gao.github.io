@@ -1,8 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Slash } from 'lucide-react';
 
 function Navbar() {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  const toggleMobileMenu = () => {
+    setIsMobileMenuOpen(!isMobileMenuOpen);
+  };
 
   function setUnderline() {
     const navbarLinks = document.querySelectorAll('.navbar-links div');
@@ -32,6 +36,10 @@ function Navbar() {
   const addUnderline = (event) => {
       const div = event.target;
       const textNode = div.firstChild;
+      // Skip the logo div
+      if (div.classList.contains('navbar-logo')) {
+        return;
+      }
       if (textNode && textNode.nodeType === Node.TEXT_NODE && textNode.textContent.trim() === "//") {
         return;
       }
@@ -71,23 +79,55 @@ function Navbar() {
         removeUnderline();
 
       }
-  }, [window.location.pathname]);
+  }, []);
 
   return (
   <section className="navbar-container">
       <nav className="navbar"> 
+          {/* Mobile Logo (visible on mobile) not the menu logo */}
+          <div className="navbar-logo-mobile">U高,</div>
+          
+          {/* Desktop Navigation Links */}
           <div className="navbar-links">
-              <div><Link to="/work">Career</Link></div>
-              <div>&nbsp;//&nbsp;</div>
-              <div><Link to="/projects">Projects</Link></div>
-              <div>&nbsp;//&nbsp;</div>
+              <div className="navbar-logo">U高,&nbsp;</div>
               <div><Link to="/">Home</Link></div>
               <div>&nbsp;//&nbsp;</div>
               <div><Link to="/about">About</Link></div>
               <div>&nbsp;//&nbsp;</div>
-              <div><a href="https://blog.yougao.dev/" target="_blank">Blog</a></div>
+              <div><Link to="/projects">Projects</Link></div>
+              <div>&nbsp;//&nbsp;</div>
+              <div><Link to="/work">Career</Link></div>
+              <div>&nbsp;//&nbsp;</div>
+              <div><a href="https://blog.yougao.dev/" target="_blank" rel="noreferrer">Blog</a></div>
+          </div>
+          
+          {/* Hamburger Menu Button */}
+          <div className="hamburger-menu" onClick={toggleMobileMenu}>
+            <p><strong>{isMobileMenuOpen ? "close" : "menu"}</strong></p>
           </div>
       </nav>
+      
+      {/* Mobile Menu Overlay */}
+      <div className={`mobile-menu-overlay ${isMobileMenuOpen ? 'active' : ''}`}>
+        <div className="mobile-menu-content">
+          <div className="mobile-menu-logo">U高,</div>
+          <div className="mobile-menu-item">
+            <Link to="/" onClick={toggleMobileMenu}>Home</Link>
+          </div>
+          <div className="mobile-menu-item">
+            <Link to="/about" onClick={toggleMobileMenu}>About</Link>
+          </div>
+          <div className="mobile-menu-item">
+            <Link to="/projects" onClick={toggleMobileMenu}>Projects</Link>
+          </div>
+          <div className="mobile-menu-item">
+            <Link to="/work" onClick={toggleMobileMenu}>Career</Link>
+          </div>
+          <div className="mobile-menu-item">
+            <a href="https://blog.yougao.dev/" target="_blank" rel="noreferrer">Blog</a>
+          </div>
+        </div>
+      </div>
  </section>
   );
 };
