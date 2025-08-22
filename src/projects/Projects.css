@@ -30,6 +30,6 @@
     color: #fff;
 }
 
-[class^="col-"] {
+.project [class^="col-"] {
     margin-bottom: 1em;
 }

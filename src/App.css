@@ -48,3 +48,73 @@ iframe[style*="z-index: 2147483647"] {
   /* Or hide the iframe */
   display: none !important;
 }
+
+/* Font Resize Queries */
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 1.5rem;
+    }
+    
+    h2 {
+        font-size: 1.25rem;
+    }
+    
+    h3 {
+        font-size: 1.1rem;
+    }
+    
+    h4 {
+        font-size: 1rem;
+    }
+    
+    h5 {
+        font-size: 0.9rem;
+    }
+    
+    p {
+        font-size: 0.85rem;
+    }
+
+    .navbar a, .navbar div {
+        font-size: 0.85rem;
+    }
+
+    .navbar {
+      padding: 10px 10px;
+    }
+}
+
+@media (max-width: 576px) {
+    h1 {
+        font-size: 1.2rem;
+    }
+
+    h2 {
+        font-size: 1rem;
+    }
+
+    h3 {
+        font-size: 0.9rem;
+    }
+
+    h4 {
+        font-size: 0.8rem;
+    }
+
+    h5 {
+        font-size: 0.7rem;
+    }
+
+    p {
+        font-size: 0.75rem;
+    }
+
+    .navbar a, .navbar div {
+        font-size: 0.75rem;
+    }
+
+    .navbar {
+      padding: 8px 8px;
+    }
+}

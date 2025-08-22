@@ -48,6 +48,43 @@
   font-weight: 500;
 }
 
+/* Inline input styling */
+.input-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.inline-label {
+  margin: 0;
+  margin-bottom: 0;
+  display: inline-block;
+}
+
+.inline-input {
+  display: inline-block;
+  border-radius: 4px;
+  font-size: large;
+  background: white;
+  transition: all 0.3s ease;
+  text-align: center;
+  min-width: 150px;
+  max-width: 200px;
+}
+
+.info-container {
+  border: 5px solid #ddd;
+  max-height: 75vh;
+  margin: auto;
+}
+
+.info-box {
+  column-gap: 2rem;
+}
+
+
+/* OLD ABOUT ME */
 
 @keyframes idleY {
   0% {

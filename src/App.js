@@ -1,7 +1,7 @@
 import React from 'react';
 import {Route, Routes } from 'react-router-dom';
 import Home from './home/Home';
-import About from './about/About';
+import About from './about/AboutNew';
 import Work from './work/Work';
 import Projects from './projects/Projects';
 import './App.css'; 

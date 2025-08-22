@@ -131,21 +131,6 @@ ul {
   margin-bottom: 0px;
 }
 
-@media (max-height: 600px) {
-  .dynamic-margin-head {
-      margin-top: 0px;
-  }
-  
-}
-
-/* styles.css */
-@media (max-width: 600px) {
-  .hide-on-small {
-      display: none;
-  }
-}
-
-
 #motto_container {
     background: #f0f0f0; /* Light gray background */
     width: fit-content;
@@ -158,4 +143,84 @@ ul {
 #animation_container {
   width: fit-content;
   margin: auto;
+}
+
+@media (max-height: 768px) {
+  .dynamic-margin-head {
+      margin-top: 0px;
+  }
+  
+}
+
+/* styles.css */
+@media (max-width: 768px) {
+  .hide-on-small {
+      display: none;
+  }
+}
+
+@media (max-width: 768px) {
+    .table-cell h1 {
+        font-size: 1.46rem; /* 83% of 1.75rem */
+    }
+    
+    .table-cell h2 {
+        font-size: 1.17rem; /* 83% of 1.40rem */
+    }
+    
+    .table-cell p {
+        font-size: 17px; /* 85% of 20px */
+    }
+
+    .table-cell ul {
+        font-size: 18.5px; /* 84% of 22px */
+    }
+
+    #motto_container {
+        padding: 22px 45px; /* Reduced more from 30px 60px */
+    }
+}
+
+@media (max-width: 576px) {
+    .table-cell h1 {
+        font-size: 1.05rem; /* 60% of 1.75rem */
+    }
+    
+    .table-cell h2 {
+        font-size: 1.05rem; /* 75% of 1.40rem */
+    }
+    
+    .table-cell p {
+        font-size: 15px; /* 75% of 20px */
+    }
+
+    .table-cell ul {
+        font-size: 16.5px; /* 75% of 22px */
+    }
+
+    #motto_container {
+        padding: 15px 25px; /* Further reduced for small screens */
+    }
+}
+
+@media (max-width: 320px) {
+    .table-cell h1 {
+        font-size: 1rem; /* 60% of 1.75rem */
+    }
+
+    .table-cell h2 {
+        font-size: 1rem; /* 75% of 1.40rem */
+    }
+
+    .table-cell p {
+        font-size: 14px; /* 70% of 20px */
+    }
+
+    .table-cell ul {
+        font-size: 15.5px; /* 70% of 22px */
+    }
+
+    #motto_container {
+        padding: 10px 15px; /* Further reduced for small screens */
+    }
 }
