@@ -39,6 +39,7 @@
   min-width: 150px;
   max-width: 200px;
   font-size: 16px;
+  touch-action: manipulation;
 }
 
 
