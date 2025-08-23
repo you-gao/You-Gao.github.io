@@ -114,12 +114,26 @@ function BaseInfo(selectedOption){
 
     return (
         <div className="info-content">
-            <h3 ref={test} className='px-1 pt-2'>About Me</h3>
-            <p>I thought long and hard about a good design for an about me. This was my final decision.</p>
-            <p>The idea being, if you wanted to know about me, you could take a look at some of what makes me, me.</p>
-            <p>I wanted to gamify the experience as well and made learning about me just a tad more interactive.</p>
-            <p>The tradeoff being, I don't have to write up a generic "about me" paragraph and you get a bit more information about me.</p>
-            <p>If anything, the decision to take this route for an "about me" already says something about me.</p>
+            <div className="info-box d-flex flex-wrap flex-column mx-4 mt-4 mb-4" style={{ maxHeight: "70vh", overflowY: "auto", }}>
+                <div className='col-md-5'>
+                    <h3 ref={test}>About Me</h3>
+                </div>
+
+                <div className='col-md-5'>
+                    <p>I thought long about how to design this section.</p>
+                </div>
+
+                <div className='col-md-5'>
+                    <p>The short gist is that I am a 4th year student at the University of Virginia studying Computer Science and Global Studies (an odd combo). I have a blog. I like making things. And do many other things in my spare-time.</p>
+                </div>
+
+                <div className='col-md-5'>
+                    <p>Career-wise, I enjoy technology and programming, specifically the operations side of things. I've done internships with the role titles: "Platform"/"DevOps" Engineer, which at this point mean the same thing. It's simply a path with problems I enjoy solving.</p>
+                </div>
+                <div className='col-md-5'>
+                    <p>If you want to know more "about me", detailed information can be found by selecting or guessing an identity from the dropdown!</p>
+                </div>
+            </div>
         </div>
     );
 }
