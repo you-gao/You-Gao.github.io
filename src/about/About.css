@@ -67,7 +67,7 @@
     min-width: 50px;
     max-width: 150px;
     max-height: 40px;
-    font-size: 14px;
+    font-size: 12px;
   }
 
   .select-size [class*="indicatorContainer"] {
@@ -88,4 +88,25 @@
   .inline-label {
     align-self: self-end;
   }
+
+  .select-size [class*="1xc3v61"]:first-child {
+    display: none;
+  }
+
+  .select-size [class*="15lsz6c"]:first-child {
+    display: none;
+  }
+
+}
+
+@media (max-width: 320px) {
+
+  .select-size {
+    min-width: 50px;
+    max-width: 100px;
+    max-height: 40px;
+    font-size: 12px;
+  }
+
+
 }
