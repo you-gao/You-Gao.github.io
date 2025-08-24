@@ -304,6 +304,10 @@ function BloggerInfo({ selectedOption }) {
                         Over time, it has evolved to be much more than book reviews. I now write about a variety of topics that interest me, including technology, design, and personal development.
                     </p>
 
+
+                </div>
+
+                <div className="col-md-5">
                     <p>
                         I don't write as often as I would like, but I try to get something out every month or so.
                     </p>
