@@ -124,7 +124,7 @@ function BaseInfo(selectedOption){
                 </div>
 
                 <div className='col-md-5'>
-                    <p>The short gist is that I am a 4th year student at the University of Virginia studying Computer Science and Global Studies (an odd combo). I have a blog. I like making things. And do many other things in my spare-time.</p>
+                    <p>The short gist is that I am a 4th year student at the University of Virginia studying Computer Science and Global Studies (an odd combo). I have a blog. I like making things. And do many other things in my spare time.</p>
                 </div>
 
                 <div className='col-md-5'>
@@ -133,6 +133,15 @@ function BaseInfo(selectedOption){
                 <div className='col-md-5'>
                     <p>If you want to know more "about me", detailed information can be found by selecting or guessing an identity from the dropdown!</p>
                 </div>
+
+                <div className='col-md-5'>
+                    <img 
+                    src="/mspaint.png"
+                    className='img-fluid mx-2 mt-4 mb-4'
+                    ></img>
+                    <figcaption className="text-center">(ms paint rendition of logo)</figcaption>
+                </div>
+
             </div>
         </div>
     );
@@ -163,7 +172,7 @@ function StudentInfo({ selectedOption }) {
                 </div>
                 <div className="col-md-5">
                     <p style={{ marginTop: 0 }}>
-                        The coursework has been fun and rewarding. I never knew what I wanted to do going in, but I think I have knack for programming. Some of my favorites include: "Defense Against the Dark Arts", "Compilers", & "Cloud Computing".
+                        The coursework has been fun and rewarding. I never knew what I wanted to do going in, but I think I have a knack for programming. Some of my favorites include: "Defense Against the Dark Arts", "Compilers", & "Cloud Computing".
                     </p>
                 </div>
 
@@ -205,7 +214,7 @@ function ProgrammerInfo({ selectedOption }) {
                     </p>
 
                     <p>
-                        I think it's the combination of those two traits that make me a pretty effective programmer. In other words, I like to design things and make them work.
+                        I think it's the combination of those two traits that makes me a pretty effective programmer. In other words, I like to design things and make them work.
                     </p>
                 </div>
 
@@ -229,7 +238,7 @@ function ProgrammerInfo({ selectedOption }) {
                         caption="Programming Languages"
                     />
                     <p>
-                        In terms of languages, I mainly use Python, C++, and Javascript for most of my stuff. I've been exposed to the most common ones, but those 3 are just the ones I end up reaching for when needed. 2025 is the year that I pick up Rust and Go.
+                        In terms of languages, I mainly use Python, C++, and JavaScript for most of my stuff. I've been exposed to the most common ones, but those 3 are just the ones I end up reaching for when needed. 2025 is the year that I pick up Rust and Go.
                     </p>
                 </div>
 
@@ -258,7 +267,7 @@ function DesignerInfo({ selectedOption }) {
 
                 <div className="col-md-5">
                     <p>
-                        Anyhow, I take joy in making things that are 1. carefully crafted and 2. enjoyed. This and being able to push what I can do is what motivates me.
+                        Anyhow, I take joy in making things that are 1. carefully crafted and 2. enjoyed.
                     </p>
                 </div>
 
@@ -292,7 +301,7 @@ function BloggerInfo({ selectedOption }) {
                     </p>
 
                     <p>
-                        Overtime, it has evolved to be much more than book reviews. I now write about a variety of topics that interest me, including technology, design, and personal development.
+                        Over time, it has evolved to be much more than book reviews. I now write about a variety of topics that interest me, including technology, design, and personal development.
                     </p>
 
                     <p>
@@ -470,13 +479,6 @@ function GamerInfo({ selectedOption }) {
 
 function ReaderInfo({ selectedOption }) {
 
-    async function getRecentReads() {
-        const url = "https://www.goodreads.com/user/updates_rss/183098989";
-        const response = await fetch(url);
-        const data = await response.text();
-        return data;
-    }
-
     return (
         <div className="info-content">
             <div className="info-box d-flex flex-wrap flex-column mx-4 mt-4 mb-4" style={{ maxHeight: "70vh", overflowY: "auto", }}>
@@ -487,7 +489,7 @@ function ReaderInfo({ selectedOption }) {
                 <div className='col-md-5 mt-2'>
                     <p>I would say I like reading books. I like the idea of books in general. I even started a series where I would try to get through my <a href='https://blog.yougao.dev/life/clemon-series/'>school's library catalogue</a>. A series that I don't think I will end up finishing.</p>
 
-                    <p>The main genre I read is non-fiction, specifically related to technology, design, and philosophy. Those are just the books I tend to gravitate towards and linger on. Though I have been recently sold on the lifestyle genre i.e. cookbooks, travel, fashion.</p>
+                    <p>The main genre I read is non-fiction, specifically related to technology, design, and philosophy. Those are just the books I tend to gravitate towards and linger on. Though I have been recently sold on the lifestyle genre, i.e., cookbooks, travel, fashion.</p>
 
                 </div>
 
