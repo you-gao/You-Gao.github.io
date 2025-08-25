@@ -6,10 +6,10 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls';
 import { FontLoader } from 'three/examples/jsm/loaders/FontLoader';
 import { TextGeometry } from 'three/examples/jsm/geometries/TextGeometry';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader';
+import { CameraHelper } from 'three';
 
 const Work = () => {
     const canvasRef = useRef(null);
-    const pressedKeys = {};
 
     function hideScrollbar() {
         document.documentElement.style.overflow = 'hidden';
@@ -27,7 +27,7 @@ const Work = () => {
 
     function initCamera() {
         const camera = new THREE.PerspectiveCamera(1000, window.innerWidth / window.innerHeight, 0.1, 1000);
-        camera.position.set(-25, -50, 100); // Zoom in on the board
+        camera.position.set(-25, -50, 100);
         return camera;
     }
 
@@ -39,105 +39,11 @@ const Work = () => {
 
     function initControls(camera, renderer) {
         const controls = new OrbitControls(camera, renderer.domElement);
-        controls.target.set(0, -80, -1000); // Set the target to the center of the scene
+        controls.target.set(0, -80, -1000);
         controls.enableRotate = false;
         controls.enablePan = false;
         controls.enableZoom = false;
         return controls;
-    }
-
-    function moveCamera(camera, controls) {
-
-        if (!camera || !camera.position) {
-            console.error("Camera is not properly initialized.");
-            return;
-        }      
-        if (camera.position.y > -50) {
-            camera.position.y = -50; // Prevent camera from going below a certain height
-        }
-        // Speed of movement
-        const speed = 1;
-
-        try {
-            // Get the current target position
-            var targetPosition = controls.target.clone();
-        } catch {
-            return;
-        }
-
-        // Calculate the direction vector from the camera to the target
-        const direction = new THREE.Vector3();
-        direction.subVectors(targetPosition, camera.position).normalize(); // Normalize to get unit vector
-
-        // Prevent movement along the Y-axis
-        direction.y = 0;
-        direction.normalize(); // Re-normalize after modifying the Y component
-
-        // Calculate strafe direction (left/right)
-        const strafe = new THREE.Vector3();
-        strafe.crossVectors(direction, camera.up).normalize(); // Perpendicular vector
-
-        // Apply movement based on pressed keys
-        if (pressedKeys['ArrowUp'] || pressedKeys['w']) {
-            camera.position.addScaledVector(direction, speed); // Move forward
-        }
-        if (pressedKeys['ArrowDown'] || pressedKeys['s']) {
-            camera.position.addScaledVector(direction, -speed); // Move backward
-        }
-        if (pressedKeys['ArrowLeft'] || pressedKeys['a']) {
-            camera.position.addScaledVector(strafe, speed); // Strafe left
-        }
-        if (pressedKeys['ArrowRight'] || pressedKeys['d']) {
-            camera.position.addScaledVector(strafe, -speed); // Strafe right
-        }
-
-        // Clamp the camera's position within the bounding box
-        const boundingBox = {
-            minX: -475,
-            maxX: 475,
-            minZ: -225,
-            maxZ: 225,
-        };
-
-        camera.position.x = Math.max(boundingBox.minX, Math.min(boundingBox.maxX, camera.position.x));
-        camera.position.z = Math.max(boundingBox.minZ, Math.min(boundingBox.maxZ, camera.position.z));
-
-        // Update the controls to reflect the new camera position
-        controls.update();
-    }
-
-    function panCamera(event, controls) {
-        let sensitivity = 0.005; // Adjust this value for faster/slower rotation
-
-        const deltaX = event.movementX || event.mozMovementX || event.webkitMovementX || 0;
-        const deltaY = event.movementY || event.mozMovementY || event.webkitMovementY || 0;
-
-        const offset = new THREE.Vector3();
-        offset.copy(controls.target).sub(controls.object.position); // Vector from camera to target
-
-        const spherical = new THREE.Spherical();
-        spherical.setFromVector3(offset);
-
-        // Update spherical angles based on mouse movement
-        spherical.theta += deltaX * sensitivity; // Horizontal rotation
-        spherical.phi -= deltaY * sensitivity;   // Vertical rotation
-
-         const epsilon = 0.02; // Small value to prevent flipping
-        spherical.phi = Math.max(epsilon, Math.min(Math.PI - epsilon, spherical.phi));
-
-        // Convert back to Cartesian coordinates
-        offset.setFromSpherical(spherical);
-
-        const minDistance = 1000; // Adjust this value as needed
-        if (offset.length() < minDistance) {
-            offset.setLength(minDistance);
-        }
-
-        // Update the target position
-        controls.target.copy(controls.object.position).add(offset);
-
-        // Notify controls to update
-        controls.update();
     }
 
     function wrapTexture(texture) {
@@ -227,6 +133,118 @@ const Work = () => {
 
     useEffect(() => {
         hideScrollbar();
+        
+        // Move variables inside useEffect to fix React dependency issues
+        const pressedKeys = {};
+        const pendingMouseMovement = { x: 0, y: 0 };
+
+        function moveCamera(camera, controls) {
+
+            if (!camera || !camera.position) {
+                console.error("Camera is not properly initialized.");
+                return;
+            }      
+            if (camera.position.y > -50) {
+                camera.position.y = -50; // Prevent camera from going below a certain height
+            }
+            // Speed of movement
+            const speed = 2;
+
+            try {
+                // Get the current target position
+                var targetPosition = controls.target.clone();
+            } catch {
+                return;
+            }
+
+            // Calculate the direction vector from the camera to the target
+            const direction = new THREE.Vector3();
+            direction.subVectors(targetPosition, camera.position).normalize(); // Normalize to get unit vector
+
+            // Prevent movement along the Y-axis
+            direction.y = 0;
+            direction.normalize(); // Re-normalize after modifying the Y component
+
+            // Calculate strafe direction (left/right)
+            const strafe = new THREE.Vector3();
+            strafe.crossVectors(direction, camera.up).normalize(); // Perpendicular vector
+
+            // Apply movement based on pressed keys
+            if (pressedKeys['ArrowUp'] || pressedKeys['w']) {
+                camera.position.addScaledVector(direction, speed); // Move forward
+                controls.target.addScaledVector(direction, speed);
+            }
+            if (pressedKeys['ArrowDown'] || pressedKeys['s']) {
+                camera.position.addScaledVector(direction, -speed); // Move backward
+                controls.target.addScaledVector(direction, -speed);
+            }
+            if (pressedKeys['ArrowLeft'] || pressedKeys['a']) {
+                camera.position.addScaledVector(strafe, speed); // Strafe left
+                controls.target.addScaledVector(strafe, speed);
+            }
+            if (pressedKeys['ArrowRight'] || pressedKeys['d']) {
+                camera.position.addScaledVector(strafe, -speed); // Strafe right
+                controls.target.addScaledVector(strafe, -speed);
+            }
+
+            // Clamp the camera's position within the bounding box
+            const boundingBox = {
+                minX: -475,
+                maxX: 475,
+                minZ: -225,
+                maxZ: 225,
+            };
+
+            camera.position.x = Math.max(boundingBox.minX, Math.min(boundingBox.maxX, camera.position.x));
+            camera.position.z = Math.max(boundingBox.minZ, Math.min(boundingBox.maxZ, camera.position.z));
+
+            // Don't call controls.update() here - it will be called once per frame in the animation loop
+        }
+
+        function panCamera(event, controls) {
+            let sensitivity = 0.005; // Adjust this value for faster/slower rotation
+
+            const deltaX = event.movementX || event.mozMovementX || event.webkitMovementX || 0;
+            const deltaY = event.movementY || event.mozMovementY || event.webkitMovementY || 0;
+
+            // Accumulate mouse movement instead of applying immediately
+            pendingMouseMovement.x += deltaX * sensitivity;
+            pendingMouseMovement.y += deltaY * sensitivity;
+        }
+
+        function applyPendingMouseMovement(controls) {
+            if (Math.abs(pendingMouseMovement.x) < 0.001 && Math.abs(pendingMouseMovement.y) < 0.001) {
+                return; // No significant movement to apply
+            }
+
+            const offset = new THREE.Vector3();
+            offset.copy(controls.target).sub(controls.object.position); // Vector from camera to target
+
+            const spherical = new THREE.Spherical();
+            spherical.setFromVector3(offset);
+
+            // Update spherical angles based on accumulated mouse movement
+            spherical.theta += pendingMouseMovement.x; // Horizontal rotation
+            spherical.phi -= pendingMouseMovement.y;   // Vertical rotation
+
+            const epsilon = 0.02; // Small value to prevent flipping
+            spherical.phi = Math.max(epsilon, Math.min(Math.PI - epsilon, spherical.phi));
+
+            // Convert back to Cartesian coordinates
+            offset.setFromSpherical(spherical);
+
+            // Update the target position
+            controls.target.copy(controls.object.position).add(offset);
+
+            // Reset pending movement
+            pendingMouseMovement.x = 0;
+            pendingMouseMovement.y = 0;
+        }
+
+        // Add frame rate limiting for smoother performance
+        let lastFrameTime = 0;
+        const targetFPS = 60;
+        const frameInterval = 1000 / targetFPS;
         let scene, camera, renderer, model, controls;
         let isAnimatingWork = true;
         let texture = null;
@@ -243,6 +261,10 @@ const Work = () => {
 
         // const cameraHelper = new CameraHelper(camera);
         // scene.add(cameraHelper);
+        // const cameraMarker = new THREE.SphereGeometry(5, 8, 6);
+        // const cameraMarkerMaterial = new THREE.MeshBasicMaterial({ color: 0xff0000 });
+        // const cameraMarkerMesh = new THREE.Mesh(cameraMarker, cameraMarkerMaterial);
+        // scene.add(cameraMarkerMesh);
 
         // MAIN STAGE
         const ambientLight = new THREE.AmbientLight(0xffffff, 1); // Ambient light for overall illumination
@@ -1373,11 +1395,21 @@ const Work = () => {
             });
 
            };Tools();
-       const animate = () => {
+       const animate = (currentTime) => {
             if (!isAnimatingWork) return;
             requestAnimationFrame(animate);
+            
+            // Frame rate limiting for smoother performance
+            const deltaTime = currentTime - lastFrameTime;
+            if (deltaTime < frameInterval) {
+                return; // Skip frame if not enough time has passed
+            }
+            lastFrameTime = currentTime;
+            
             moveCamera(camera, controls);
+            applyPendingMouseMovement(controls);
             controls.update();
+            // cameraMarkerMesh.position.copy(camera.position);
             renderer.render(scene, camera);
 
         };
@@ -1458,11 +1490,16 @@ const Work = () => {
                 camera.position.addScaledVector(direction, -deltaY * speed); // Forward/backward
                 camera.position.addScaledVector(strafe, -deltaX * speed); // Left/right
 
-                // Update controls
-                controls.update();
+                // Update target position to maintain relative position
+                controls.target.addScaledVector(direction, -deltaY * speed);
+                controls.target.addScaledVector(strafe, -deltaX * speed);
+                
+                // Don't call controls.update() here - it will be called in the animation loop
             }
             else {
-                panCamera({ movementX: deltaX, movementY: deltaY }, controls);
+                // Accumulate touch movement for panning like mouse movement
+                pendingMouseMovement.x += deltaX * 0.005;
+                pendingMouseMovement.y += deltaY * 0.005;
             }
 
             touchStartX = event.touches[0].clientX;
