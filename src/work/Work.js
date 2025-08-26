@@ -1537,7 +1537,7 @@ const Work = () => {
     return (
         <section className="work">
             <Navbar />
-            <div id="game-container" className="row justify-content-around pt-5">
+            <div id="game-container" className="row justify-content-around">
                 <div className="col-10"> 
                     <h3>A 3D INTERACTIVE CAREER GALLERY</h3>
                     <canvas ref={canvasRef} />
@@ -1545,6 +1545,8 @@ const Work = () => {
             </div>
 
             <div id ="change-mode" className="change-mode">Pan Mode (tap to change)</div>
+
+            <div className="pb-3 mt-3" style={{ textAlign: "center", width: "100%" }}><a style={{textDecorationLine: "None"}}href="/resume.pdf" target="_blank">"just the resume plz"</a></div> 
         </section>
     );
 };

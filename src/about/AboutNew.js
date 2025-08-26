@@ -72,7 +72,7 @@ function AboutNew() {
     return (
         <section className="about-new">
             <Navbar />
-            <div className="container mt-1 pt-5 mb-3">
+            <div className="container mb-3">
                 <div className="d-flex align-items-end justify-content-between mb-2">
                     <div className="input-container">
                         <h4 className="inline-label">I am a: </h4>
@@ -114,10 +114,12 @@ function BaseInfo(selectedOption){
 
     return (
         <div className="info-content">
-            <div className="info-box d-flex flex-wrap flex-column mx-4 mt-4 mb-4" style={{ maxHeight: "70vh", overflowY: "auto", }}>
-                <div className='col-md-5'>
-                    <h3 ref={test}>About Me</h3>
-                </div>
+            <div className='col-md-5 mx-4 mt-4'>
+                <h3 ref={test}>About Me</h3>
+            </div>
+
+            <div className="info-box d-flex flex-wrap flex-column mx-4 mt-4 mb-4" style={{ maxHeight: "80vh", overflowY: "auto", }}>
+
 
                 <div className='col-md-5'>
                     <p>I thought long about how to design this section.</p>
@@ -156,10 +158,11 @@ function StudentInfo({ selectedOption }) {
 
     return (
         <div className="info-content">
-            <div className="info-box d-flex flex-wrap flex-column mx-4 mt-4 mb-4" style={{ maxHeight: "70vh", overflowY: "auto", }}>
-                <div className='col-md-5'>
-                    <h3 ref={studentRef}>University of Virginia</h3>
-                </div>
+            <div className='col-md-5 mx-4 mt-4'>
+                <h3 ref={studentRef}>University of Virginia</h3>
+            </div>
+            <div className="info-box d-flex flex-wrap flex-column mx-4 mt-4 mb-4" style={{ maxHeight: "80vh", overflowY: "auto", }}>
+
                 <div className="col-md-5 mt-2">
                     <p style={{ marginTop: 0 }}>
                         I am a 4th-year student at the University of Virginia with majors in Computer Science and Global Studies and a minor in Data Science.
@@ -201,10 +204,12 @@ function ProgrammerInfo({ selectedOption }) {
 
     return (
         <div className="info-content">
-            <div className="info-box d-flex flex-wrap flex-column mx-4 mt-4 mb-4" style={{ maxHeight: "70vh", overflowY: "auto", }}>
-                <div className="col-4">
-                    <h3 ref={programmerRef}>Programming</h3>
-                </div>
+            <div className="col-4 mx-4 mt-4">
+                <h3 ref={programmerRef}>Programming</h3>
+            </div>
+
+            <div className="info-box d-flex flex-wrap flex-column mx-4 mt-4 mb-4" style={{ maxHeight: "80vh", overflowY: "auto", }}>
+
                 <div className="col-md-5 mt-2">
                     <p style={{ marginTop: 0 }}>
                         I derive intrinsic joy from writing software that does cool things, often broken, sometimes useful things. 
@@ -250,10 +255,12 @@ function ProgrammerInfo({ selectedOption }) {
 function DesignerInfo({ selectedOption }) {
     return (
         <div className="info-content">
-            <div className="info-box d-flex flex-wrap flex-column mx-4 mt-4 mb-4" style={{ maxHeight: "70vh", overflowY: "auto", }}>
-                <div className="col-4">
-                    <h3>Designing</h3>
-                </div>
+            <div className="col-4 mx-4 mt-4">
+                <h3>Designing</h3>
+            </div>
+
+            <div className="info-box d-flex flex-wrap flex-column mx-4 mt-4 mb-4" style={{ maxHeight: "80vh", overflowY: "auto", }}>
+
 
                 <div className="col-md-5 mt-2">
                     <p style={{ marginTop: 0 }}>
@@ -291,10 +298,11 @@ function DesignerInfo({ selectedOption }) {
 function BloggerInfo({ selectedOption }) {
     return (
         <div className="info-content">
-            <div className="info-box d-flex flex-wrap flex-column mx-4 mt-4 mb-4" style={{ maxHeight: "70vh", overflowY: "auto", }}>
-                <div className="col-4">
+                <div className="col-4 mx-4 mt-4">
                     <h3>Blogging</h3>
                 </div>
+            <div className="info-box d-flex flex-wrap flex-column mx-4 mt-4 mb-4" style={{ maxHeight: "70vh", overflowY: "auto", }}>
+
                 <div className="col-md-5 mt-2">
                     <p style={{ marginTop: 0 }}>
                         I have a <a href="https://blog.yougao.dev/">blog</a>; I started it about 2 years ago over the summer to review some of the books I was reading at the time. 
@@ -317,7 +325,7 @@ function BloggerInfo({ selectedOption }) {
                     </p>
                 </div>
 
-                <div className="col-md-5 mt-5">
+                <div className="col-md-5">
                     <iframe
                         src="https://blog.yougao.dev/"
                         style={{ border: "none", width: "100%", height: "50vh" }}
@@ -342,10 +350,12 @@ function GamerInfo({ selectedOption }) {
 
     return (
         <div className="info-content">
+            <div className="col-4 mx-4 mt-4">
+                <h3>Gaming</h3>
+            </div>
+
             <div className="info-box d-flex flex-wrap flex-column mx-4 mt-4 mb-4" style={{ maxHeight: "70vh", overflowY: "auto", }}>
-                <div className="col-4">
-                    <h3>Gaming</h3>
-                </div>
+
 
                 <div className="col-md-5 mt-2">
                     <p>
@@ -485,10 +495,11 @@ function ReaderInfo({ selectedOption }) {
 
     return (
         <div className="info-content">
+            <div className="col-4 mx-4 mt-4">
+                <h3>Reading Books</h3>
+            </div>
             <div className="info-box d-flex flex-wrap flex-column mx-4 mt-4 mb-4" style={{ maxHeight: "70vh", overflowY: "auto", }}>
-                <div className="col-4">
-                    <h3>Reading Books</h3>
-                </div>
+
 
                 <div className='col-md-5 mt-2'>
                     <p>I would say I like reading books. I like the idea of books in general. I even started a series where I would try to get through my <a href='https://blog.yougao.dev/life/clemon-series/'>school's library catalogue</a>. A series that I don't think I will end up finishing.</p>
@@ -501,7 +512,7 @@ function ReaderInfo({ selectedOption }) {
                     <p><strong>My 50 last read books ----&gt;</strong></p>
                 </div>
 
-                <div className="col-md-5 mt-5 mb-3">
+                <div className="col-md-5 mb-3">
                     <BookshelfWidget/>
                 </div>
 
