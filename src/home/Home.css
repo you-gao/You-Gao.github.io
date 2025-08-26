@@ -25,8 +25,8 @@
 
 .table-container {
     width: 95%;
+    height: 100vh;
 }
-
 /* Bootstrap compatibility adjustments */
 .table-container.container-fluid {
     padding-left: 0;
@@ -155,9 +155,14 @@ ul {
   #animation_container {
     margin-top: 2rem;
   }
+
+  .table-container {
+    margin-top: 2rem;
+  }
 }
 
 @media (max-width: 768px) {
+
     .table-cell h1 {
         font-size: 1.46rem; /* 83% of 1.75rem */
     }
@@ -180,6 +185,9 @@ ul {
 }
 
 @media (max-width: 576px) {
+    .table-container {
+      margin-top: 4rem;
+    }
     .table-cell h1 {
         font-size: 1.05rem; /* 60% of 1.75rem */
     }
@@ -202,6 +210,9 @@ ul {
 }
 
 @media (max-width: 320px) {
+    .table-container {
+      margin-top: 5rem;
+    }
     .table-cell h1 {
         font-size: 1rem; /* 60% of 1.75rem */
     }

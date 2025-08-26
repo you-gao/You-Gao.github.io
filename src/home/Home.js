@@ -271,9 +271,7 @@ function Home() {
 return (
 <section className="home">
     <Navbar />
-    <div className="container-fluid table-container pt-5">   
-
-        <br/>
+    <div className="container-fluid table-container">   
         <div className="row h-100 align-items-center justify-content-between">
             <div id="main_container" className="col-md-6 table-cell" style={{ textAlign: 'right' }}>
                 <div id="motto_container">
@@ -292,13 +290,13 @@ return (
 
 
                 <div ref={likesRef}>
-                <h2 style={{color: "grey"}} className="dynamic-margin-head">i'm dedicated to:</h2>
+                <h2 style={{color: "grey"}} className="dynamic-margin-head">i like to:</h2>
                 <ul>
                     <li ref={el => likesLiRefs.current[0] = el}>
-                        <h1>making cool things</h1>
+                        <h1>make cool things</h1>
                     </li>
                     <li ref={el => likesLiRefs.current[1] = el}>
-                        <h1 >learning new stuff</h1>
+                        <h1 >learn new stuff</h1>
                     </li>
                 </ul>
                 </div>
