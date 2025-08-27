@@ -105,7 +105,7 @@ function AboutNew() {
 
 export default AboutNew;
 
-function BaseInfo(selectedOption){
+function BaseInfo({ selectedOption }) {
     const test = useRef(null);
     const picture = useRef(null);
     const picturetxt = useRef(null);
@@ -115,14 +115,27 @@ function BaseInfo(selectedOption){
     const p4 = useRef(null);
 
     useEffect(() => {
-        gsap.fromTo(test.current, { x: 50, opacity: 0 }, { duration: 1, x: 0, opacity: 1, delay: 0 });
-        gsap.fromTo(picture.current, { y: 0, opacity: 0 }, { duration: 1.5, y: 0, opacity: 1, delay: 5 });
-        gsap.fromTo(picturetxt.current, { y: 0, opacity: 0 }, { duration: 1.5, y: 0, opacity: 1, delay: 5 });
+        const tl = gsap.timeline();
+        
+        // Set initial states
+        gsap.set([test.current, picture.current, picturetxt.current, p1.current, p2.current, p3.current, p4.current], 
+            { opacity: 0 });
+        gsap.set(test.current, { x: 50 });
+        gsap.set([picture.current, picturetxt.current], { y: 20 });
+        gsap.set([p1.current, p2.current, p3.current, p4.current], { y: 20 });
 
-        gsap.fromTo(p1.current, { y: 0, opacity: 0 }, { duration: 1.25, y: 0, opacity: 1, delay: 1 });
-        gsap.fromTo(p2.current, { y: 0, opacity: 0 }, { duration: 1.25, y: 0, opacity: 1, delay: 2 });
-        gsap.fromTo(p3.current, { y: 0, opacity: 0 }, { duration: 1.25, y: 0, opacity: 1, delay: 3 });
-        gsap.fromTo(p4.current, { y: 0, opacity: 0 }, { duration: 1.25, y: 0, opacity: 1, delay: 4 });
+        // Create timeline animations
+        tl.to(test.current, { duration: 1, x: 0, opacity: 1, ease: "power2.out" })
+          .to(p1.current, { duration: 1.25, y: 0, opacity: 1, ease: "power2.out" }, "-=0.5")
+          .to(p2.current, { duration: 1.25, y: 0, opacity: 1, ease: "power2.out" }, "-=0.5")
+          .to(p3.current, { duration: 1.25, y: 0, opacity: 1, ease: "power2.out" }, "-=0.5")
+          .to(p4.current, { duration: 1.25, y: 0, opacity: 1, ease: "power2.out" }, "-=0.5")
+          .to([picture.current, picturetxt.current], { duration: 1.5, y: 0, opacity: 1, ease: "power2.out" }, "-=0.5");
+
+        // Cleanup function
+        return () => {
+            tl.kill();
+        };
     }, [selectedOption]);
 
     return (
@@ -151,6 +164,7 @@ function BaseInfo(selectedOption){
                     <img 
                     ref={picture}
                     src="/mspaint.png"
+                    alt="MS Paint rendition of logo"
                     className='img-fluid mx-2 mt-4 mb-4'
                     ></img>
                     <figcaption className="text-center" ref={picturetxt}>(ms paint rendition of logo)</figcaption>
@@ -163,9 +177,29 @@ function BaseInfo(selectedOption){
 
 function StudentInfo({ selectedOption }) {
     const studentRef = useRef(null);
+    const contentRefs = useRef([]);
 
     useEffect(() => {
-        gsap.fromTo(studentRef.current, { y: -50, opacity: 0 }, { duration: 1, y: 0, opacity: 1 });
+        const tl = gsap.timeline();
+        
+        // Set initial states
+        gsap.set(studentRef.current, { x: 50, opacity: 0 });
+        gsap.set(contentRefs.current, { y: 30, opacity: 0 });
+
+        // Create timeline animations
+        tl.to(studentRef.current, { duration: 1, x: 0, opacity: 1, ease: "power2.out" })
+          .to(contentRefs.current, { 
+              duration: 0.8, 
+              y: 0, 
+              opacity: 1, 
+              ease: "power2.out",
+              stagger: 0.2 
+          }, "-=0.5");
+
+        // Cleanup function
+        return () => {
+            tl.kill();
+        };
     }, [selectedOption]);
 
     return (
@@ -175,23 +209,23 @@ function StudentInfo({ selectedOption }) {
             </div>
             <div className="info-box d-flex flex-wrap flex-column mx-4 mt-4 mb-4" style={{ maxHeight: "80vh", overflowY: "auto", }}>
 
-                <div className="col-md-5 mt-2">
+                <div className="col-md-5 mt-2" ref={el => contentRefs.current[0] = el}>
                     <p style={{ marginTop: 0 }}>
                         I am a 4th-year student at the University of Virginia with majors in Computer Science and Global Studies and a minor in Data Science.
                     </p>
                 </div>
-                <div className="col-md-5">
+                <div className="col-md-5" ref={el => contentRefs.current[1] = el}>
                     <p style={{ marginTop: 0 }}>
                         I've grown to like the place quite a bit during my time here and have made some fond memories on campus. Our terrible dining halls, constant construction, and humid summers are just some examples.
                     </p>
                 </div>
-                <div className="col-md-5">
+                <div className="col-md-5" ref={el => contentRefs.current[2] = el}>
                     <p style={{ marginTop: 0 }}>
                         The coursework has been fun and rewarding. I never knew what I wanted to do going in, but I think I have a knack for programming. Some of my favorites include: "Defense Against the Dark Arts", "Compilers", & "Cloud Computing".
                     </p>
                 </div>
 
-                <div className="col-md-5 mb-2">
+                <div className="col-md-5 mb-2" ref={el => contentRefs.current[3] = el}>
                 <img
                     src="https://media.gettyimages.com/id/1244775713/photo/the-university-of-virginia-campus-is-seen-on-october-12-2022-in-charlottesville-virginia.jpg?s=612x612&w=0&k=20&c=VRUMfWg7mcsIaaZ6lOnAGXsIBA45egeyP3X3TW-T9z4="
                     alt="University of Virginia"
@@ -209,9 +243,29 @@ function StudentInfo({ selectedOption }) {
 
 function ProgrammerInfo({ selectedOption }) {
     const programmerRef = useRef(null);
+    const contentRefs = useRef([]);
 
     useEffect(() => {
-        gsap.fromTo(programmerRef.current, { y: -50, opacity: 0 }, { duration: 1, y: 0, opacity: 1 });
+        const tl = gsap.timeline();
+        
+        // Set initial states
+        gsap.set(programmerRef.current, { y: -50, opacity: 0 });
+        gsap.set(contentRefs.current, { y: 30, opacity: 0 });
+
+        // Create timeline animations
+        tl.to(programmerRef.current, { duration: 1, y: 0, opacity: 1, ease: "power2.out" })
+          .to(contentRefs.current, { 
+              duration: 0.8, 
+              y: 0, 
+              opacity: 1, 
+              ease: "power2.out",
+              stagger: 0.15 
+          }, "-=0.5");
+
+        // Cleanup function
+        return () => {
+            tl.kill();
+        };
     }, [selectedOption]);
 
     return (
@@ -222,7 +276,7 @@ function ProgrammerInfo({ selectedOption }) {
 
             <div className="info-box d-flex flex-wrap flex-column mx-4 mt-4 mb-4" style={{ maxHeight: "80vh", overflowY: "auto", }}>
 
-                <div className="col-md-5 mt-2">
+                <div className="col-md-5 mt-2" ref={el => contentRefs.current[0] = el}>
                     <p style={{ marginTop: 0 }}>
                         I derive intrinsic joy from writing software that does cool things, often broken, sometimes useful things. 
                     </p>
@@ -235,19 +289,19 @@ function ProgrammerInfo({ selectedOption }) {
                     </p>
                 </div>
 
-                <div className="col-md-5">
+                <div className="col-md-5" ref={el => contentRefs.current[1] = el}>
                     <p>
-                        Browse some of <a href="/#/projects" target="_blank">my projects</a> :D.
+                        Browse some of <a href="/#/projects" target="_blank" rel="noreferrer">my projects</a> :D.
                     </p>
                 </div>
 
-                <div className="col-md-5">
+                <div className="col-md-5" ref={el => contentRefs.current[2] = el}>
                     <p>
-                        My current career path is <a href="https://www.youtube.com/watch?v=rXPpkzdS-q4" target="_blank">this</a>.
+                        My current career path is <a href="https://www.youtube.com/watch?v=rXPpkzdS-q4" target="_blank" rel="noreferrer">this</a>.
                     </p>
                 </div>
           
-                <div className="col-md-5 d-flex flex-column justify-content-center">
+                <div className="col-md-5 d-flex flex-column justify-content-center" ref={el => contentRefs.current[3] = el}>
                     <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=You-Gao&hide=Jupyter%20Notebook&layout=compact"
                         alt="Programming Languages"
                         className="img-fluid"
@@ -265,16 +319,41 @@ function ProgrammerInfo({ selectedOption }) {
 }
 
 function DesignerInfo({ selectedOption }) {
+    const titleRef = useRef(null);
+    const contentRefs = useRef([]);
+
+    useEffect(() => {
+        const tl = gsap.timeline();
+        
+        // Set initial states
+        gsap.set(titleRef.current, { x: -30, opacity: 0 });
+        gsap.set(contentRefs.current, { y: 30, opacity: 0 });
+
+        // Create timeline animations
+        tl.to(titleRef.current, { duration: 1, x: 0, opacity: 1, ease: "power2.out" })
+          .to(contentRefs.current, { 
+              duration: 0.8, 
+              y: 0, 
+              opacity: 1, 
+              ease: "power2.out",
+              stagger: 0.2 
+          }, "-=0.5");
+
+        // Cleanup function
+        return () => {
+            tl.kill();
+        };
+    }, [selectedOption]);
+
     return (
         <div className="info-content">
             <div className="col-4 mx-4 mt-4">
-                <h3>Designing</h3>
+                <h3 ref={titleRef}>Designing</h3>
             </div>
 
             <div className="info-box d-flex flex-wrap flex-column mx-4 mt-4 mb-4" style={{ maxHeight: "80vh", overflowY: "auto", }}>
 
-
-                <div className="col-md-5 mt-2">
+                <div className="col-md-5 mt-2" ref={el => contentRefs.current[0] = el}>
                     <p style={{ marginTop: 0 }}>
                         Good design to me is understanding what being human is and creating artifacts to further that purpose. I by no means do it as a career, but I'm of the belief that everyone finds joy in making and creating.
                     </p>
@@ -284,38 +363,66 @@ function DesignerInfo({ selectedOption }) {
                     </p>
                 </div>
 
-                <div className="col-md-5">
+                <div className="col-md-5" ref={el => contentRefs.current[1] = el}>
                     <p>
                         Anyhow, I take joy in making things that are 1. carefully crafted and 2. enjoyed.
                     </p>
                 </div>
 
-                <div className="col-md-5">
+                <div className="col-md-5" ref={el => contentRefs.current[2] = el}>
                     <p>
                         I enjoy minimalism, but I'm intrigued by other aesthetics as well.
                     </p>
                 </div>
 
-                <img
-                    src="https://cdn.prod.website-files.com/67917634287e7dee937a9dd3/679a3e025c4156ee25dbf851_DT-2-3-activities.svg"
-                    alt="Designing Activities"
-                    className="img-fluid mb-3"
-                    style={{ borderRadius: "8px", objectFit: "scale-down" }}
-                />
+                <div ref={el => contentRefs.current[3] = el}>
+                    <img
+                        src="https://cdn.prod.website-files.com/67917634287e7dee937a9dd3/679a3e025c4156ee25dbf851_DT-2-3-activities.svg"
+                        alt="Designing Activities"
+                        className="img-fluid mb-3"
+                        style={{ borderRadius: "8px", objectFit: "scale-down" }}
+                    />
+                </div>
             </div>
         </div>
     );
 }
 
 function BloggerInfo({ selectedOption }) {
+    const titleRef = useRef(null);
+    const contentRefs = useRef([]);
+
+    useEffect(() => {
+        const tl = gsap.timeline();
+        
+        // Set initial states
+        gsap.set(titleRef.current, { x: -30, opacity: 0 });
+        gsap.set(contentRefs.current, { y: 30, opacity: 0 });
+
+        // Create timeline animations
+        tl.to(titleRef.current, { duration: 1, x: 0, opacity: 1, ease: "power2.out" })
+          .to(contentRefs.current, { 
+              duration: 0.8, 
+              y: 0, 
+              opacity: 1, 
+              ease: "power2.out",
+              stagger: 0.2 
+          }, "-=0.5");
+
+        // Cleanup function
+        return () => {
+            tl.kill();
+        };
+    }, [selectedOption]);
+
     return (
         <div className="info-content">
                 <div className="col-4 mx-4 mt-4">
-                    <h3>Blogging</h3>
+                    <h3 ref={titleRef}>Blogging</h3>
                 </div>
             <div className="info-box d-flex flex-wrap flex-column mx-4 mt-4 mb-4" style={{ maxHeight: "70vh", overflowY: "auto", }}>
 
-                <div className="col-md-5 mt-2">
+                <div className="col-md-5 mt-2" ref={el => contentRefs.current[0] = el}>
                     <p style={{ marginTop: 0 }}>
                         I have a <a href="https://blog.yougao.dev/">blog</a>; I started it about 2 years ago over the summer to review some of the books I was reading at the time. 
                     </p>
@@ -323,11 +430,9 @@ function BloggerInfo({ selectedOption }) {
                     <p>
                         Over time, it has evolved to be much more than book reviews. I now write about a variety of topics that interest me, including technology, design, and personal development.
                     </p>
-
-
                 </div>
 
-                <div className="col-md-5">
+                <div className="col-md-5" ref={el => contentRefs.current[1] = el}>
                     <p>
                         I don't write as often as I would like, but I try to get something out every month or so.
                     </p>
@@ -337,19 +442,20 @@ function BloggerInfo({ selectedOption }) {
                     </p>
                 </div>
 
-                <div className="col-md-5">
+                <div className="col-md-5" ref={el => contentRefs.current[2] = el}>
                     <iframe
                         src="https://blog.yougao.dev/"
+                        title="You Gao's Blog"
                         style={{ border: "none", width: "100%", height: "50vh" }}
                     />
                 </div>
 
-                <div className="col-md-5">
+                <div className="col-md-5" ref={el => contentRefs.current[3] = el}>
                     <p>
                     </p>
                 </div>
 
-                <div className="col-md-5">
+                <div className="col-md-5" ref={el => contentRefs.current[4] = el}>
                     <p>
                     </p>
                 </div>
@@ -359,17 +465,41 @@ function BloggerInfo({ selectedOption }) {
 }
 
 function GamerInfo({ selectedOption }) {
+    const titleRef = useRef(null);
+    const contentRefs = useRef([]);
+
+    useEffect(() => {
+        const tl = gsap.timeline();
+        
+        // Set initial states
+        gsap.set(titleRef.current, { x: -30, opacity: 0 });
+        gsap.set(contentRefs.current, { y: 30, opacity: 0 });
+
+        // Create timeline animations
+        tl.to(titleRef.current, { duration: 1, x: 0, opacity: 1, ease: "power2.out" })
+          .to(contentRefs.current, { 
+              duration: 0.6, 
+              y: 0, 
+              opacity: 1, 
+              ease: "power2.out",
+              stagger: 0.1 
+          }, "-=0.5");
+
+        // Cleanup function
+        return () => {
+            tl.kill();
+        };
+    }, [selectedOption]);
 
     return (
         <div className="info-content">
             <div className="col-4 mx-4 mt-4">
-                <h3>Gaming</h3>
+                <h3 ref={titleRef}>Gaming</h3>
             </div>
 
             <div className="info-box d-flex flex-wrap flex-column mx-4 mt-4 mb-4" style={{ maxHeight: "70vh", overflowY: "auto", }}>
 
-
-                <div className="col-md-5 mt-2">
+                <div className="col-md-5 mt-2" ref={el => contentRefs.current[0] = el}>
                     <p>
                         Consoles Owned: PSP, GBA, NDS, N3DS, Wii, Switch, & PC. I was never a true "console" gamer. 
                     </p>
@@ -379,7 +509,7 @@ function GamerInfo({ selectedOption }) {
                     </p>
                 </div>
 
-                <div className='col-md-5' style={{ textAlign: "center" }}>
+                <div className='col-md-5' style={{ textAlign: "center" }} ref={el => contentRefs.current[1] = el}>
                     <img 
                         src="https://upload.wikimedia.org/wikipedia/en/7/70/DigimonMastersLogo.jpg" 
                         className="img-fluid mb-3"
@@ -391,7 +521,7 @@ function GamerInfo({ selectedOption }) {
                     </p>
                 </div>
 
-                <div className='col-md-5' style={{ textAlign: "center" }}>
+                <div className='col-md-5' style={{ textAlign: "center" }} ref={el => contentRefs.current[2] = el}>
                     <img 
                         src="https://upload.wikimedia.org/wikipedia/en/5/5f/Tf2_standalonebox.jpg" 
                         className="img-fluid mb-3"
@@ -403,7 +533,7 @@ function GamerInfo({ selectedOption }) {
                     </p>
                 </div>
 
-                <div className='col-md-5 mt-3' style={{ textAlign: "center" }}>
+                <div className='col-md-5 mt-3' style={{ textAlign: "center" }} ref={el => contentRefs.current[3] = el}>
                     <img 
                         src="https://cdn2.steamgriddb.com/logo/1042ee016ad60422f90a4a82ddd9fa40.png" 
                         className="img-fluid mb-3"
@@ -415,7 +545,7 @@ function GamerInfo({ selectedOption }) {
                     </p>
                 </div>
 
-                <div className='col-md-5 mt-3' style={{ textAlign: "center" }}>
+                <div className='col-md-5 mt-3' style={{ textAlign: "center" }} ref={el => contentRefs.current[4] = el}>
                     <img 
                         src="https://www.clipartmax.com/png/middle/249-2494864_roblox-logo-0-roblox-logo-2015.png" 
                         className="img-fluid mb-3"
@@ -427,7 +557,7 @@ function GamerInfo({ selectedOption }) {
                     </p>
                 </div>
 
-                <div className='col-md-5 mt-3' style={{ textAlign: "center" }}>
+                <div className='col-md-5 mt-3' style={{ textAlign: "center" }} ref={el => contentRefs.current[5] = el}>
                     <img 
                         src="https://upload.wikimedia.org/wikipedia/en/f/fa/Elsword_logo.png" 
                         className="img-fluid mb-3"
@@ -439,7 +569,7 @@ function GamerInfo({ selectedOption }) {
                     </p>
                 </div>
 
-                <div className='col-md-5 mt-3' style={{ textAlign: "center" }}>
+                <div className='col-md-5 mt-3' style={{ textAlign: "center" }} ref={el => contentRefs.current[6] = el}>
                     <img 
                         src="https://images.seeklogo.com/logo-png/53/2/counter-strike-2-logo-png_seeklogo-534313.png" 
                         className="img-fluid mb-3"
@@ -451,7 +581,7 @@ function GamerInfo({ selectedOption }) {
                     </p>
                 </div>
 
-                <div className='col-md-5 mt-3' style={{ textAlign: "center" }}>
+                <div className='col-md-5 mt-3' style={{ textAlign: "center" }} ref={el => contentRefs.current[7] = el}>
                     <img 
                         src="https://images.seeklogo.com/logo-png/41/1/valorant-logo-png_seeklogo-411191.png" 
                         className="img-fluid mb-3"
@@ -463,8 +593,7 @@ function GamerInfo({ selectedOption }) {
                     </p>
                 </div>
 
-
-                <div className='col-md-5 mt-3' style={{ textAlign: "center" }}>
+                <div className='col-md-5 mt-3' style={{ textAlign: "center" }} ref={el => contentRefs.current[8] = el}>
                     <img 
                         src="https://upload.wikimedia.org/wikipedia/en/7/7d/Guilty_Gear_Strive.jpg" 
                         className="img-fluid mb-3"
@@ -476,8 +605,7 @@ function GamerInfo({ selectedOption }) {
                     </p>
                 </div>
 
-
-                <div className='col-md-5 mt-3' style={{ textAlign: "center" }}>
+                <div className='col-md-5 mt-3' style={{ textAlign: "center" }} ref={el => contentRefs.current[9] = el}>
                     <img 
                         src="https://images.seeklogo.com/logo-png/48/2/teamfight-tactics-logo-png_seeklogo-487286.png" 
                         className="img-fluid mb-3"
@@ -489,13 +617,10 @@ function GamerInfo({ selectedOption }) {
                     </p>
                 </div>
 
-
-
-                <div className='col-md-5 mt-3'>
+                <div className='col-md-5 mt-3' ref={el => contentRefs.current[10] = el}>
                     <p>
                         I'm sure I have missed a lot of titles (like mobile games) I've played, but I think the ones that I spent the most time on were displayed.
                     </p>
-
                 </div>
 
             </div>
@@ -504,27 +629,50 @@ function GamerInfo({ selectedOption }) {
 }
 
 function ReaderInfo({ selectedOption }) {
+    const titleRef = useRef(null);
+    const contentRefs = useRef([]);
+
+    useEffect(() => {
+        const tl = gsap.timeline();
+        
+        // Set initial states
+        gsap.set(titleRef.current, { x: -30, opacity: 0 });
+        gsap.set(contentRefs.current, { y: 30, opacity: 0 });
+
+        // Create timeline animations
+        tl.to(titleRef.current, { duration: 1, x: 0, opacity: 1, ease: "power2.out" })
+          .to(contentRefs.current, { 
+              duration: 1.5, 
+              y: 0, 
+              opacity: 1, 
+              ease: "power2.out",
+              stagger: 0.2 
+          }, "-=0.5");
+
+        // Cleanup function
+        return () => {
+            tl.kill();
+        };
+    }, [selectedOption]);
 
     return (
         <div className="info-content">
             <div className="col-4 mx-4 mt-4">
-                <h3>Reading Books</h3>
+                <h3 ref={titleRef}>Reading Books</h3>
             </div>
             <div className="info-box d-flex flex-wrap flex-column mx-4 mt-4 mb-4" style={{ maxHeight: "70vh", overflowY: "auto", }}>
 
-
-                <div className='col-md-5 mt-2'>
+                <div className='col-md-5 mt-2' ref={el => contentRefs.current[0] = el}>
                     <p>I would say I like reading books. I like the idea of books in general. I even started a series where I would try to get through my <a href='https://blog.yougao.dev/life/clemon-series/'>school's library catalogue</a>. A series that I don't think I will end up finishing.</p>
 
                     <p>The main genre I read is non-fiction, specifically related to technology, design, and philosophy. Those are just the books I tend to gravitate towards and linger on. Though I have been recently sold on the lifestyle genre, i.e., cookbooks, travel, fashion.</p>
-
                 </div>
 
-                <div className="col-md-5" style={{ textAlign: "right" }}>
+                <div className="col-md-5" style={{ textAlign: "right" }} ref={el => contentRefs.current[1] = el}>
                     <p><strong>My 50 last read books ----&gt;</strong></p>
                 </div>
 
-                <div className="col-md-5 mb-3">
+                <div className="col-md-5 mb-3" ref={el => contentRefs.current[2] = el}>
                     <BookshelfWidget/>
                 </div>
 
@@ -606,17 +754,5 @@ function BookshelfWidget() {
                 </div>
             </div>
         </>
-    );
-}
-
-function FoodieInfo({ selectedOption }) {
-    return (
-        <div className="info-content">
-            <div className="info-box d-flex flex-wrap flex-column mx-4 mt-4 mb-4" style={{ maxHeight: "70vh", overflowY: "auto", }}>
-                <div className='col-md-5'>
-                    <h3>Foodie</h3>
-                </div>
-            </div>
-        </div>
     );
 }
