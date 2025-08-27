@@ -505,7 +505,8 @@ function GamerInfo({ selectedOption }) {
                     </p>
 
                     <p>
-                        I've always been a gamer at heart. My first memory of gaming was playing Landlord on QQ in like 2008 (I was 4 at the time). Since then, I've played an enumerable amount of games as shown. 
+                        I've always been a gamer at heart. My first memory of gaming was playing Landlord on QQ in like 2008 (I was 4 at the time). Since then, I've played an enumerable amount of games. 
+
                     </p>
                 </div>
 
