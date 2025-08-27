@@ -107,9 +107,22 @@ export default AboutNew;
 
 function BaseInfo(selectedOption){
     const test = useRef(null);
+    const picture = useRef(null);
+    const picturetxt = useRef(null);
+    const p1 = useRef(null);
+    const p2 = useRef(null);
+    const p3 = useRef(null);
+    const p4 = useRef(null);
 
     useEffect(() => {
-        gsap.fromTo(test.current, { y: -50, opacity: 0 }, { duration: 1, y: 0, opacity: 1 });
+        gsap.fromTo(test.current, { x: 50, opacity: 0 }, { duration: 1, x: 0, opacity: 1, delay: 0 });
+        gsap.fromTo(picture.current, { y: 0, opacity: 0 }, { duration: 1.5, y: 0, opacity: 1, delay: 5 });
+        gsap.fromTo(picturetxt.current, { y: 0, opacity: 0 }, { duration: 1.5, y: 0, opacity: 1, delay: 5 });
+
+        gsap.fromTo(p1.current, { y: 0, opacity: 0 }, { duration: 1.25, y: 0, opacity: 1, delay: 1 });
+        gsap.fromTo(p2.current, { y: 0, opacity: 0 }, { duration: 1.25, y: 0, opacity: 1, delay: 2 });
+        gsap.fromTo(p3.current, { y: 0, opacity: 0 }, { duration: 1.25, y: 0, opacity: 1, delay: 3 });
+        gsap.fromTo(p4.current, { y: 0, opacity: 0 }, { duration: 1.25, y: 0, opacity: 1, delay: 4 });
     }, [selectedOption]);
 
     return (
@@ -119,29 +132,28 @@ function BaseInfo(selectedOption){
             </div>
 
             <div className="info-box d-flex flex-wrap flex-column mx-4 mt-4 mb-4" style={{ maxHeight: "80vh", overflowY: "auto", }}>
-
-
                 <div className='col-md-5'>
-                    <p>I thought long about how to design this section.</p>
+                    <p ref={p1}>I thought long about how to design this section.</p>
                 </div>
 
                 <div className='col-md-5'>
-                    <p>The short gist is that I am a 4th year student at the University of Virginia studying Computer Science and Global Studies (an odd combo). I have a blog. I like making things. And do many other things in my spare time.</p>
+                    <p ref={p2}>The short gist is that I am a 4th year student at the University of Virginia studying Computer Science and Global Studies (an odd combo). I have a blog. I like making things. And do many other things in my spare time.</p>
                 </div>
 
                 <div className='col-md-5'>
-                    <p>Career-wise, I enjoy technology and programming, specifically the operations side of things. I've done internships with the role titles: "Platform"/"DevOps" Engineer, which at this point mean the same thing. It's simply a path with problems I enjoy solving.</p>
+                    <p ref={p3}>Career-wise, I enjoy technology and programming, specifically the operations side of things. I've done internships with the role titles: "Platform"/"DevOps" Engineer, which at this point mean the same thing. I like solving for those kinds of problems.</p>
                 </div>
                 <div className='col-md-5'>
-                    <p>If you want to know more "about me", detailed information can be found by selecting or guessing an identity from the dropdown!</p>
+                    <p ref={p4}>If you want to know more "about me", detailed information can be found by selecting or guessing an identity from the dropdown!</p>
                 </div>
 
                 <div className='col-md-5'>
                     <img 
+                    ref={picture}
                     src="/mspaint.png"
                     className='img-fluid mx-2 mt-4 mb-4'
                     ></img>
-                    <figcaption className="text-center">(ms paint rendition of logo)</figcaption>
+                    <figcaption className="text-center" ref={picturetxt}>(ms paint rendition of logo)</figcaption>
                 </div>
 
             </div>
