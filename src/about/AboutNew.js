@@ -189,11 +189,11 @@ function StudentInfo({ selectedOption }) {
         // Create timeline animations
         tl.to(studentRef.current, { duration: 1, x: 0, opacity: 1, ease: "power2.out" })
           .to(contentRefs.current, { 
-              duration: 0.8, 
+              duration: 1, 
               y: 0, 
               opacity: 1, 
               ease: "power2.out",
-              stagger: 0.2 
+              stagger: 1
           }, "-=0.5");
 
         // Cleanup function
@@ -216,7 +216,7 @@ function StudentInfo({ selectedOption }) {
                 </div>
                 <div className="col-md-5" ref={el => contentRefs.current[1] = el}>
                     <p style={{ marginTop: 0 }}>
-                        I've grown to like the place quite a bit during my time here and have made some fond memories on campus. Our terrible dining halls, constant construction, and humid summers are just some examples.
+                        I've grown to like the place quite a bit during my time here and have made some fond memories. Our terrible dining halls, constant construction, and humid summers are just some examples.
                     </p>
                 </div>
                 <div className="col-md-5" ref={el => contentRefs.current[2] = el}>
@@ -255,11 +255,11 @@ function ProgrammerInfo({ selectedOption }) {
         // Create timeline animations
         tl.to(programmerRef.current, { duration: 1, y: 0, opacity: 1, ease: "power2.out" })
           .to(contentRefs.current, { 
-              duration: 0.8, 
+              duration: 1, 
               y: 0, 
               opacity: 1, 
               ease: "power2.out",
-              stagger: 0.15 
+              stagger: 1 
           }, "-=0.5");
 
         // Cleanup function
@@ -332,11 +332,11 @@ function DesignerInfo({ selectedOption }) {
         // Create timeline animations
         tl.to(titleRef.current, { duration: 1, x: 0, opacity: 1, ease: "power2.out" })
           .to(contentRefs.current, { 
-              duration: 0.8, 
+              duration: 1.5, 
               y: 0, 
               opacity: 1, 
               ease: "power2.out",
-              stagger: 0.2 
+              stagger: 1 
           }, "-=0.5");
 
         // Cleanup function
@@ -402,11 +402,11 @@ function BloggerInfo({ selectedOption }) {
         // Create timeline animations
         tl.to(titleRef.current, { duration: 1, x: 0, opacity: 1, ease: "power2.out" })
           .to(contentRefs.current, { 
-              duration: 0.8, 
+              duration: 1, 
               y: 0, 
               opacity: 1, 
               ease: "power2.out",
-              stagger: 0.2 
+              stagger: 1
           }, "-=0.5");
 
         // Cleanup function
@@ -478,11 +478,11 @@ function GamerInfo({ selectedOption }) {
         // Create timeline animations
         tl.to(titleRef.current, { duration: 1, x: 0, opacity: 1, ease: "power2.out" })
           .to(contentRefs.current, { 
-              duration: 0.6, 
+              duration: 1, 
               y: 0, 
               opacity: 1, 
               ease: "power2.out",
-              stagger: 0.1 
+              stagger: 1.5
           }, "-=0.5");
 
         // Cleanup function
@@ -646,7 +646,7 @@ function ReaderInfo({ selectedOption }) {
               y: 0, 
               opacity: 1, 
               ease: "power2.out",
-              stagger: 0.2 
+              stagger: 1
           }, "-=0.5");
 
         // Cleanup function
