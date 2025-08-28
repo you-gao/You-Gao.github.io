@@ -1458,9 +1458,28 @@ const Work = () => {
             isMovingMode = !isMovingMode;
             document.getElementById('change-mode').innerHTML = isMovingMode ? 'Move Mode' : 'Pan Mode';
             console.log('Change mode:', isMovingMode);
+
+        const gameContainer = document.getElementById('game-container');
+        if (gameContainer) {
+            const rect = canvasRef.current.getBoundingClientRect();
+            changeModeButton.style.position = 'absolute';
+            changeModeButton.style.bottom = rect.top - 20 + 'px';
+            changeModeButton.style.left = (rect.left + rect.width / 2 - changeModeButton.offsetWidth / 2) + 'px';
+            changeModeButton.style.zIndex = '1';
+        }
         }
 
         const changeModeButton = document.getElementById('change-mode');
+        // move button to bottom left of the webgl canvas element
+        const gameContainer = document.getElementById('game-container');
+        if (gameContainer) {
+            const rect = canvasRef.current.getBoundingClientRect();
+            changeModeButton.style.position = 'absolute';
+            changeModeButton.style.bottom = rect.top - 20 + 'px';
+            changeModeButton.style.left = (rect.left + rect.width / 2 - changeModeButton.offsetWidth / 2) + 'px';
+            changeModeButton.style.zIndex = '1';
+        }
+
         changeModeButton.addEventListener('click', changeMode);
 
         window.addEventListener('touchstart', (event) => {

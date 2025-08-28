@@ -13,15 +13,8 @@ html, body {
 }
 
 .change-mode {
-    position: absolute; /* Position the button absolutely */
-    bottom: 10px; /* Move the button down by 10px */
-    left: 10px; /* Move the button right by 10px */
-    z-index: 1; /* Ensure the button is above the canvas */
-    background-color: #fff; /* Set a white background for visibility */
-    border: none; /* Remove default border */
-    padding: 10px; /* Add some padding for better appearance */
-    cursor: pointer; /* Change cursor to pointer on hover */
-    display: none; /* Hide the button by default */
+    position: absolute;
+    display: none;
 }
 
 @media screen and (max-width: 769px) {
