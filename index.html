@@ -89,6 +89,7 @@
             colDecimalcw = (colDecimalcw === 0) ? 1 : colDecimalcw; // if perfectly divisible, treat as 1
             if (colDecimalcw <= 0.5) {
                 console.log("FULL COLS");
+                fullcol = true;
                 for (let i = n_rows; i > 0; i--) {
                     bounds.push(n_cols * i - 1); // last col
                     bounds.push(n_cols * i - 2); // second last col
@@ -101,6 +102,7 @@
             }
             if (colDecimalch <= 0.5) {
                 console.log("FULL ROWS");
+                fullrow = true;
                 for (let i = (n_cols * n_rows) - 1; i > (n_cols * (n_rows - 2) - 1); i--) {
                     bounds.push(i); // bottom row
                     bounds.push(i - 1); // second last row
@@ -265,12 +267,17 @@
         };
     let cols = 0, rows = 0; // grid size in number of boxes
     let mouseHover = false;
-    
+
+
+    let fullrow = false;
+    let fullcol = false;
+
     // Interactive mesh (canvas) - simple springy grid of points you can pull with mouse/touch.
     document.addEventListener('DOMContentLoaded', () => {
 
         // Canvas sizing
         let cw = 0, ch = 0; // canvas width/height
+        let mode = 'light';
         function resize() {
             const rect = canvas.parentElement.getBoundingClientRect();
             cw = Math.max(100, Math.floor(rect.width));
@@ -282,9 +289,19 @@
 
             mouseCanvas.width = window.innerWidth;
             mouseCanvas.height = window.innerHeight;
-            mouseCanvas.style.width = window.innerWidth + 'px';
-            mouseCanvas.style.height = window.innerHeight + 'px';
+            mouseCanvas.style.width = '100vw';
+            mouseCanvas.style.height = '100vh';
+
+            let colDecimalcw = (canvas.width / config.spacing) - Math.floor(canvas.width / config.spacing);
+            let colDecimalch = (canvas.height / config.spacing) - Math.floor(canvas.height / config.spacing);
+            colDecimalch = (colDecimalch === 0) ? 1 : colDecimalch; // if perfectly divisible, treat as 1
+            colDecimalcw = (colDecimalcw === 0) ? 1 : colDecimalcw; // if perfectly divisible, treat as 1
+
+            fullrow = (colDecimalch <= 0.5);
+            fullcol = (colDecimalcw <= 0.5);
+
             buildGrid();
+            buildSun();
         }
 
         // Canvas Grid
@@ -310,6 +327,126 @@
             }
         }
 
+        // Component Points
+        let components = {}; // holds list of component points
+        let canChangeMode = true; // prevent rapid toggling of sun/moon
+        function buildSun(){
+            let component = []; // a component is a list of points that form a shape
+            console.log("FULL COL:", fullcol);
+            const centerX = (cols - 2 - (fullcol)) * config.spacing;
+            const centerY = (2) * config.spacing;
+            const radius = config.spacing;
+            const numPoints = 50;
+            for (let i = 0; i < numPoints; i++) {
+                const angle = (i / numPoints) * Math.PI * 2;
+                const px = centerX + Math.cos(angle) * radius;
+                const py = centerY + Math.sin(angle) * radius;
+                component.push(
+                    {
+                        ox: px, oy: py, // original position
+                        x: px, y: py, // current
+                        vx: 0, vy: 0,
+                        fillStyle: '#000000' // yellow fill
+                    }
+                );
+            }
+
+            function handleSunClick(e) {
+                console.log("SUN CLICK EVENT:", e);
+                const rect = canvas.getBoundingClientRect();
+                const clientX = e.clientX;
+                const clientY = e.clientY;
+                const mouseX = clientX - rect.left;
+                const mouseY = clientY - rect.top;
+                const dx = mouseX - centerX;
+                const dy = mouseY - centerY;
+                const dist2 = dx * dx + dy * dy;
+                console.log("SUN DIST2:", dist2, "SUN RADIUS2:", radius * radius);
+                if (dist2 < radius * radius && canChangeMode) {
+                    console.log("Clicked on sun component");
+                    // remove the sun component
+                    delete components['sun'];
+                    document.removeEventListener('mousedown', handleSunClick);
+                    mode = 'dark';
+                    console.log("Removed sun component");
+                    buildMoon();
+                    setTimeout(() => { canChangeMode = true; }, 500); // prevent rapid toggling
+                    canChangeMode = false;
+                }
+            }
+            components['sun'] = component;
+            console.log("Component 'sun' points:", components['sun']);
+            document.addEventListener('mousedown', handleSunClick);
+            }
+        function buildMoon(){
+            let component = []; // a component is a list of points that form a shape
+            const centerX = (cols - 2 - fullcol) * config.spacing;
+            const centerY = (2) * config.spacing;
+            const radius = config.spacing;
+            const numPoints = 50;
+
+            // Create the main circle (outer boundary)
+            const mainCircle = [];
+            for (let i = 0; i < numPoints; i++) {
+                const angle = (i / numPoints) * Math.PI * 2;
+                const px = centerX + Math.cos(angle) * radius;
+                const py = centerY + Math.sin(angle) * radius;
+                mainCircle.push({ x: px, y: py, angle: angle });
+            }
+
+            // Create the offset circle (carves out the main one)
+            const offsetDistance = radius * .7; // adjust this to control the crescent thickness
+            const offsetCircle = [];
+            for (let i = 0; i < numPoints; i++) {
+                const angle = (i / numPoints) * Math.PI * 2;
+                const px = centerX - offsetDistance + Math.cos(angle) * radius;
+                const py = centerY + Math.sin(angle) * radius;
+                offsetCircle.push({ x: px, y: py, angle: angle });
+            }
+
+            // Create crescent shape by combining points in drawing order
+            const crescentPoints = [];
+            
+            // Add points from main circle (quadrants 2 and 3: 90° to 270°) going clockwise
+            for (let i = 0; i < numPoints; i++) {
+                const mainPoint = mainCircle[i];
+                if (mainPoint.angle >= Math.PI / 2 && mainPoint.angle <= 3 * Math.PI / 2) {
+                    crescentPoints.push({
+                        ...mainPoint,
+                        source: 'main'
+                    });
+                }
+            }
+            
+            // Add points from offset circle (quadrants 2 and 3: 270° to 90°) going counter-clockwise
+            const offsetQuadrantPoints = [];
+            for (let i = 0; i < numPoints; i++) {
+                const offsetPoint = offsetCircle[i];
+                if (offsetPoint.angle >= Math.PI / 2 && offsetPoint.angle <= 3 * Math.PI / 2) {
+                    offsetQuadrantPoints.push({
+                        ...offsetPoint,
+                        source: 'offset'
+                    });
+                }
+            }
+            
+            // Reverse the offset points to create proper drawing order
+            offsetQuadrantPoints.reverse();
+            crescentPoints.push(...offsetQuadrantPoints);
+            
+            // Convert to component points
+            crescentPoints.forEach(point => {
+                point.x = point.x + offsetDistance;
+                component.push({
+                    ox: point.x, oy: point.y,
+                    x: point.x, y: point.y,
+                    vx: 0, vy: 0,
+                    fillStyle: '#ffffff'
+                });
+            });
+                components['moon'] = component;
+                console.log("Component 'moon' points:", components['moon']);
+        }
         // Mouse events
         const mouse = { x: -9999, y: -9999, down: false };
         function onPointerMove(e) {
@@ -441,10 +578,51 @@
                 p.y += p.vy;
             }
 
+            // update components
+            for (let key in components) {
+                const component = components[key];
+                for (let i = 0; i < component.length; i++) {
+                    const p = component[i];
+                    // spring towards original position
+                    const dx0 = p.ox - p.x;
+                    const dy0 = p.oy - p.y;
+                    p.vx += dx0 * config.stiffness;
+                    p.vy += dy0 * config.stiffness;
+
+                    // mouse interaction: repel or pull
+                    const mx = mouse.x, my = mouse.y;
+                    const dxm = p.x - mx;
+                    const dym = p.y - my;
+                    const dist2 = dxm*dxm + dym*dym;
+                    if (dist2 < config.mouseRadius * config.mouseRadius) {
+                        const dist = Math.sqrt(dist2) || 0.0001;
+                        // force magnitude scales inversely with distance
+                        const force = (1 - (dist / config.mouseRadius)) * (config.repelStrength / (dist2 + 2000));
+                        // if mouse is down, drag points toward mouse instead of repel
+                        if (mouse.down) {
+                            p.vx += (mx - p.x) * 0.01;
+                            p.vy += (my - p.y) * 0.01;
+                        } else {
+                            p.vx += dxm / dist * force;
+                            p.vy += dym / dist * force;
+                        }
+                    }
+
+                    // damping
+                    p.vx *= config.damping;
+                    p.vy *= config.damping;
+
+                    // integrate
+                    p.x += p.vx;
+                    p.y += p.vy;
+                }
+            }
             // render
             ctx.clearRect(0, 0, cw, ch);
             ctx.lineWidth = config.lineWidth;
-            ctx.strokeStyle = '#000000';
+            ctx.strokeStyle = mode == 'dark' ? '#ffffff' : '#000000';
+            canvas.style.background = (mode == 'dark') ? '#000000' : '#ffffff';
+            console.log("MODE:", mode, "BG:", canvas.style.background, "STROKE:", ctx.strokeStyle);
             ctx.beginPath();
 
             // all of these has + 1 because I added an extra row and column of points to make sure the grid fills the whole canvas
@@ -470,10 +648,30 @@
             }
             ctx.stroke();
 
+            for (let key in components) {
+                component = components[key];
+                // draw component lines
+                ctx.beginPath();
+                ctx.lineWidth = config.lineWidth * 2;
+                ctx.strokeStyle = '#000000';
+                ctx.fillStyle = component[0].fillStyle; // default to yellow if no fillStyle
+                for (let i = 0; i < component.length; i++) {
+                    const a = component[i];
+                    const b = component[(i + 1) % component.length];
+                    if (i === 0) {
+                        ctx.moveTo(a.x, a.y);
+                    } else {
+                        ctx.lineTo(a.x, a.y);
+                    }
+                }
+                ctx.closePath(); // Close the path to create a filled shape
+                ctx.fill(); // Fill the shape
+            }
+
             // custom cursor
             let mousectx = document.getElementById('mouse-canvas').getContext('2d');
             mousectx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-            mousectx.fillStyle = '#000000';
+            mousectx.fillStyle = (mode == 'dark') ? '#ffffff' : '#000000';
             mousectx.beginPath();
 
             // Smooth transition between cursor sizes
@@ -485,7 +683,6 @@
             mousectx.arc(mouse.x, mouse.y, mousectx.currentRadius, 0, 2 * Math.PI);
             mousectx.fill();
 
-            ctx.stroke();
             requestAnimationFrame(step);
         }
 
