@@ -38,17 +38,17 @@
     class Quotes {
         constructor() {
             this.quotes = [
-                // new Quote("The only limit to our realization of tomorrow is our doubts of today."),
-                // new Quote("In the middle of every difficulty lies opportunity."),
-                // new Quote("The best way to predict the future is to create it."),
-                // new Quote("Success is not final, failure is not fatal: It is the courage to continue that counts."),
-                // new Quote("Believe you can and you're halfway there."),
+                new Quote("The only limit to our realization of tomorrow is our doubts of today."),
+                new Quote("In the middle of every difficulty lies opportunity."),
+                new Quote("The best way to predict the future is to create it."),
+                new Quote("Success is not final, failure is not fatal: It is the courage to continue that counts."),
+                new Quote("Believe you can and you're halfway there."),
 
-                // new Quote("In three words I can sum up everything I've learned about life: it goes on.", "Robert Frost"),
-                // new Quote("What lies behind us and what lies before us are tiny matters compared to what lies within us.", "Ralph Waldo Emerson"),
-                // new Quote("Do not go where the path may lead, go instead where there is no path and leave a trail.", "Ralph Waldo Emerson"),
-                // new Quote("To make no mistakes is not in the power of man; but from their errors and mistakes the wise and good learn wisdom for the future.", "Plutarch"),
-                // new Quote("Learn all you can from the mistakes of others. You won't have time to make them all yourself.", "Alfred Sheinwold"),
+                new Quote("In three words I can sum up everything I've learned about life: it goes on.", "Robert Frost"),
+                new Quote("What lies behind us and what lies before us are tiny matters compared to what lies within us.", "Ralph Waldo Emerson"),
+                new Quote("Do not go where the path may lead, go instead where there is no path and leave a trail.", "Ralph Waldo Emerson"),
+                new Quote("To make no mistakes is not in the power of man; but from their errors and mistakes the wise and good learn wisdom for the future.", "Plutarch"),
+                new Quote("Learn all you can from the mistakes of others. You won't have time to make them all yourself.", "Alfred Sheinwold"),
                 new Quote("For it is not, after all, really a question about whether you can know the unknown, arrive in it, but how to go about looking for it.", "Rebecca Solnit"),
                 new Quote("Begin, be bold, and venture to be wise.", "Horace"),
                 new Quote("Abandon all hope, ye who enter here.", "Dante Alighieri"),
@@ -163,8 +163,8 @@
             // [] [] [] [] [] []
             // fills the grid with the quote
             
-            console.log("MAX LENGTH:", (n_cols) * n_rows - this.bounds.length - this.motto_bounds.length - n_cols);
-            this.quotes = this.quotes.filter(q => q.text.length <= (n_cols) * n_rows - this.bounds.length - this.motto_bounds.length - n_cols);
+            console.log("MAX LENGTH:", (n_cols) * n_rows - this.bounds.length - this.motto_bounds.length - n_cols * 2);
+            this.quotes = this.quotes.filter(q => q.text.length <= (n_cols) * n_rows - this.bounds.length - this.motto_bounds.length - n_cols * 2);
             this.quotes = this.quotes.filter(q => q.text.split(' ').sort((a, b) => b.length - a.length)[0].length + 1 <= (n_cols - 3));
             if (this.quotes.length === 0) {
                 console.log("[ERROR] NO QUOTES FIT IN THE GRID");
@@ -172,7 +172,8 @@
             }
             
             let quote = this.getRandomQuote();
-
+            console.log("QUOTE LENGTH", quote.text.length)
+            
             let quote_words = quote.text.split(' ');
             let final_quote_index = 0;
             for (let i = 0; i < boxes.length - 1; i++) {
@@ -206,7 +207,16 @@
             let final_row = Math.floor(final_quote_index / n_cols);
             let author_row = final_row + 2;
             let author_index = author_row * n_cols + 1; // start at second column
-            if (this.bounds.includes(author_index + n_cols) || (this.motto_bounds.includes(author_index + n_cols))) {
+            const pos1 = author_index + n_cols * 1;
+            const pos2 = author_index + n_cols * 2;
+
+            if (
+                this.bounds.includes(pos2) ||
+                this.motto_bounds.includes(pos2) ||
+                author_index > Math.max(...this.bounds) ||
+                this.bounds.includes(pos1) ||
+                this.motto_bounds.includes(pos1)
+            ) {
                 console.log("[ERROR] AUTHOR POSITION OCCUPIED, SKIPPING AUTHOR");
                 return; // skip author if position is occupied
             }
