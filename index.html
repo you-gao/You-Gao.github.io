@@ -481,7 +481,7 @@
                 buildDoor();
                 buildDoorKnob();
             }
-            if (cols > 12) {
+            if (cols > 16) {
                 buildHoop();
             }
             setTimeout(buildBalls, cols * 150); // waits for animation to end
@@ -1007,7 +1007,9 @@
         function step() {
 
             // ball physics
-
+            if (balls.length > 100) {
+                componentName = "\"responsive design\" (intended easter egg)"; // easter egg for fun
+            }
             for (let ball of balls) {
                 ball.x += ball.vx;
                 ball.y += ball.vy;
