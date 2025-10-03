@@ -252,6 +252,28 @@
     }
 
     class Text {
+        // Helper function to create and style text box elements
+        createTextBox(x, y, content, config) {
+            const div = document.createElement('div');
+            Object.assign(div.style, {
+                position: 'absolute',
+                width: config.spacing + 'px',
+                height: config.spacing + 'px',
+                left: x + 'px',
+                top: y + 'px',
+                display: 'flex',
+                justifyContent: 'center',
+                alignItems: 'center',
+                fontSize: 'calc(' + config.spacing + 'px * 0.7)',
+                overflow: 'hidden',
+                wordBreak: 'break-all',
+                fontFamily: 'Google Sans Code, monospace'
+            });
+            div.className = 'text-box';
+            div.textContent = content;
+            return div;
+        }
+
         setLogo(n_cols, n_row, config) {
         // no need for iteration directly make boxes            
             const text = ["U", "高"];
@@ -261,47 +283,45 @@
             let box2_y = 1 * config.spacing;
 
             let textSection = document.getElementById('text-section');
-            let div1 = document.createElement('div');
-            div1.style.position = 'absolute';
-            div1.style.width = config.spacing + 'px';
-            div1.style.height = config.spacing + 'px';
-            div1.style.left = box1_x + 'px';
-            div1.style.top = box1_y + 'px';
-            div1.style.alignItems = 'center';
-            div1.style.display = 'flex';
-            div1.style.justifyContent = 'center';
-            div1.style.alignItems = 'center';
-            div1.style.width = config.spacing + 'px';
-            div1.style.height = config.spacing + 'px';
-            div1.style.fontSize = 'calc(' + config.spacing + 'px * 0.7)';
-            div1.style.overflow = 'hidden';
-            div1.style.wordBreak = 'break-all';
-            div1.className = 'text-box';
-            div1.style.fontFamily = 'Google Sans Code, monospace';
-            div1.textContent = text[0];
+            let div1 = this.createTextBox(box1_x, box1_y, text[0], config);
             textSection.appendChild(div1);
 
-            let div2 = document.createElement('div');
-            div2.className = 'text-box';
-            div2.style.position = 'absolute';
-            div2.style.left = box2_x + 'px';
-            div2.style.top = box2_y + 'px';
-            div2.textContent = text[1];
-            div2.style.alignItems = 'center';
-            div2.style.display = 'flex';
-            div2.style.justifyContent = 'center';
-            div2.style.alignItems = 'center';
-            div2.style.width = config.spacing + 'px';
-            div2.style.height = config.spacing + 'px';
-            div2.style.fontSize = 'calc(' + config.spacing + 'px * 0.7)';
-            div2.style.overflow = 'hidden';
-            div2.style.wordBreak = 'break-all';
-            div2.style.fontFamily = 'Google Sans Code, monospace';
-            div2.classList.add('text-box');
-            div2.textContent = text[1];
+            let div2 = this.createTextBox(box2_x, box2_y, text[1], config);
             textSection.appendChild(div2);
         }
 
+        setResume(n_cols, n_row, config){
+            const text = (n_cols <=7) ? "WRK" : "RESUME";
+
+            let textSection = document.getElementById('text-section');
+            for (let i = 1; i < text.length + 1; i++) {
+                let div = this.createTextBox(i * config.spacing, 3 * config.spacing, '', config);
+                div.textContent = text[i - 1];
+                textSection.appendChild(div);
+            }
+        }
+        
+        setContact(n_cols, n_row, config){
+            const text = (n_cols <=7) ? "MSG" : "CONTACT";
+            let textSection = document.getElementById('text-section');
+            for (let i = 1; i < text.length + 1; i++) {
+                let div = this.createTextBox(i * config.spacing, 5 * config.spacing, '', config);
+                div.textContent = text[i - 1];
+                textSection.appendChild(div);
+            }
+        }
+
+        setBlog(n_cols, n_row, config){
+            const text = (n_cols <=7) ? "BLOG" : "";
+            let textSection = document.getElementById('text-section');
+            for (let i = 1; i < text.length + 1; i++) {
+                let div = this.createTextBox(i * config.spacing, 7 * config.spacing, '', config);
+                div.textContent = text[i - 1];
+                textSection.appendChild(div);
+            }
+        }
+        
+ 
     }
     const canvas = document.getElementById('mesh-canvas');
     const mouseCanvas = document.getElementById('mouse-canvas');
@@ -355,6 +375,8 @@
             buildGrid();
             setText();
             buildSun();
+            buildDoor();
+            buildDoorKnob();
         }
 
         // Canvas Grid
@@ -438,7 +460,6 @@
                     document.removeEventListener('mousedown', handleSunClick);
                     document.removeEventListener('mousemove', handleSunHover);
                     mode = 'dark';
-                    componentName = '☀️';
                     console.log("Removed sun component");
                     buildMoon();
                     setTimeout(() => { canChangeMode = true; }, 500); // prevent rapid toggling
@@ -460,7 +481,7 @@
                         componentName = 'zzZ?';
                     }
                 } else {
-                    if (mouseHover) {
+                    if (mouseHover && (componentName == '☀️' || componentName === 'zzZ?')) {
                         mouseHover = false;
                         const textElement = document.getElementById('mouse-text');
                         textElement.style.display = 'none';
@@ -566,7 +587,6 @@
                     document.removeEventListener('mousedown', handleMoonClick);
                     document.removeEventListener('mousemove', handleMoonHover);
                     mode = 'light';
-                    componentName = 'zzZ?';
                     console.log("Removed moon component");
                     buildSun();
                     setTimeout(() => { canChangeMode = true; }, 500); // prevent rapid toggling
@@ -583,12 +603,13 @@
                 const dy = mouseY - centerY;
                 const dist2 = dx * dx + dy * dy;
                 if (dist2 < radius * radius) {
+                    console.log("Hovering on moon component");
                     if (!mouseHover) {
                         mouseHover = true;
                         componentName = '☀️';
                     }
                 } else {
-                    if (mouseHover) {
+                    if (mouseHover && (componentName === '☀️' || componentName === 'zzZ?')) {
                         mouseHover = false;
                         const textElement = document.getElementById('mouse-text');
                         textElement.style.display = 'none';
@@ -597,6 +618,98 @@
             }
             document.addEventListener('mousedown', handleMoonClick);
             document.addEventListener('mousemove', handleMoonHover);
+        }
+        function buildDoorKnob(){
+            let component = []; // a component is a list of points that form a shape
+            let centerX, centerY, radius;
+            if (cols <= 7) {
+                radius = config.spacing * 0.25;
+                centerX = (2.5) * config.spacing;
+                centerY = (rows - 2.5 - (fullrow ? 1 : 0)) * config.spacing;
+            } else {
+                radius = config.spacing * 0.25;
+                centerX = (3.5) * config.spacing;
+                centerY = (rows - 2.5 - (fullrow ? 1 : 0)) * config.spacing;
+            }
+            console.log("Door component center:", centerX, centerY);
+            const numPoints = 50;
+            for (let i = 0; i < numPoints; i++) {
+                const angle = (i / numPoints) * Math.PI * 2;
+                const px = centerX + Math.cos(angle) * radius;
+                const py = centerY + Math.sin(angle) * radius;
+                component.push(
+                    {
+                        ox: px, oy: py, // original position
+                        x: px, y: py, // current
+                        vx: 0, vy: 0,
+                        fillStyle: '#ffffff'                     }
+                );
+            }
+            components['doork'] = component;
+            console.log("Component 'door' points:", components['door']);
+        }
+        function buildDoor(){
+            let component = []; // a component is a list of points that form a shape
+            let topLeftX, topLeftY, width, height;
+            if (cols <= 7) {
+                width = config.spacing * 1;
+                height = config.spacing * 3;
+                topLeftX = (1) * config.spacing;
+                topLeftY = (rows - 4 - (fullrow ? 1 : 0)) * config.spacing;
+            } else {
+                width = config.spacing * 2;
+                height = config.spacing * 3;
+                topLeftX = (2) * config.spacing;
+                topLeftY = (rows - 4 - (fullrow ? 1 : 0)) * config.spacing;
+            }
+            console.log("Door component top-left:", topLeftX, topLeftY);
+            // Create rectangle points
+            component.push(
+                 { ox: topLeftX, oy: topLeftY, x: topLeftX, y: topLeftY, vx: 0, vy: 0, fillStyle: '#000000' }, // top-left
+                 { ox: topLeftX + width, oy: topLeftY, x: topLeftX + width, y: topLeftY, vx: 0, vy: 0, fillStyle: '' }, // top-right
+                 { ox: topLeftX + width, oy: topLeftY + height, x: topLeftX + width, y: topLeftY + height, vx: 0, vy: 0, fillStyle: '' }, // bottom-right
+                 { ox: topLeftX, oy: topLeftY + height, x: topLeftX, y: topLeftY + height, vx: 0, vy: 0, fillStyle: '' } // bottom-left
+            );
+
+            components['door'] = component;
+            console.log("Component 'door' points:", components['door']);
+
+            function handleDoorHover(e) {
+                const rect = canvas.getBoundingClientRect();
+                const clientX = e.clientX;
+                const clientY = e.clientY;
+                const mouseX = clientX - rect.left;
+                const mouseY = clientY - rect.top;
+                if (mouseX >= topLeftX && mouseX <= topLeftX + width &&
+                    mouseY >= topLeftY && mouseY <= topLeftY + height) {
+                    console.log("Hovering on door component");
+                    if (!mouseHover) {
+                        mouseHover = true;
+                        componentName = 'Where does it lead?';
+                    }
+                } else {
+                    if (mouseHover && componentName === 'Where does it lead?') {
+                        mouseHover = false;
+                        const textElement = document.getElementById('mouse-text');
+                        textElement.style.display = 'none';
+                    }
+                }
+            }
+            function handleDoorClick(e) {
+                console.log("DOOR CLICK EVENT:", e);
+                const rect = canvas.getBoundingClientRect();
+                const clientX = e.clientX;
+                const clientY = e.clientY;
+                const mouseX = clientX - rect.left;
+                const mouseY = clientY - rect.top;
+                if (mouseX >= topLeftX && mouseX <= topLeftX + width &&
+                    mouseY >= topLeftY && mouseY <= topLeftY + height) {
+                    console.log("Clicked on door component");
+                    window.open('https://blog.yougao.dev', '_blank'); // redirect to new page
+                }
+            }
+            document.addEventListener('mousemove', handleDoorHover);
+            document.addEventListener('mousedown', handleDoorClick);
         }
         // Mouse events
         const mouse = { x: -9999, y: -9999, down: false };
@@ -696,8 +809,14 @@
         function setText(){
             let text = new Text();
             let textSection = document.getElementById('text-section');
+            for (let child of Array.from(textSection.children)) {
+                textSection.removeChild(child);
+            }
             let textIndex = 0;
             text.setLogo(cols, rows, config);
+            text.setResume(cols, rows, config);
+            text.setContact(cols, rows, config);
+            text.setBlog(cols, rows, config);
         }
 
         // Grid Animation
@@ -817,7 +936,15 @@
                 ctx.beginPath();
                 ctx.lineWidth = config.lineWidth * 2;
                 ctx.strokeStyle = '#000000';
-                ctx.fillStyle = component[0].fillStyle; // default to yellow if no fillStyle
+                if (component[0].fillStyle !== '') {
+                    ctx.fillStyle = component[0].fillStyle; 
+                }
+                if (mode == 'dark' && component[0].fillStyle === '#000000') {
+                    ctx.fillStyle = '#ffffff'; 
+                }
+                if (mode == 'dark' && component[0].fillStyle === '#ffffff' && key !== 'moon') {
+                    ctx.fillStyle = '#000000';
+                }
                 for (let i = 0; i < component.length; i++) {
                     const a = component[i];
                     const b = component[(i + 1) % component.length];
@@ -828,7 +955,10 @@
                     }
                 }
                 ctx.closePath(); // Close the path to create a filled shape
-                ctx.fill(); // Fill the shape
+                if (ctx.fillStyle !== '') {
+                    ctx.fill();
+                }
+
             }
 
             // custom cursor

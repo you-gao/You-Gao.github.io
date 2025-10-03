@@ -102,3 +102,10 @@ html {
 .pixelated {
     image-rendering: pixelated;
 }
+
+
+@media (max-width: 600px) {
+    #mouse-canvas {
+        display: none;
+    }
+}
