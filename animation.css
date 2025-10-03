@@ -3,6 +3,15 @@ html {
     overflow-y: hidden;
     overflow-x: hidden;
     scroll-behavior: smooth;
+    /* Prevent text selection and copy interactions */
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    /* Prevent touch callouts on mobile */
+    -webkit-touch-callout: none;
+    /* Prevent tap highlighting */
+    -webkit-tap-highlight-color: transparent;
 }
 
 @keyframes growVertical {
