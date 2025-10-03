@@ -288,27 +288,107 @@
 
             let div2 = this.createTextBox(box2_x, box2_y, text[1], config);
             textSection.appendChild(div2);
+
+            function handleLogoHover(){
+                // when hover over U show "you"
+                // when hover over gao show "gao"
+                let mouse = {x: event.clientX, y: event.clientY};
+                const rect1 = div1.getBoundingClientRect();
+                const rect2 = div2.getBoundingClientRect();
+
+                if (rect1.left <= mouse.x && mouse.x <= rect1.right && rect1.top <= mouse.y && mouse.y <= rect1.bottom) {
+                    if (!mouseHover) {
+                        mouseHover = true;
+                        componentName = 'you';
+                    }
+                } else if (rect2.left <= mouse.x && mouse.x <= rect2.right && rect2.top <= mouse.y && mouse.y <= rect2.bottom) {
+                    if (!mouseHover) {
+                        mouseHover = true;
+                        componentName = 'gao';
+                    }
+                }
+                else {
+                    if (mouseHover && (componentName == 'you' || componentName == 'gao')) {
+                        mouseHover = false;
+                        componentName = '';
+                    }
+                }
+            }
+            document.addEventListener('mousemove', handleLogoHover);
         }
 
         setResume(n_cols, n_row, config){
             const text = (n_cols <=7) ? "WRK" : "RESUME";
 
+            const divs = [];
             let textSection = document.getElementById('text-section');
             for (let i = 1; i < text.length + 1; i++) {
                 let div = this.createTextBox(i * config.spacing, 3 * config.spacing, '', config);
                 div.textContent = text[i - 1];
                 textSection.appendChild(div);
+                divs.push(div);
             }
+
+            function handleResumeHover(){
+                let mouse = {x: event.clientX, y: event.clientY};
+                let hovering = false;
+                for (let div of divs) {
+                    const rect = div.getBoundingClientRect();
+                    if (rect.left <= mouse.x && mouse.x <= rect.right && rect.top <= mouse.y && mouse.y <= rect.bottom) {
+                        hovering = true;
+                        break;
+                    }
+                }
+                if (hovering) {
+                    if (!mouseHover) {
+                        mouseHover = true;
+                        componentName = 'What I do for a living.';
+                    }
+                } else {
+                    if (mouseHover && componentName == 'What I do for a living.') {
+                        mouseHover = false;
+                        componentName = '';
+                    }
+                }
+            }
+            document.addEventListener('mousemove', handleResumeHover);
         }
         
         setContact(n_cols, n_row, config){
             const text = (n_cols <=7) ? "MSG" : "CONTACT";
+            const divs = []; 
             let textSection = document.getElementById('text-section');
             for (let i = 1; i < text.length + 1; i++) {
                 let div = this.createTextBox(i * config.spacing, 5 * config.spacing, '', config);
                 div.textContent = text[i - 1];
                 textSection.appendChild(div);
+                divs.push(div);
             }
+
+            console.log("CONTACT DIVS:", divs);
+            function handleContactHover(){
+                let mouse = {x: event.clientX, y: event.clientY};
+                let hovering = false;
+                for (let div of divs) {
+                    const rect = div.getBoundingClientRect();
+                    if (rect.left <= mouse.x && mouse.x <= rect.right && rect.top <= mouse.y && mouse.y <= rect.bottom) {
+                        hovering = true;
+                        break;
+                    }
+                }
+                if (hovering) {
+                    if (!mouseHover) {
+                        mouseHover = true;
+                        componentName = 'Send an email :D';
+                    }
+                } else {
+                    if (mouseHover && componentName == 'Send an email :D') {
+                        mouseHover = false;
+                        componentName = '';
+                    }
+                }
+            }
+            document.addEventListener('mousemove', handleContactHover);
         }
 
         setBlog(n_cols, n_row, config){
