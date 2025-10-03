@@ -300,22 +300,26 @@
                     if (!mouseHover) {
                         mouseHover = true;
                         componentName = 'you';
+                        div1.style.color = '#B0BEC5'; // light gray
                     }
                 } else if (rect2.left <= mouse.x && mouse.x <= rect2.right && rect2.top <= mouse.y && mouse.y <= rect2.bottom) {
                     if (!mouseHover) {
                         mouseHover = true;
                         componentName = 'gao';
+                        div2.style.color = '#B0BEC5'; // light gray
                     }
                 }
                 else {
                     if (mouseHover && (componentName == 'you' || componentName == 'gao')) {
                         mouseHover = false;
                         componentName = '';
+
                     }
+                    div1.style.color = ''; // reset color
+                    div2.style.color = ''; // reset color
                 }
             }
             document.addEventListener('mousemove', handleLogoHover);
-            document.addEventListener('touchmove', handleLogoHover, {passive: true});
         }
 
         setResume(n_cols, n_row, config){
@@ -342,6 +346,9 @@
                 }
                 if (hovering) {
                     if (!mouseHover) {
+                        for (let div of divs) {
+                            div.style.color = '#B0BEC5'; // light gray
+                        }
                         mouseHover = true;
                         componentName = 'What I do for a living.';
                     }
@@ -349,6 +356,11 @@
                     if (mouseHover && componentName == 'What I do for a living.') {
                         mouseHover = false;
                         componentName = '';
+                    }
+                    else {
+                        for (let div of divs) {
+                            div.style.color = ''; // reset color
+                        }
                     }
                 }
             }
@@ -379,6 +391,9 @@
                     }
                 }
                 if (hovering) {
+                    for (let div of divs) {
+                        div.style.color = '#B0BEC5'; // light gray
+                    }
                     if (!mouseHover) {
                         mouseHover = true;
                         componentName = 'Send an email :D';
@@ -388,6 +403,11 @@
                         mouseHover = false;
                         componentName = '';
                     }
+                    else {
+                        for (let div of divs) {
+                            div.style.color = ''; // reset color
+                    }
+                }
                 }
             }
             document.addEventListener('mousemove', handleContactHover);
@@ -403,7 +423,6 @@
                 textSection.appendChild(div);
             }
         }
-        
  
     }
     const canvas = document.getElementById('mesh-canvas');
@@ -462,6 +481,10 @@
                 buildDoor();
                 buildDoorKnob();
             }
+            if (cols > 12) {
+                buildHoop();
+            }
+            setTimeout(buildBalls, cols * 150); // waits for animation to end
         }
 
         // Canvas Grid
@@ -490,6 +513,7 @@
         // Component Points
         let components = {}; // holds list of component points
         let canChangeMode = true; // prevent rapid toggling of sun/moon
+        let balls = [];
         function displayName(name, radius){
             const textElement = document.getElementById('mouse-text');
             textElement.innerText = name;
@@ -798,6 +822,79 @@
             document.addEventListener('mousemove', handleDoorHover);
             document.addEventListener('mousedown', handleDoorClick);
         }
+        function buildBalls(){
+            
+            // make balls at half the amount of cols
+            for (let i = 0; i < Math.floor(cols / 4); i++) {
+                let radius = config.spacing * 0.5;
+                let ball = {
+                    x: Math.random() * (cw - 2 * radius) + radius,
+                    y: Math.random() * ch, // start above the canvas
+                    vx: 0,
+                    vy: 5,
+                    radius: radius
+                };
+                balls.push(ball);
+            }
+        }
+        function buildHoop(){
+            let center_offset = (cols - 12) / 2; // center the hoop if more than 12 cols
+            let position_x = 8 + center_offset - (fullcol ? 1 : 0) - 1; 
+            let position_y = 5;
+            
+            backslash = [];
+            forwardslash = [];
+
+            // Create backslash line (top-left to bottom-right)
+            const backslashPoints = 40;
+            const lineWidth = config.spacing * 0.1; // width of the line
+            
+            // Create top edge of backslash (extended above and left)
+            for (let i = 0; i < backslashPoints / 2; i++) {
+                const t = i / (backslashPoints / 2 - 1);
+                // Extended starting position: move left by 0.5 spacing and up by 0.5 spacing
+                const px = ((position_x - 2) * config.spacing) + t * (config.spacing * 2);
+                const py = ((position_y - 1) * config.spacing) + t * (config.spacing * 2) - lineWidth / 2;
+                backslash.push({
+                    ox: px, oy: py, x: px, y: py, vx: 0, vy: 0, fillStyle: '#000000'
+                });
+            }
+            
+            // Create bottom edge of backslash (reverse direction, extended)
+            for (let i = backslashPoints / 2 - 1; i >= 0; i--) {
+                const t = i / (backslashPoints / 2 - 1);
+                // Same extended positions for bottom edge
+                const px = ((position_x - 2) * config.spacing) + t * (config.spacing * 2);
+                const py = ((position_y - 1) * config.spacing) + t * (config.spacing * 2) + lineWidth / 2;
+                backslash.push({
+                    ox: px, oy: py, x: px, y: py, vx: 0, vy: 0, fillStyle: '#000000'
+                });
+            }
+
+            // Create forward slash line (bottom-left to top-right)
+            const forwardslashPoints = 20;
+            for (let i = 0; i < forwardslashPoints; i++) {
+                const t = i / (forwardslashPoints - 1);
+                const px = (position_x + 2) * config.spacing + t * config.spacing * 2;
+                const py = ((position_y - 1) * config.spacing) + (1 - t) * config.spacing * 2;
+                forwardslash.push({
+                    ox: px, oy: py, x: px, y: py, vx: 0, vy: 0, fillStyle: '#000000'
+                });
+            }
+
+            const forwardslashPointsBottom = 20;
+            for (let i = forwardslashPointsBottom - 1; i >= 0; i--) {
+                const t = i / (forwardslashPointsBottom - 1);
+                const px = (position_x + 2) * config.spacing + t * config.spacing * 2;
+                const py = ((position_y - 1) * config.spacing) + (1 - t) * config.spacing * 2 + lineWidth;
+                forwardslash.push({
+                    ox: px, oy: py, x: px, y: py, vx: 0, vy: 0, fillStyle: '#000000'
+                });
+            }
+
+            components['backslash'] = backslash;
+            components['forwardslash'] = forwardslash;
+        } 
         // Mouse events
         const mouse = { x: -9999, y: -9999, down: false };
         function onPointerMove(e) {
@@ -908,6 +1005,87 @@
 
         // Grid Animation
         function step() {
+
+            // ball physics
+
+            for (let ball of balls) {
+                ball.x += ball.vx;
+                ball.y += ball.vy;
+                // calc mouse force
+                const mx = mouse.x, my = mouse.y;
+                const dxm = ball.x - mx;
+                const dym = ball.y - my;
+                const dist2 = dxm*dxm + dym*dym;
+                if (dist2 < config.mouseRadius * config.mouseRadius + config.mouseRadius) {
+                    const dist = Math.sqrt(dist2) || 0.0001;
+                    // force magnitude scales inversely with distance
+                    const force = (1 - (dist / config.mouseRadius)) * (config.repelStrength / (dist2 + 2000));
+                    // if mouse is down, drag points toward mouse instead of repel
+                    if (mouse.down) {
+                        const pullStrength = 0.05; // Increased from 0.01 for stronger pull
+                        const dragForce = Math.min(1, config.mouseRadius / dist); // Stronger pull when closer
+                        ball.vx += (mx - ball.x) * pullStrength * dragForce;
+                        ball.vy += (my - ball.y) * pullStrength * dragForce;
+                        // Add some weight/drag when being pulled
+                        ball.vx *= 0.95; // Air resistance when being dragged
+                        ball.vy *= 0.95;
+                    } else {
+                        ball.vx += dxm / dist * force;
+                        ball.vy += dym / dist * force;
+                    }
+                }
+                ball.vy += .1; // gravity
+                if (ball.y > ch - config.spacing - ball.radius) {
+                    ball.y = ch - config.spacing - ball.radius;
+                    ball.vy *= -0.6; // bounce with energy loss
+                }
+                if (ball.y < 0 + ball.radius) {
+                    ball.y = 0 + ball.radius;
+                    ball.vy *= -0.6; // bounce off top with energy loss
+                }
+                if (ball.x < ball.radius) {
+                    ball.x = ball.radius;
+                    ball.vx *= -0.6;
+                }
+                if (ball.x > cw - ball.radius) {
+                    ball.x = cw - ball.radius;
+                    ball.vx *= -0.6;
+                }
+            }
+            for (let hoopPart of ['backslash', 'forwardslash']) {
+                if (components[hoopPart]) {
+                    for (let i = 0; i < components[hoopPart].length; i++) {
+                        const p = components[hoopPart][i];
+                        for (let b = 0; b < balls.length; b++) {
+                            const ball = balls[b];
+                            const dx = p.x - ball.x;
+                            const dy = p.y - ball.y;
+                            const dist2 = dx * dx + dy * dy;
+                            if (dist2 < (ball.radius + config.lineWidth) * (ball.radius + config.lineWidth)) {
+                                const dist = Math.sqrt(dist2) || 0.0001;
+                                // Simple elastic collision response
+                                const overlap = (ball.radius + config.lineWidth) - dist;
+                                const nx = dx / dist;
+                                const ny = dy / dist;
+                                // Move ball out of collision
+                                ball.x -= nx * overlap;
+                                ball.y -= ny * overlap;
+                                // Reflect velocity
+                                const dot = ball.vx * nx + ball.vy * ny;
+                                ball.vx -= 2 * dot * nx;
+                                ball.vy -= 2 * dot * ny;
+                                // Dampen velocity to simulate energy loss
+                                ball.vx *= 0.8;
+                                ball.vy *= 0.8;
+                                // Impart some ball motion to the hoop point
+                                p.vx += nx * dot * 2;
+                                p.vy += ny * dot * 2;
+
+                            }
+                        }
+                    }
+                }
+            }
             // update physics
             for (let i = 0; i < points.length; i++) {
                 const p = points[i];
@@ -1046,6 +1224,14 @@
                     ctx.fill();
                 }
 
+            }
+
+            // draw balls
+            for (let ball of balls) {
+                ctx.beginPath();
+                ctx.fillStyle = '#ff0000';
+                ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2);
+                ctx.fill(); 
             }
 
             // custom cursor
