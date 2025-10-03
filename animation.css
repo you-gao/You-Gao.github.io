@@ -109,6 +109,6 @@ html {
         display: none;
     }
     #mouse-text {
-        display: none;
+        display: none !important;
     }
 }
