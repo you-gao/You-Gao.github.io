@@ -1,3 +1,10 @@
+html {
+    overflow: hidden;
+    overflow-y: hidden;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
 @keyframes growVertical {
     0% {
         transform: scaleY(0);
@@ -18,11 +25,20 @@
 
 @keyframes fadeOut {
     0% {
-        opacity: 2;
+        opacity: 1;
     }
     100% {
         opacity: 0;
         visibility: hidden;
+    }
+}
+
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
     }
 }
 
@@ -43,6 +59,10 @@
     animation: fadeOut 1s ease-in-out forwards;
 }
 
+.fade-in {
+    animation: fadeIn 1s ease-in-out forwards;
+}
+
 #mesh-section {
     position: fixed;
     top: 0;
@@ -60,6 +80,13 @@
     pointer-events: none; /* Disable interactions */
     z-index: -1; /* Behind other content */
     background: #ffffff; 
+}
+
+#text-section {
+    top: 0;
+    left: 0;
+    pointer-events: none; /* Disable interactions */
+    display: none;
 }
 
 #animation-section { /* infront of mesh-section */
