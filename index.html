@@ -315,6 +315,7 @@
                 }
             }
             document.addEventListener('mousemove', handleLogoHover);
+            document.addEventListener('touchmove', handleLogoHover, {passive: true});
         }
 
         setResume(n_cols, n_row, config){
@@ -352,6 +353,7 @@
                 }
             }
             document.addEventListener('mousemove', handleResumeHover);
+            document.addEventListener('touchmove', handleResumeHover, {passive: true});
         }
         
         setContact(n_cols, n_row, config){
@@ -389,6 +391,7 @@
                 }
             }
             document.addEventListener('mousemove', handleContactHover);
+            document.addEventListener('touchmove', handleContactHover, {passive: true});
         }
 
         setBlog(n_cols, n_row, config){
