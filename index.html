@@ -825,7 +825,7 @@
         function buildBalls(){
             
             // make balls at half the amount of cols
-            for (let i = 0; i < Math.floor(cols / 4); i++) {
+            for (let i = 0; i < Math.floor(cols / 3); i++) {
                 let radius = config.spacing * 0.5;
                 let ball = {
                     x: Math.random() * (cw - 2 * radius) + radius,

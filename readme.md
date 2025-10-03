@@ -8,5 +8,6 @@
 
 * clean up
 * github cat
+* scoreboard
 * component clean up
 * refactor
