@@ -108,4 +108,7 @@ html {
     #mouse-canvas {
         display: none;
     }
+    #mouse-text {
+        display: none;
+    }
 }
