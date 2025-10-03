@@ -8,9 +8,7 @@
 
 * clean up
 * github cat
-* scoreboard + hoop flooring
 * component clean up
 * refactor
 * make boxes clickable
 * fix size bounds on phones
-* min 3 balls

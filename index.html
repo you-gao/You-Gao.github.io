@@ -427,18 +427,90 @@
         setScoreBoard(cols, rows, config, score, scoreboard_x, scoreboard_y, hoop_x, hoop_y){
             console.log("SCOREBOARD SET", scoreboard_x, scoreboard_y);
             console.log(config);
-            let text = score.toString();
+            let num = Math.min(9999, score);
+            let text = num.toString();
             text = text.padStart(4, '0');
             let textSection = document.getElementById('text-section');
             for (let i = scoreboard_x; i < text.length + scoreboard_x; i++) {
                 let div = this.createTextBox(i * config.spacing, scoreboard_y * config.spacing, '', config);
                 div.textContent = text[i - scoreboard_x];
+                div.id = 'score-digit-' + (i - scoreboard_x);
                 textSection.appendChild(div);
             }
-            console.log(hoop_x, hoop_y);
-            let div = this.createTextBox(hoop_x, hoop_y, '', config);
-            div.textContent = 'X';
-            textSection.appendChild(div);
+
+           
+            // console.log(hoop_x, hoop_y);
+            // let div = this.createTextBox(hoop_x, hoop_y, '', config);
+            // div.textContent = 'X';
+            // textSection.appendChild(div);
+        }
+
+        setBallButtons(cols, rows, config, scoreboard_x, scoreboard_y, buildBall, balls){
+            let textSection = document.getElementById('text-section');
+            // + - to add / substract balls
+            let plus_div = this.createTextBox((scoreboard_x + 2 ) * config.spacing, (scoreboard_y + 2) * config.spacing, '+', config);
+            textSection.appendChild(plus_div);
+            function handlePlusHover(){
+                let mouse = {x: event.clientX, y: event.clientY};
+                const rect = plus_div.getBoundingClientRect();
+                if (rect.left <= mouse.x && mouse.x <= rect.right && rect.top <= mouse.y && mouse.y <= rect.bottom) {
+                    if (!mouseHover) {
+                        mouseHover = true;
+                        componentName = 'Add a ball';
+                        plus_div.style.color = '#B0BEC5'; // light gray
+                    }
+                } else {
+                    if (mouseHover && componentName == 'Add a ball') {
+                        mouseHover = false;
+                        componentName = '';
+                    }
+                    plus_div.style.color = ''; // reset color
+                }
+            }
+            function handlePlusClick(){
+                let mouse = {x: event.clientX, y: event.clientY};
+                const rect = plus_div.getBoundingClientRect();
+                if (rect.left <= mouse.x && mouse.x <= rect.right && rect.top <= mouse.y && mouse.y <= rect.bottom) {
+                    // call the passed in function to build a ball
+                    buildBall();
+                }
+            }
+            document.addEventListener('mousemove', handlePlusHover);
+            document.addEventListener('click', handlePlusClick);
+
+            let minus_div = this.createTextBox((scoreboard_x + 1 ) * config.spacing, (scoreboard_y + 2) * config.spacing, '-', config);
+            minus_div.id = 'score-minus';
+            textSection.appendChild(minus_div);
+
+            function handleMinusHover(){
+                let mouse = {x: event.clientX, y: event.clientY};
+                const rect = minus_div.getBoundingClientRect();
+                if (rect.left <= mouse.x && mouse.x <= rect.right && rect.top <= mouse.y && mouse.y <= rect.bottom) {
+                    if (!mouseHover) {
+                        mouseHover = true;
+                        componentName = 'Remove a ball';
+                        minus_div.style.color = '#B0BEC5'; // light gray
+                    }
+                } else {
+                    if (mouseHover && componentName == 'Remove a ball') {
+                        mouseHover = false;
+                        componentName = '';
+                    }
+                    minus_div.style.color = ''; // reset color
+                }
+            }
+            function handleMinusClick(){
+                let mouse = {x: event.clientX, y: event.clientY};
+                const rect = minus_div.getBoundingClientRect();
+                if (rect.left <= mouse.x && mouse.x <= rect.right && rect.top <= mouse.y && mouse.y <= rect.bottom) {
+                    // remove a ball if there are more than 1
+                    if (balls.length >= 1) {
+                        balls.pop();
+                    }
+                }
+            }
+            document.addEventListener('mousemove', handleMinusHover);
+            document.addEventListener('click', handleMinusClick);
         }
     }
     const canvas = document.getElementById('mesh-canvas');
@@ -841,19 +913,31 @@
             document.addEventListener('mousedown', handleDoorClick);
         }
         function buildBalls(){
-            
             // make balls at half the amount of cols
-            for (let i = 0; i < Math.floor(3 / 3); i++) {
+            for (let i = 0; i < Math.ceil(cols / 3); i++) {
                 let radius = config.spacing * 0.5;
                 let ball = {
                     x: Math.random() * (cw - 2 * radius) + radius,
                     y: Math.random() * ch, // start above the canvas
                     vx: 0,
                     vy: 5,
-                    radius: radius
+                    radius: radius,
+                    canScore: true
                 };
                 balls.push(ball);
             }
+        }
+        function buildBall(){
+            let radius = config.spacing * 0.5;
+            let ball = {
+                x: Math.random() * (cw - 2 * radius) + radius,
+                y: -radius, // start above the canvas
+                vx: 0,
+                vy: 5,
+                radius: radius,
+                canScore: true
+            };
+            balls.push(ball);
         }
 
         let scoreboard_x = 0;
@@ -1030,7 +1114,10 @@
             text.setResume(cols, rows, config);
             text.setContact(cols, rows, config);
             text.setBlog(cols, rows, config);
-            text.setScoreBoard(cols, rows, config, score, scoreboard_x, scoreboard_y, hoop_x, hoop_y)
+            if (cols > 20) {
+                text.setScoreBoard(cols, rows, config, score, scoreboard_x, scoreboard_y, hoop_x, hoop_y);
+                text.setBallButtons(cols, rows, config, scoreboard_x, scoreboard_y, buildBall, balls);
+            }
         }
 
         // Grid Animation
@@ -1041,9 +1128,21 @@
                 componentName = "\"responsive design\" (intended easter egg)"; // easter egg for fun
             }
             for (let ball of balls) {
-                console.log(Math.floor(ball.x), hoop_x, ball.vy);
-                if ((Math.floor(ball.x) < hoop_x - 10) && (Math.floor(ball.x) < hoop_x + 10) && (ball.vy > 0)) {
-                    console.log("SCORE!");
+                if ((Math.floor(ball.x) > hoop_x - config.spacing) && (Math.floor(ball.x) < hoop_x + config.spacing) && (ball.vy > 0)
+                    && (Math.floor(ball.y) > hoop_y - config.spacing/2) && (Math.floor(ball.y) < hoop_y + config.spacing/2)) {
+                    if (ball.canScore) {
+                         score++;
+                        ball.canScore = false; // prevent multiple scoring in one pass
+                        setTimeout(() => { ball.canScore = true; }, 1000); // re-enable scoring after 1 second
+                        let digits = document.querySelectorAll('[id^="score-digit-"]');
+                        // remove and set score again
+                        for (let digit of digits) {
+                            digit.parentNode.removeChild(digit);
+                        }
+                        let text = new Text();
+                        text.setScoreBoard(cols, rows, config, score, scoreboard_x, scoreboard_y, hoop_x, hoop_y);
+                    }
+                   
                 }
                 ball.x += ball.vx;
                 ball.y += ball.vy;
@@ -1071,8 +1170,8 @@
                     }
                 }
                 ball.vy += .1; // gravity
-                if (ball.y > ch - config.spacing - ball.radius) {
-                    ball.y = ch - config.spacing - ball.radius;
+                if (ball.y > ch - ch % config.spacing - ball.radius) {
+                    ball.y = ch - ch % config.spacing - ball.radius;
                     ball.vy *= -0.6; // bounce with energy loss
                 }
                 if (ball.y < 0 + ball.radius) {
