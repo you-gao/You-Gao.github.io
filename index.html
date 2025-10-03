@@ -462,6 +462,7 @@
                     document.removeEventListener('mousedown', handleSunClick);
                     document.removeEventListener('mousemove', handleSunHover);
                     mode = 'dark';
+                    componentName = '☀️';
                     console.log("Removed sun component");
                     buildMoon();
                     setTimeout(() => { canChangeMode = true; }, 500); // prevent rapid toggling
@@ -589,6 +590,7 @@
                     document.removeEventListener('mousedown', handleMoonClick);
                     document.removeEventListener('mousemove', handleMoonHover);
                     mode = 'light';
+                    componentName = 'zzZ?';
                     console.log("Removed moon component");
                     buildSun();
                     setTimeout(() => { canChangeMode = true; }, 500); // prevent rapid toggling
