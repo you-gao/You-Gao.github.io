@@ -375,8 +375,10 @@
             buildGrid();
             setText();
             buildSun();
-            buildDoor();
-            buildDoorKnob();
+            if (cols > 7) {
+                buildDoor();
+                buildDoorKnob();
+            }
         }
 
         // Canvas Grid
