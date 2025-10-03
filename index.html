@@ -424,6 +424,22 @@
             }
         }
  
+        setScoreBoard(cols, rows, config, score, scoreboard_x, scoreboard_y, hoop_x, hoop_y){
+            console.log("SCOREBOARD SET", scoreboard_x, scoreboard_y);
+            console.log(config);
+            let text = score.toString();
+            text = text.padStart(4, '0');
+            let textSection = document.getElementById('text-section');
+            for (let i = scoreboard_x; i < text.length + scoreboard_x; i++) {
+                let div = this.createTextBox(i * config.spacing, scoreboard_y * config.spacing, '', config);
+                div.textContent = text[i - scoreboard_x];
+                textSection.appendChild(div);
+            }
+            console.log(hoop_x, hoop_y);
+            let div = this.createTextBox(hoop_x, hoop_y, '', config);
+            div.textContent = 'X';
+            textSection.appendChild(div);
+        }
     }
     const canvas = document.getElementById('mesh-canvas');
     const mouseCanvas = document.getElementById('mouse-canvas');
@@ -445,6 +461,8 @@
 
     let fullrow = false;
     let fullcol = false;
+
+    let score = 0;
 
     // Interactive mesh (canvas) - simple springy grid of points you can pull with mouse/touch.
     document.addEventListener('DOMContentLoaded', () => {
@@ -825,7 +843,7 @@
         function buildBalls(){
             
             // make balls at half the amount of cols
-            for (let i = 0; i < Math.floor(cols / 3); i++) {
+            for (let i = 0; i < Math.floor(3 / 3); i++) {
                 let radius = config.spacing * 0.5;
                 let ball = {
                     x: Math.random() * (cw - 2 * radius) + radius,
@@ -837,10 +855,21 @@
                 balls.push(ball);
             }
         }
+
+        let scoreboard_x = 0;
+        let scoreboard_y = 0;
+        let hoop_x = 0;
+        let hoop_y = 0;
         function buildHoop(){
-            let center_offset = (cols - 12) / 2; // center the hoop if more than 12 cols
+            let center_offset = Math.ceil((cols - 12) / 2); // center the hoop if more than 12 cols
             let position_x = 8 + center_offset - (fullcol ? 1 : 0) - 1; 
             let position_y = 5;
+            scoreboard_x = position_x - 1;
+            scoreboard_y = position_y - 3;
+            console.log("SCOREBOARD", scoreboard_x, scoreboard_y);
+            hoop_x = (position_x + 1) * config.spacing;
+            hoop_y = (position_y + 1 ) * config.spacing;
+
             
             backslash = [];
             forwardslash = [];
@@ -1001,6 +1030,7 @@
             text.setResume(cols, rows, config);
             text.setContact(cols, rows, config);
             text.setBlog(cols, rows, config);
+            text.setScoreBoard(cols, rows, config, score, scoreboard_x, scoreboard_y, hoop_x, hoop_y)
         }
 
         // Grid Animation
@@ -1011,6 +1041,10 @@
                 componentName = "\"responsive design\" (intended easter egg)"; // easter egg for fun
             }
             for (let ball of balls) {
+                console.log(Math.floor(ball.x), hoop_x, ball.vy);
+                if ((Math.floor(ball.x) < hoop_x - 10) && (Math.floor(ball.x) < hoop_x + 10) && (ball.vy > 0)) {
+                    console.log("SCORE!");
+                }
                 ball.x += ball.vx;
                 ball.y += ball.vy;
                 // calc mouse force
