@@ -692,8 +692,8 @@
         let mode = 'light';
         function resize() {
             const rect = canvas.parentElement.getBoundingClientRect();
-            cw = Math.max(100, Math.floor(rect.width));
-            ch = Math.max(100, Math.floor(rect.height));
+            cw = Math.max(100, Math.floor(window.innerWidth));
+            ch = Math.max(100, Math.floor(window.innerHeight));
             canvas.width = Math.floor(cw);
             canvas.height = Math.floor(ch);
             canvas.style.width = cw + 'px';
@@ -1066,7 +1066,7 @@
         }
         function buildBalls(){
             // make balls at half the amount of cols
-            for (let i = 0; i < Math.ceil(cols / 3); i++) {
+            for (let i = 0; i < Math.min(3,Math.ceil(cols / 3)); i++) {
                 let radius = config.spacing * 0.5;
                 let ball = {
                     x: Math.random() * (cw - 2 * radius) + radius,
