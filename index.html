@@ -719,7 +719,7 @@
             setText();
             buildSun();
             console.log("ROWS", rows);
-            if ((rows > 11) && (cols >= 9)) {
+            if ((rows > 11) && (cols > 9)) {
                 buildDoor();
                 buildDoorKnob();
             }
@@ -1265,7 +1265,7 @@
             text.setLogo(cols, rows, config);
             text.setResume(cols, rows, config);
             text.setContact(cols, rows, config);
-            if (((rows < 11) && (rows > 8)) || (cols < 9)) {
+            if (((rows <= 11) && (rows > 8)) || (cols <= 9)) {
                 text.setBlog(cols, rows, config);
             }
             if (cols > 20) {
