@@ -7,8 +7,8 @@
 ## to-do
 
 * clean up
-* github cat
 * component clean up
 * refactor
-* make boxes clickable
+
+* github cat
 * fix size bounds on phones

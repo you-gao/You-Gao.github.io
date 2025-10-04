@@ -274,6 +274,45 @@
             return div;
         }
 
+        scoreText(score){
+            if (score < 10 ) {
+                return "shoot some hoops"
+            }
+            else if (score < 25 ) {
+                return "amateur"
+            }
+            else if (score < 50 ) {
+                return "semi-professional"
+            }
+            else if (score < 100 ) {
+                return "washed-up pro"
+            }
+            else if (score < 150 ) {
+                return "is this that fun?"
+            }
+            else if (score < 500 ) {
+                return "you must have a lot of free time"
+            }
+            else if (score < 1000 ) {
+                return "congratulations you won!"
+            }
+            else if (score < 2000 ) {
+                return "why?"
+            }
+            else if (score < 4000 ) {
+                return "why??"
+            }
+            else if (score < 6000 ) {
+                return "i'm happy that you're happy"
+            }
+            else if (score < 9000 ) {
+                return "approaching max score"
+            }
+            else if (score < 10000 ) {
+                return "it's over 9000!"
+            }
+        }
+
         setLogo(n_cols, n_row, config) {
         // no need for iteration directly make boxes            
             const text = ["U", "高"];
@@ -323,7 +362,7 @@
         }
 
         setResume(n_cols, n_row, config){
-            const text = (n_cols <=7) ? "WRK" : "RESUME";
+            const text = (n_cols <= 8) ? "WRK" : "RESUME";
 
             const divs = [];
             let textSection = document.getElementById('text-section');
@@ -364,12 +403,24 @@
                     }
                 }
             }
+            function handleResumeClick(){
+                let mouse = {x: event.clientX, y: event.clientY};
+                for (let div of divs) {
+                    const rect = div.getBoundingClientRect();
+                    if (rect.left <= mouse.x && mouse.x <= rect.right && rect.top <= mouse.y && mouse.y <= rect.bottom) {
+                        console.log("HERE");
+                        window.open("resume.pdf", "_blank");
+                        break;
+                    }
+                }
+            }
             document.addEventListener('mousemove', handleResumeHover);
             document.addEventListener('touchmove', handleResumeHover, {passive: true});
+            document.addEventListener('mousedown', handleResumeClick);
         }
         
         setContact(n_cols, n_row, config){
-            const text = (n_cols <=7) ? "MSG" : "CONTACT";
+            const text = (n_cols <= 8) ? "MSG" : "CONTACT";
             const divs = []; 
             let textSection = document.getElementById('text-section');
             for (let i = 1; i < text.length + 1; i++) {
@@ -410,18 +461,76 @@
                 }
                 }
             }
+            function handleContactClick(){
+                let mouse = {x: event.clientX, y: event.clientY};
+                for (let div of divs) {
+                    const rect = div.getBoundingClientRect();
+                    if (rect.left <= mouse.x && mouse.x <= rect.right && rect.top <= mouse.y && mouse.y <= rect.bottom) {
+                        console.log("HERE");
+                        window.open("mailto:yougaowork@gmail.com?subject=say%20hi!&body=:D");
+                        break;
+                    }
+                }
+            }
             document.addEventListener('mousemove', handleContactHover);
             document.addEventListener('touchmove', handleContactHover, {passive: true});
+            document.addEventListener('mousedown', handleContactClick);
         }
 
         setBlog(n_cols, n_row, config){
-            const text = (n_cols <=7) ? "BLOG" : "";
+            const text = "BLOG"
             let textSection = document.getElementById('text-section');
+            let divs = [];
             for (let i = 1; i < text.length + 1; i++) {
                 let div = this.createTextBox(i * config.spacing, 7 * config.spacing, '', config);
                 div.textContent = text[i - 1];
                 textSection.appendChild(div);
+                divs.push(div);
             }
+            function handleBlogHover(){
+                let mouse = {x: event.clientX, y: event.clientY};
+                let hovering = false;
+                for (let div of divs) {
+                    const rect = div.getBoundingClientRect();
+                    if (rect.left <= mouse.x && mouse.x <= rect.right && rect.top <= mouse.y && mouse.y <= rect.bottom) {
+                        hovering = true;
+                        break;
+                    }
+                }
+                if (hovering) {
+                    for (let div of divs) {
+                        div.style.color = '#B0BEC5'; // light gray
+                    }
+                    if (!mouseHover) {
+                        mouseHover = true;
+                        componentName = 'Read all about it!';
+                    }
+                } else {
+                    if (mouseHover && componentName == 'Read all about it!') {
+                        mouseHover = false;
+                        componentName = '';
+                    }
+                    else {
+                        for (let div of divs) {
+                            div.style.color = ''; // reset color
+                    }
+                }
+                }
+            }
+
+            function handleBlogClick(){
+                let mouse = {x: event.clientX, y: event.clientY};
+                for (let div of divs) {
+                    const rect = div.getBoundingClientRect();
+                    if (rect.left <= mouse.x && mouse.x <= rect.right && rect.top <= mouse.y && mouse.y <= rect.bottom) {
+                        console.log("HERE");
+                        window.open("https://blog.yougao.dev", "_blank");
+                        break;
+                    }
+                }
+            }
+            document.addEventListener('mousemove', handleBlogHover);
+            document.addEventListener('mousedown', handleBlogClick);
         }
  
         setScoreBoard(cols, rows, config, score, scoreboard_x, scoreboard_y, hoop_x, hoop_y){
@@ -431,12 +540,51 @@
             let text = num.toString();
             text = text.padStart(4, '0');
             let textSection = document.getElementById('text-section');
+            let divs = [];
             for (let i = scoreboard_x; i < text.length + scoreboard_x; i++) {
                 let div = this.createTextBox(i * config.spacing, scoreboard_y * config.spacing, '', config);
                 div.textContent = text[i - scoreboard_x];
                 div.id = 'score-digit-' + (i - scoreboard_x);
                 textSection.appendChild(div);
+                divs.push(div);
             }
+
+            function handleScoreHover(){
+                let mouse = {x: event.clientX, y: event.clientY};
+                let hovering = false;
+                for (let div of divs) {
+                    const rect = div.getBoundingClientRect();
+                    if (rect.left <= mouse.x && mouse.x <= rect.right && rect.top <= mouse.y && mouse.y <= rect.bottom) {
+                        hovering = true;
+                        break;
+                    }
+                }
+
+                let textsc = new Text();
+                if (hovering) {
+                    for (let div of divs) {
+                        div.style.color = '#B0BEC5'; // light gray
+                    }
+                    if (!mouseHover) {
+                        mouseHover = true;
+                        componentName = textsc.scoreText(score);
+                        console.log(componentName);
+                    }
+                } else {
+                    if (mouseHover && ((componentName == textsc.scoreText(score)) || (componentName == textsc.scoreText(score-1))) ){
+                        mouseHover = false;
+                        componentName = '';
+                    }
+                    else {
+                        for (let div of divs) {
+                            div.style.color = ''; // reset color
+                    }
+                }
+                }
+            }
+
+            document.addEventListener("mousemove", handleScoreHover);
+
 
            
             // console.log(hoop_x, hoop_y);
@@ -564,10 +712,14 @@
             fullrow = (colDecimalch <= 0.5);
             fullcol = (colDecimalcw <= 0.5);
 
+            balls = [];
+            components = [];
+
             buildGrid();
             setText();
             buildSun();
-            if (cols > 7) {
+            console.log("ROWS", rows);
+            if ((rows > 11) && (cols >= 8)) {
                 buildDoor();
                 buildDoorKnob();
             }
@@ -1113,7 +1265,9 @@
             text.setLogo(cols, rows, config);
             text.setResume(cols, rows, config);
             text.setContact(cols, rows, config);
-            text.setBlog(cols, rows, config);
+            if (((rows < 11) && (rows > 8)) || (cols < 8)) {
+                text.setBlog(cols, rows, config);
+            }
             if (cols > 20) {
                 text.setScoreBoard(cols, rows, config, score, scoreboard_x, scoreboard_y, hoop_x, hoop_y);
                 text.setBallButtons(cols, rows, config, scoreboard_x, scoreboard_y, buildBall, balls);
@@ -1130,8 +1284,8 @@
             for (let ball of balls) {
                 if ((Math.floor(ball.x) > hoop_x - config.spacing) && (Math.floor(ball.x) < hoop_x + config.spacing) && (ball.vy > 0)
                     && (Math.floor(ball.y) > hoop_y - config.spacing/2) && (Math.floor(ball.y) < hoop_y + config.spacing/2)) {
-                    if (ball.canScore) {
-                         score++;
+                    if ((ball.canScore) && (components["backslash"])) {
+                        score++;
                         ball.canScore = false; // prevent multiple scoring in one pass
                         setTimeout(() => { ball.canScore = true; }, 1000); // re-enable scoring after 1 second
                         let digits = document.querySelectorAll('[id^="score-digit-"]');
