@@ -9,4 +9,3 @@
 * refactor
 * github cat
 
-* test more responsiveness

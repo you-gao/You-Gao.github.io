@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blank Page</title>
+    <meta property="og:image" content="logo_300.png">
+    <link rel="icon" href="logo.png" type="image/icon type">
+    <title>a site by you gao</title>
 
     <style>
     html {
@@ -358,7 +360,21 @@
                     div2.style.color = ''; // reset color
                 }
             }
+            function handleLogoClick(){
+                // when hover over U show "you"
+                // when hover over gao show "gao"
+                let mouse = {x: event.clientX, y: event.clientY};
+                const rect1 = div1.getBoundingClientRect();
+                const rect2 = div2.getBoundingClientRect();
+
+                if (rect1.left <= mouse.x && mouse.x <= rect1.right && rect1.top <= mouse.y && mouse.y <= rect1.bottom) {
+                    window.open("statement.txt", "_blank");
+                } else if (rect2.left <= mouse.x && mouse.x <= rect2.right && rect2.top <= mouse.y && mouse.y <= rect2.bottom) {
+                    window.open("statement.txt", "_blank");
+                }
+           }
             document.addEventListener('mousemove', handleLogoHover);
+            document.addEventListener('mousedown', handleLogoClick);
         }
 
         setResume(n_cols, n_row, config){
@@ -503,10 +519,10 @@
                     }
                     if (!mouseHover) {
                         mouseHover = true;
-                        componentName = 'Read all about it!';
+                        componentName = 'Read my ramblings!';
                     }
                 } else {
-                    if (mouseHover && componentName == 'Read all about it!') {
+                    if (mouseHover && componentName == 'Read my ramblings!') {
                         mouseHover = false;
                         componentName = '';
                     }
@@ -1066,7 +1082,7 @@
         }
         function buildBalls(){
             // make balls at half the amount of cols
-            for (let i = 0; i < Math.min(3,Math.ceil(cols / 3)); i++) {
+            for (let i = 0; i < Math.max(3,Math.ceil(cols / 2)); i++) {
                 let radius = config.spacing * 0.5;
                 let ball = {
                     x: Math.random() * (cw - 2 * radius) + radius,
