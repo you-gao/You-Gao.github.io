@@ -74,7 +74,6 @@
         }
 
         setOutline(boxes, n_cols, n_rows, config, cw, ch) {
-            console.log("BOXES:", boxes.length, "COLS:", n_cols, "ROWS:", n_rows,);
             let bounds = [];
             for (let i = 0; i < n_rows; i++) {
                 bounds.push(n_cols * i); // first col
@@ -85,11 +84,9 @@
             // Check if the decimal part of (cw / config.spacing) is > 0.5 or <= 0.5
             let colDecimalcw = (cw / config.spacing) - Math.floor(cw / config.spacing);
             let colDecimalch = (ch / config.spacing) - Math.floor(ch / config.spacing);
-            console.log("COL DECIMAL CW:", colDecimalcw, "COL DECIMAL CH:", colDecimalch);
             colDecimalch = (colDecimalch === 0) ? 1 : colDecimalch; // if perfectly divisible, treat as 1
             colDecimalcw = (colDecimalcw === 0) ? 1 : colDecimalcw; // if perfectly divisible, treat as 1
             if (colDecimalcw <= 0.5) {
-                console.log("FULL COLS");
                 fullcol = true;
                 for (let i = n_rows; i > 0; i--) {
                     bounds.push(n_cols * i - 1); // last col
@@ -102,7 +99,6 @@
                 }
             }
             if (colDecimalch <= 0.5) {
-                console.log("FULL ROWS");
                 fullrow = true;
                 for (let i = (n_cols * n_rows) - 1; i > (n_cols * (n_rows - 2) - 1); i--) {
                     bounds.push(i); // bottom row
@@ -115,7 +111,6 @@
                 }
             }
             this.bounds = bounds;
-            console.log("BOUNDS:", this.bounds);
         }
 
         setMotto(boxes, n_cols, n_rows, motto) {
@@ -157,7 +152,6 @@
             }
         
             this.motto_bounds = motto_bounds;
-            console.log("MOTTO BOUNDS:", this.motto_bounds);
         }
 
         setQuote(boxes, n_cols, n_rows) {
@@ -166,16 +160,13 @@
             // [] [] [] [] [] []
             // fills the grid with the quote
             
-            console.log("MAX LENGTH:", (n_cols) * n_rows - this.bounds.length - this.motto_bounds.length - n_cols * 2);
             this.quotes = this.quotes.filter(q => q.text.length <= (n_cols) * n_rows - this.bounds.length - this.motto_bounds.length - n_cols * 2);
             this.quotes = this.quotes.filter(q => q.text.split(' ').sort((a, b) => b.length - a.length)[0].length + 1 <= (n_cols - 3));
             if (this.quotes.length === 0) {
-                console.log("[ERROR] NO QUOTES FIT IN THE GRID");
                 return;
             }
             
             let quote = this.getRandomQuote();
-            console.log("QUOTE LENGTH", quote.text.length)
             
             let quote_words = quote.text.split(' ');
             let final_quote_index = 0;
@@ -186,13 +177,11 @@
                 }
                 let word = quote_words[0];
                 if (word.length + 1 <= (n_cols - 2 - (i % n_cols))) {
-                    console.log("FILLING WORD:", word, "AT BOX:", i);
                     let word_letters = word.split('');
                     word_letters.push(' '); // add a space after the word
                     while (word_letters.length > 0) {
                         if (this.bounds.includes(i)) {
                             i += n_cols - (i % n_cols); // move to next row
-                            console.log("[ERROR] HIT BOUNDARY, MOVING TO BOX:", i);
                         }
                         boxes[i].textContent = word_letters.shift();
                         i++;
@@ -204,7 +193,6 @@
             }
         
             if (quote_words.length > 0) {
-                console.log("[ERROR] QUOTE DID NOT FIT, REMAINING WORDS:", quote_words);
                 return; // quote did not fit
             }
             let final_row = Math.floor(final_quote_index / n_cols);
@@ -220,7 +208,6 @@
                 this.bounds.includes(pos1) ||
                 this.motto_bounds.includes(pos1)
             ) {
-                console.log("[ERROR] AUTHOR POSITION OCCUPIED, SKIPPING AUTHOR");
                 return; // skip author if position is occupied
             }
             let author_name =  quote.author || "Unknown";
@@ -232,7 +219,6 @@
                     author_name = author_split[0][0] + (author_split[1] ? author_split[1][0] : ''); // safely get first letters
                 }
                 if (author_name.length + 2 > (n_cols - 3)) {
-                    console.log("[ERROR] AUTHOR NAME STILL TOO LONG, SKIPPING AUTHOR");
                     return; // skip author if still too long
                 }
             }
@@ -244,7 +230,6 @@
                     author_index += 1; // skip boundary boxes
                     continue;
                 }
-                console.log("FILLING AUTHOR:", author_letters, "AT BOX:", author_index);
                 boxes[author_index].textContent = author_letters[0];
                 author_letters = author_letters.slice(1);
                 author_index += 1;
@@ -424,7 +409,6 @@
                 for (let div of divs) {
                     const rect = div.getBoundingClientRect();
                     if (rect.left <= mouse.x && mouse.x <= rect.right && rect.top <= mouse.y && mouse.y <= rect.bottom) {
-                        console.log("HERE");
                         window.open("resume.pdf", "_blank");
                         break;
                     }
@@ -446,7 +430,6 @@
                 divs.push(div);
             }
 
-            console.log("CONTACT DIVS:", divs);
             function handleContactHover(){
                 let mouse = {x: event.clientX, y: event.clientY};
                 let hovering = false;
@@ -482,7 +465,6 @@
                 for (let div of divs) {
                     const rect = div.getBoundingClientRect();
                     if (rect.left <= mouse.x && mouse.x <= rect.right && rect.top <= mouse.y && mouse.y <= rect.bottom) {
-                        console.log("HERE");
                         window.open("mailto:yougaowork@gmail.com?subject=say%20hi!&body=:D");
                         break;
                     }
@@ -539,7 +521,6 @@
                 for (let div of divs) {
                     const rect = div.getBoundingClientRect();
                     if (rect.left <= mouse.x && mouse.x <= rect.right && rect.top <= mouse.y && mouse.y <= rect.bottom) {
-                        console.log("HERE");
                         window.open("https://blog.yougao.dev", "_blank");
                         break;
                     }
@@ -550,8 +531,6 @@
         }
  
         setScoreBoard(cols, rows, config, score, scoreboard_x, scoreboard_y, hoop_x, hoop_y){
-            console.log("SCOREBOARD SET", scoreboard_x, scoreboard_y);
-            console.log(config);
             let num = Math.min(9999, score);
             let text = num.toString();
             text = text.padStart(4, '0');
@@ -584,7 +563,6 @@
                     if (!mouseHover) {
                         mouseHover = true;
                         componentName = textsc.scoreText(score);
-                        console.log(componentName);
                     }
                 } else {
                     if (mouseHover && ((componentName == textsc.scoreText(score)) || (componentName == textsc.scoreText(score-1))) ){
@@ -603,7 +581,6 @@
 
 
            
-            // console.log(hoop_x, hoop_y);
             // let div = this.createTextBox(hoop_x, hoop_y, '', config);
             // div.textContent = 'X';
             // textSection.appendChild(div);
@@ -700,6 +677,11 @@
 
     let score = 0;
 
+    let throttleDelay = 100;
+    let lastResizeTime = 0;
+
+    let moon_sun_listeners = [];
+
     // Interactive mesh (canvas) - simple springy grid of points you can pull with mouse/touch.
     document.addEventListener('DOMContentLoaded', () => {
 
@@ -730,11 +712,22 @@
 
             balls = [];
             components = [];
+            mouseHover = false;
+            componentName = '';
+            
+            if (moon_sun_listeners) {
+                console.log(moon_sun_listeners);
+                moon_sun_listeners.forEach(({ target, type, handler, options }) => {
+                target.removeEventListener(type, handler, options);
+                });
+                moon_sun_listeners.length = 0; // Clear the array
+
+            }
 
             buildGrid();
             setText();
             buildSun();
-            console.log("ROWS", rows);
+            
             if ((rows > 11) && (cols > 9)) {
                 buildDoor();
                 buildDoorKnob();
@@ -749,10 +742,6 @@
         let points = [];
         function buildGrid() {
             points = [];
-            console.log("Building grid with spacing", config.spacing);
-            console.log("Canvas size:", cw, ch);
-            console.log("Canvas Math:", (cw / config.spacing), "x", (ch / config.spacing));
-            console.log("Grid size:", Math.ceil(cw / config.spacing), "x", Math.ceil(ch / config.spacing));
             cols = Math.ceil(cw / config.spacing);
             rows = Math.ceil(ch / config.spacing);
             for (let y = 0; y < rows + 1; y++) {
@@ -783,7 +772,6 @@
         }
         function buildSun(){
             let component = []; // a component is a list of points that form a shape
-            console.log("FULL COL:", fullcol);
             let centerX, centerY, radius;
             if (cols <= 8) {
                 radius = config.spacing * 0.5;
@@ -810,7 +798,6 @@
             }
 
             function handleSunClick(e) {
-                console.log("SUN CLICK EVENT:", e);
                 const rect = canvas.getBoundingClientRect();
                 const clientX = e.clientX;
                 const clientY = e.clientY;
@@ -819,16 +806,16 @@
                 const dx = mouseX - centerX;
                 const dy = mouseY - centerY;
                 const dist2 = dx * dx + dy * dy;
-                console.log("SUN DIST2:", dist2, "SUN RADIUS2:", radius * radius);
                 if (dist2 < radius * radius && canChangeMode) {
-                    console.log("Clicked on sun component");
                     // remove the sun component
+                    console.log("REMOVING SUN COMPONENT");
                     delete components['sun'];
+                    console.log(components);
+
                     document.removeEventListener('mousedown', handleSunClick);
                     document.removeEventListener('mousemove', handleSunHover);
                     mode = 'dark';
                     componentName = '☀️';
-                    console.log("Removed sun component");
                     buildMoon();
                     setTimeout(() => { canChangeMode = true; }, 500); // prevent rapid toggling
                     canChangeMode = false;
@@ -857,10 +844,11 @@
                 }
             }
             components['sun'] = component;
-            console.log("Component 'sun' points:", components['sun']);
-            document.addEventListener('mousedown', handleSunClick);
-            document.addEventListener('mousemove', handleSunHover);
-        }
+            let sc = document.addEventListener('mousedown', handleSunClick);
+            let sh = document.addEventListener('mousemove', handleSunHover);
+            moon_sun_listeners.push({ target: document, type: 'mousedown', handler: handleSunClick });
+            moon_sun_listeners.push({ target: document, type: 'mousemove', handler: handleSunHover });
+                    }
         function buildMoon(){
             let component = []; // a component is a list of points that form a shape
             if (cols <= 7) {
@@ -872,7 +860,6 @@
                 centerX = (cols - 2 - (fullcol ? 1 : 0)) * config.spacing;
                 centerY = (2) * config.spacing;
             } 
-            console.log("MOON RADIUS:", radius);
             const numPoints = 50;
 
             // Create the main circle (outer boundary)
@@ -935,10 +922,8 @@
                 });
             });
                 components['moon'] = component;
-                console.log("Component 'moon' points:", components['moon']);
 
             function handleMoonClick(e) {
-                console.log("MOON CLICK EVENT:", e);
                 const rect = canvas.getBoundingClientRect();
                 const clientX = e.clientX;
                 const clientY = e.clientY;
@@ -947,16 +932,15 @@
                 const dx = mouseX - centerX;
                 const dy = mouseY - centerY;
                 const dist2 = dx * dx + dy * dy;
-                console.log("MOON DIST2:", dist2, "MOON RADIUS2:", radius * radius);
                 if (dist2 < radius * radius && canChangeMode) {
-                    console.log("Clicked on moon component");
                     // remove the moon component
+                    console.log("DELETING MOON");
                     delete components['moon'];
+                    console.log(components);
                     document.removeEventListener('mousedown', handleMoonClick);
                     document.removeEventListener('mousemove', handleMoonHover);
                     mode = 'light';
                     componentName = 'zzZ?';
-                    console.log("Removed moon component");
                     buildSun();
                     setTimeout(() => { canChangeMode = true; }, 500); // prevent rapid toggling
                     canChangeMode = false;
@@ -972,7 +956,6 @@
                 const dy = mouseY - centerY;
                 const dist2 = dx * dx + dy * dy;
                 if (dist2 < radius * radius) {
-                    console.log("Hovering on moon component");
                     if (!mouseHover) {
                         mouseHover = true;
                         componentName = '☀️';
@@ -985,8 +968,11 @@
                     }
                 }
             }
-            document.addEventListener('mousedown', handleMoonClick);
-            document.addEventListener('mousemove', handleMoonHover);
+            let mc = document.addEventListener('mousedown', handleMoonClick);
+            let mh = document.addEventListener('mousemove', handleMoonHover);
+            moon_sun_listeners.push({ target: document, type: 'mousedown', handler: handleMoonClick});
+            moon_sun_listeners.push({ target: document, type: 'mousemove', handler: handleMoonHover});
+ 
         }
         function buildDoorKnob(){
             let component = []; // a component is a list of points that form a shape
@@ -1000,7 +986,6 @@
                 centerX = (3.5) * config.spacing;
                 centerY = (rows - 2.5 - (fullrow ? 1 : 0)) * config.spacing;
             }
-            console.log("Door component center:", centerX, centerY);
             const numPoints = 50;
             for (let i = 0; i < numPoints; i++) {
                 const angle = (i / numPoints) * Math.PI * 2;
@@ -1015,7 +1000,6 @@
                 );
             }
             components['doork'] = component;
-            console.log("Component 'door' points:", components['door']);
         }
         function buildDoor(){
             let component = []; // a component is a list of points that form a shape
@@ -1031,7 +1015,6 @@
                 topLeftX = (2) * config.spacing;
                 topLeftY = (rows - 4 - (fullrow ? 1 : 0)) * config.spacing;
             }
-            console.log("Door component top-left:", topLeftX, topLeftY);
             // Create rectangle points
             component.push(
                  { ox: topLeftX, oy: topLeftY, x: topLeftX, y: topLeftY, vx: 0, vy: 0, fillStyle: '#000000' }, // top-left
@@ -1041,7 +1024,6 @@
             );
 
             components['door'] = component;
-            console.log("Component 'door' points:", components['door']);
 
             function handleDoorHover(e) {
                 const rect = canvas.getBoundingClientRect();
@@ -1051,7 +1033,6 @@
                 const mouseY = clientY - rect.top;
                 if (mouseX >= topLeftX && mouseX <= topLeftX + width &&
                     mouseY >= topLeftY && mouseY <= topLeftY + height) {
-                    console.log("Hovering on door component");
                     if (!mouseHover) {
                         mouseHover = true;
                         componentName = 'Where does it lead?';
@@ -1065,7 +1046,6 @@
                 }
             }
             function handleDoorClick(e) {
-                console.log("DOOR CLICK EVENT:", e);
                 const rect = canvas.getBoundingClientRect();
                 const clientX = e.clientX;
                 const clientY = e.clientY;
@@ -1073,7 +1053,6 @@
                 const mouseY = clientY - rect.top;
                 if (mouseX >= topLeftX && mouseX <= topLeftX + width &&
                     mouseY >= topLeftY && mouseY <= topLeftY + height) {
-                    console.log("Clicked on door component");
                     window.open('https://blog.yougao.dev', '_blank'); // redirect to new page
                 }
             }
@@ -1081,6 +1060,9 @@
             document.addEventListener('mousedown', handleDoorClick);
         }
         function buildBalls(){
+            if (balls.length >= Math.max(3,Math.ceil(cols/2))) {
+                return;
+            }
             // make balls at half the amount of cols
             for (let i = 0; i < Math.max(3,Math.ceil(cols / 2)); i++) {
                 let radius = config.spacing * 0.5;
@@ -1118,7 +1100,6 @@
             let position_y = 5;
             scoreboard_x = position_x - 1;
             scoreboard_y = position_y - 3;
-            console.log("SCOREBOARD", scoreboard_x, scoreboard_y);
             hoop_x = (position_x + 1) * config.spacing;
             hoop_y = (position_y + 1 ) * config.spacing;
 
@@ -1292,7 +1273,6 @@
 
         // Grid Animation
         function step() {
-
             // ball physics
             if (balls.length > 100) {
                 componentName = "\"responsive design\" (intended easter egg)"; // easter egg for fun
@@ -1568,9 +1548,8 @@
         initAnimation();
         setText();
         window.addEventListener('resize', () => {
-            // throttle resize with rAF
             requestAnimationFrame(resize);
-         });
+        });
         requestAnimationFrame(step);
 
         // loadComponents();
@@ -1676,8 +1655,6 @@
             };
             
             checkQRHover();
-            console.log(cols, rows);
-            console.log("QR CODE POSITION:", this.x, this.y);
         }
     }
 
