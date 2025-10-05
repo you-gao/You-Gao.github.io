@@ -1,4 +1,4 @@
-version: logos 81000
+version: eidos
 
 My name is You (游) and I'm a developer. I enjoy writing code and talking to machines.
 
@@ -6,7 +6,7 @@ Professionally, I have experience in software deployment and backend development
 
 I'm drawn to design problems in software and human-computer systems as they aren't simply logical problems to solve but require contextual reasoning to arrive at the "best" design. But importantly, I approach it with knowledge of what computers "can" do while pushing the limits of what they "have" done.
 
-Hobby-wise, my primary outlet is my blog, where I reflect on joy, books, life, work, and what nots. I still program in my freetime and make it a mission to work on something interesting to learn and practice the craft. I also am trying to achieve xkcd 2347 as one of my life-long missions besides my main telos of simply living a "good-life". 
+Hobby-wise, my primary outlet is my blog, where I reflect on joy, books, life, work, and what nots. I still program in my freetime and make it a habit to work on something interesting to learn and practice the craft. I also am trying to achieve xkcd 2347 as one of my life-long missions besides my main telos of simply living a "good-life". 
 
 The last important thing to know about me is that I love quotes. Quotes are the widom of others, and the knowledge I have today is only mine from the books I have reads, the conversations I've had, and the shared participation towards it. So I will end off my personal statement with a quote.
 
