@@ -1,13 +1,15 @@
-version: eidos
+version: dois
+location: charlottesvile, va
 
-My name is You (游) and I'm a developer. I enjoy writing code and talking to machines.
+My name is You Gao (U高) and I'm a developer. I enjoy writing code and tinkering with machines.
 
-Professionally, I have experience in software deployment and backend development. And if it weren't clear from the site, I also enjoy front-end development and design. Though at one point I thought I was going to be a data scientist and got an NIH grant to do some research.
+Professionally, I have experience in application and backend development. And if it weren't clear from the site, I enjoy a bit of design and front-end development. Though at one point I thought I was going to be a data scientist and got an NIH grant to do some research (which I'm clearly not anymore).
 
-I'm drawn to design problems in software and human-computer systems as they aren't simply logical problems to solve but require contextual reasoning to arrive at the "best" design. But importantly, I approach it with knowledge of what computers "can" do while pushing the limits of what they "have" done.
+My interest lies in design problems within software and human-computer systems, where solutions depend less on strict logic and more on contextual reasoning to determine the "best" outcome.  More importantly, I approach it with knowledge of what computers "can" do while trying to push the limits of what they "have" done. I'm not adverse to "just" programming, but aligning it with a "why" makes it that much more exciting!
 
-Hobby-wise, my primary outlet is my blog, where I reflect on joy, books, life, work, and what nots. I still program in my freetime and make it a habit to work on something interesting to learn and practice the craft. I also am trying to achieve xkcd 2347 as one of my life-long missions besides my main telos of simply living a "good-life". 
+Hobby-wise, my primary outlet is my blog, where I reflect on joy, books, life, work, and whatnots. I still program in my free time and make it a habit to work on something interesting to learn and practice the craft. I also am trying to achieve xkcd 2347 as one of my life-long missions besides simply living a "good life". 
 
-The last important thing to know about me is that I love quotes. Quotes are the widom of others, and the knowledge I have today is only mine from the books I have reads, the conversations I've had, and the shared participation towards it. So I will end off my personal statement with a quote.
+The last important thing to know about me is that I love quotes. Quotes are the wisdom of others, and the knowledge I have today is only mine from the books I have read, the conversations I've had, and the shared participation in them. So I will end my personal statement with a quote.
 
-"The purpose of art is to lay bare the questions that have been hidden by the answers." - James Baldwin
+"Do nothing, say nothing, and be nothing, and you'll never be criticized."
+- Elbert Hubbard
