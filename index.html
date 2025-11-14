@@ -299,9 +299,7 @@
             else if (componentName == text) {
                 mouseHover = false;
                 componentName = '';
-            }
-            else {
-                div.style.color = ''; // not w/ component because of repaint interaction
+                div.style.color = '';
             }
         }
 
@@ -310,6 +308,7 @@
             let hovering = false;
             for (const div of divs){
                 let rect = div.getBoundingClientRect();
+                if (rect.top == 0 ) { return; }
                 if ((rect.left <= mouse.x && mouse.x <= rect.right && rect.top <= mouse.y && mouse.y <= rect.bottom) || (hovering)) {
                     mouseHover = true;
                     componentName = text;
@@ -324,8 +323,6 @@
             else if (componentName == text) {
                 componentName = '';
                 mouseHover = false;
-            }
-            else {
                 for (const div of divs) {
                     div.style.color = "";
                 }
