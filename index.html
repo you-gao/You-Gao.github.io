@@ -230,6 +230,10 @@
         }
     }
 
+    // modified by text functions
+    let mouseHover = false;
+    let componentName = '';
+
     class Text {
         // Helper function to create and style text box elements
         createTextBox(x, y, content, config) {
@@ -356,7 +360,7 @@
             
             // document.addEventListener('mousemove', (event) => {this.handleTextHover(div1, "you", event)});
             // document.addEventListener('mousemove', (event) => {this.handleTextHover(div2, "高", event)});
-            document.addEventListener('mousemove', (event) => {this.handleTextHovers([div1, div2], "personal_statement.txt", event)});
+            document.addEventListener('mousemove', (event) => {this.handleTextHovers([div1, div2], "statement.txt", event)});
             document.addEventListener('mousedown', (event) => {this.handleTextClicks([div1, div2], "statement.txt", event)});
         }
 
@@ -464,58 +468,23 @@
 
         setBallButtons(cols, rows, config, scoreboard_x, scoreboard_y, buildBall, balls){
             let textSection = document.getElementById('text-section');
-            // + - to add / substract balls
             let plus_div = this.createTextBox((scoreboard_x + 2 ) * config.spacing, (scoreboard_y + 2) * config.spacing, '+', config);
             textSection.appendChild(plus_div);
-            function handlePlusHover(){
-                let mouse = {x: event.clientX, y: event.clientY};
-                const rect = plus_div.getBoundingClientRect();
-                if (rect.left <= mouse.x && mouse.x <= rect.right && rect.top <= mouse.y && mouse.y <= rect.bottom) {
-                    if (!mouseHover) {
-                        mouseHover = true;
-                        componentName = 'Add a ball';
-                        plus_div.style.color = '#B0BEC5'; // light gray
-                    }
-                } else {
-                    if (mouseHover && componentName == 'Add a ball') {
-                        mouseHover = false;
-                        componentName = '';
-                    }
-                    plus_div.style.color = ''; // reset color
-                }
-            }
+
             function handlePlusClick(){
                 let mouse = {x: event.clientX, y: event.clientY};
                 const rect = plus_div.getBoundingClientRect();
                 if (rect.left <= mouse.x && mouse.x <= rect.right && rect.top <= mouse.y && mouse.y <= rect.bottom) {
-                    // call the passed in function to build a ball
                     buildBall();
                 }
             }
-            document.addEventListener('mousemove', handlePlusHover);
+            document.addEventListener('mousemove', (event) => (this.handleTextHover(plus_div, "Add a ball", event)));
             document.addEventListener('click', handlePlusClick);
 
             let minus_div = this.createTextBox((scoreboard_x + 1 ) * config.spacing, (scoreboard_y + 2) * config.spacing, '-', config);
             minus_div.id = 'score-minus';
             textSection.appendChild(minus_div);
 
-            function handleMinusHover(){
-                let mouse = {x: event.clientX, y: event.clientY};
-                const rect = minus_div.getBoundingClientRect();
-                if (rect.left <= mouse.x && mouse.x <= rect.right && rect.top <= mouse.y && mouse.y <= rect.bottom) {
-                    if (!mouseHover) {
-                        mouseHover = true;
-                        componentName = 'Remove a ball';
-                        minus_div.style.color = '#B0BEC5'; // light gray
-                    }
-                } else {
-                    if (mouseHover && componentName == 'Remove a ball') {
-                        mouseHover = false;
-                        componentName = '';
-                    }
-                    minus_div.style.color = ''; // reset color
-                }
-            }
             function handleMinusClick(){
                 let mouse = {x: event.clientX, y: event.clientY};
                 const rect = minus_div.getBoundingClientRect();
@@ -526,7 +495,7 @@
                     }
                 }
             }
-            document.addEventListener('mousemove', handleMinusHover);
+            document.addEventListener('mousemove', (event) => (this.handleTextHover(minus_div, "Remove a ball", event)));
             document.addEventListener('click', handleMinusClick);
         }
     }
@@ -544,26 +513,16 @@
             repelStrength: 10000, // how strongly the mouse pushes points
             showPoints: false    // set true to draw points
         };
+
     let cols = 0, rows = 0; // grid size in number of boxes
-    let mouseHover = false;
-    let componentName = '';
-
-
     let fullrow = false;
     let fullcol = false;
-
+    let moon_sun_listeners = [];
     let score = 0;
 
-    let throttleDelay = 100;
-    let lastResizeTime = 0;
-
-    let moon_sun_listeners = [];
-
-    // Interactive mesh (canvas) - simple springy grid of points you can pull with mouse/touch.
     document.addEventListener('DOMContentLoaded', () => {
-
-        // Canvas sizing
-        let cw = 0, ch = 0; // canvas width/height
+        // Canvas Parameters 
+        let cw = 0, ch = 0;
         let mode = 'light';
         function resize() {
             const rect = canvas.parentElement.getBoundingClientRect();
@@ -583,7 +542,6 @@
             let colDecimalch = (canvas.height / config.spacing) - Math.floor(canvas.height / config.spacing);
             colDecimalch = (colDecimalch === 0) ? 1 : colDecimalch; // if perfectly divisible, treat as 1
             colDecimalcw = (colDecimalcw === 0) ? 1 : colDecimalcw; // if perfectly divisible, treat as 1
-
             fullrow = (colDecimalch <= 0.5);
             fullcol = (colDecimalcw <= 0.5);
 
@@ -591,20 +549,16 @@
             components = [];
             mouseHover = false;
             componentName = '';
-            
             if (moon_sun_listeners) {
-                console.log(moon_sun_listeners);
                 moon_sun_listeners.forEach(({ target, type, handler, options }) => {
                 target.removeEventListener(type, handler, options);
                 });
-                moon_sun_listeners.length = 0; // Clear the array
-
+                moon_sun_listeners.length = 0; 
             }
 
             buildGrid();
             setText();
             buildSun();
-            
             if ((rows > 11) && (cols > 9)) {
                 buildDoor();
                 buildDoorKnob();
@@ -615,7 +569,7 @@
             setTimeout(buildBalls, cols * 150); // waits for animation to end
         }
 
-        // Canvas Grid
+        // Grid
         let points = [];
         function buildGrid() {
             points = [];
@@ -634,15 +588,14 @@
             }
         }
 
-        // Component Points
+        // Components
         let components = {}; // holds list of component points
-        let canChangeMode = true; // prevent rapid toggling of sun/moon
+        let canChangeMode = true; // prevents rapid toggling of sun/moon
         let balls = [];
         function displayName(name, radius){
             const textElement = document.getElementById('mouse-text');
             textElement.innerText = name;
             textElement.style.display = 'block';
-            // translate to center
             textElement.style.left = `${mouse.x}px`;
             textElement.style.top = `${mouse.y - radius}px`;
             textElement.style.transform = 'translateX(-50%) translateY(-200%)'; 
@@ -666,10 +619,10 @@
                 const py = centerY + Math.sin(angle) * radius;
                 component.push(
                     {
-                        ox: px, oy: py, // original position
-                        x: px, y: py, // current
+                        ox: px, oy: py, 
+                        x: px, y: py,
                         vx: 0, vy: 0,
-                        fillStyle: '#000000' // yellow fill
+                        fillStyle: '#000000'
                     }
                 );
             }
@@ -739,7 +692,6 @@
             } 
             const numPoints = 50;
 
-            // Create the main circle (outer boundary)
             const mainCircle = [];
             for (let i = 0; i < numPoints; i++) {
                 const angle = (i / numPoints) * Math.PI * 2;
@@ -747,8 +699,7 @@
                 const py = centerY + Math.sin(angle) * radius;
                 mainCircle.push({ x: px, y: py, angle: angle });
             }
-
-            // Create the offset circle (carves out the main one)
+            
             const offsetDistance = radius * .7; // adjust this to control the crescent thickness
             const offsetCircle = [];
             for (let i = 0; i < numPoints; i++) {
@@ -757,11 +708,9 @@
                 const py = centerY + Math.sin(angle) * radius;
                 offsetCircle.push({ x: px, y: py, angle: angle });
             }
-
-            // Create crescent shape by combining points in drawing order
-            const crescentPoints = [];
             
-            // Add points from main circle (quadrants 2 and 3: 90° to 270°) going clockwise
+            const crescentPoints = []; // combine to form a crescent
+            //  (quadrants 2 and 3: 90° to 270°) going clockwise
             for (let i = 0; i < numPoints; i++) {
                 const mainPoint = mainCircle[i];
                 if (mainPoint.angle >= Math.PI / 2 && mainPoint.angle <= 3 * Math.PI / 2) {
@@ -771,8 +720,7 @@
                     });
                 }
             }
-            
-            // Add points from offset circle (quadrants 2 and 3: 270° to 90°) going counter-clockwise
+            // (quadrants 2 and 3: 270° to 90°) going counter-clockwise
             const offsetQuadrantPoints = [];
             for (let i = 0; i < numPoints; i++) {
                 const offsetPoint = offsetCircle[i];
@@ -784,11 +732,9 @@
                 }
             }
             
-            // Reverse the offset points to create proper drawing order
             offsetQuadrantPoints.reverse();
             crescentPoints.push(...offsetQuadrantPoints);
             
-            // Convert to component points
             crescentPoints.forEach(point => {
                 point.x = point.x + offsetDistance;
                 component.push({
@@ -810,16 +756,13 @@
                 const dy = mouseY - centerY;
                 const dist2 = dx * dx + dy * dy;
                 if (dist2 < radius * radius && canChangeMode) {
-                    // remove the moon component
-                    console.log("DELETING MOON");
                     delete components['moon'];
-                    console.log(components);
                     document.removeEventListener('mousedown', handleMoonClick);
                     document.removeEventListener('mousemove', handleMoonHover);
                     mode = 'light';
                     componentName = 'zzZ?';
                     buildSun();
-                    setTimeout(() => { canChangeMode = true; }, 500); // prevent rapid toggling
+                    setTimeout(() => { canChangeMode = true; }, 500); 
                     canChangeMode = false;
                 }
             }
@@ -852,7 +795,7 @@
  
         }
         function buildDoorKnob(){
-            let component = []; // a component is a list of points that form a shape
+            let component = []; 
             let centerX, centerY, radius;
             if (cols <= 7) {
                 radius = config.spacing * 0.25;
@@ -1034,6 +977,7 @@
             components['backslash'] = backslash;
             components['forwardslash'] = forwardslash;
         } 
+        
         // Mouse events
         const mouse = { x: -9999, y: -9999, down: false };
         function onPointerMove(e) {
@@ -1055,7 +999,6 @@
         canvas.addEventListener('touchstart', onPointerDown, {passive:true});
         window.addEventListener('touchend', onPointerUp);
 
-        // Initial grid animation
         function initAnimation() {
             let animationSection = document.getElementById('animation-section');
 
@@ -1092,7 +1035,6 @@
             }, Math.max(cols, rows) * 50 + 1000); // hide after all animations complete
         }
         
-        // Animate Quote
         function animateQuote() {
             let quotes = new Quotes();
             let animationSection = document.getElementById('animation-section');
@@ -1420,6 +1362,7 @@
             requestAnimationFrame(step);
         }
 
+        // actually running it all
         resize();
         animateQuote();
         initAnimation();
@@ -1428,111 +1371,6 @@
             requestAnimationFrame(resize);
         });
         requestAnimationFrame(step);
-
-        // loadComponents();
     });
-
-    function loadComponents() {
-        // Placeholder for loading other components if needed
-        let qrCode = new QRCode(config, ctx);
-        qrCode.setPosition();
-        qrCode.draw();
-    }
-    // Site Components
-    class QRCode {
-        constructor(config, ctx) {
-            this.ctx = ctx;
-            this.url = "https://yougao.dev/resume.pdf";
-            this.spacing = config.spacing;
-            this.x = 0;
-            this.y = 0;
-            this.size = 2 * this.spacing - 10; // make QR code 2x2 boxes
-            this.isHovering = false;
-            this.isAnimating = false;
-        }
-
-        draw() {
-            const qr = new QRious({
-                element: document.getElementById('qr-canvas'),
-                value: this.url,
-                size: this.size,
-                level: 'H', // high error correction
-                backgroundAlpha: 1, // transparent background
-                foreground: '#000000', // black dots
-                background: this.isHovering ? '#F5F5F5' : '#FFFFFF' // white background, change on hover
-            });
-        }
-
-        scanAnimation() {
-            // have a red line scan down the QR code when hovered
-            if (!this.isHovering) return;
-            if (this.isAnimating) return; // prevent multiple animations
-            this.isAnimating = true;
-            const qrCanvas = document.getElementById('qr-canvas');
-            const scanLine = document.createElement('div');
-            scanLine.style.position = 'absolute';
-            scanLine.style.width = this.size + 'px';
-            scanLine.style.height = '2px';
-            scanLine.style.background = 'red';
-            scanLine.style.top = this.y + 'px';
-            scanLine.style.left = this.x + 'px';
-            scanLine.style.pointerEvents = 'none';
-            document.body.appendChild(scanLine);
-            let pos = this.y;
-            const animate = () => {
-                if (!this.isHovering) {
-                    document.body.removeChild(scanLine);
-                    return;
-                }
-                pos += 1;
-                if (pos > this.y + this.size) {
-                    // open link in new tab
-                    window.open(this.url, '_blank');
-                    pos = this.y; // reset to top
-                    document.body.removeChild(scanLine);
-                    return; // stop animation after one scan
-                }
-                scanLine.style.top = pos + 'px';
-                requestAnimationFrame(animate);
-            };
-            animate();
-        }
-
-        setPosition() {
-            this.x = (2) * config.spacing + 5; // bottom left corner
-            this.y = (rows - 4) * config.spacing + 5;
-            let qrCanvas = document.getElementById('qr-canvas');
-            qrCanvas.style.position = 'absolute';
-            qrCanvas.style.top = this.y + 'px';
-            qrCanvas.style.left = this.x + 'px';
-            // Check if mouse is over QR code area using global mouse position
-            const checkQRHover = () => {
-                const rect = qrCanvas.getBoundingClientRect();
-                const globalMouse = { x: 0, y: 0 };
-                
-                document.addEventListener('mousemove', (e) => {
-                    globalMouse.x = e.clientX;
-                    globalMouse.y = e.clientY;
-                    
-                    const isHovering = globalMouse.x >= rect.left && 
-                                     globalMouse.x <= rect.left + this.size && 
-                                     globalMouse.y >= rect.top && 
-                                     globalMouse.y <= rect.top + this.size;
-                    mouseHover = isHovering;
-                    this.isHovering = isHovering;
-                    this.draw();
-                    if (isHovering) {
-                        this.scanAnimation();
-                    }
-                    else {
-                        this.isAnimating = false; // reset animation flag when not hovering
-                    }
-                });
-                
-            };
-            
-            checkQRHover();
-        }
-    }
     </script>
 </body>
