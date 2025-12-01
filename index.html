@@ -1143,8 +1143,8 @@
                     ball.y = ch - ch % config.spacing - ball.radius;
                     ball.vy *= -0.6; // bounce with energy loss
                 }
-                if (ball.y < 0 + ball.radius) {
-                    ball.y = 0 + ball.radius;
+                if (ball.y < .1 - ball.radius) {
+                    ball.y = .1 - ball.radius;
                     ball.vy *= -0.6; // bounce off top with energy loss
                 }
                 if (ball.x < ball.radius) {
