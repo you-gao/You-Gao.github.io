@@ -1139,13 +1139,15 @@
                     }
                 }
                 ball.vy += .1; // gravity
+                console.log(ball.y, ball.vy, ball.radius);
                 if (ball.y > ch - ch % config.spacing - ball.radius) {
                     ball.y = ch - ch % config.spacing - ball.radius;
                     ball.vy *= -0.6; // bounce with energy loss
                 }
-                if (ball.y < .1 + ball.radius) {
-                    ball.y = .1 + ball.radius;
-                    ball.vy *= -0.6; // bounce off top with energy loss
+                if (ball.y < ball.radius) {
+                    console.log("BOUNCE TOP");
+                    ball.y = ball.radius;
+                    ball.vy *= 0.6; // bounce off top with energy loss
                 }
                 if (ball.x < ball.radius) {
                     ball.x = ball.radius;
