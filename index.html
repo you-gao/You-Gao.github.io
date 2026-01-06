@@ -403,11 +403,13 @@
                 let div = this.createTextBox(i * config.spacing, 7 * config.spacing, '', config);
                 div.textContent = text[i - 1];
                 textSection.appendChild(div);
-                divs.push(div);
+                divs.push(div)
+                div.style.fill = '#FCCCCC';
+                console.log(div);
             }
             
             document.addEventListener('mousemove', (event) => {this.handleTextHovers(divs, "Where does this lead to?", event)});
-            document.addEventListener('mouseclick', (event) => {this.handleTextClicks(divs, "https://blog.yougao.dev", event)});
+            document.addEventListener('mousedown', (event) => {this.handleTextClicks(divs, "https://blog.yougao.dev", event)});
         }
  
         setScoreBoard(cols, rows, config, score, scoreboard_x, scoreboard_y, hoop_x, hoop_y){
@@ -1139,13 +1141,11 @@
                     }
                 }
                 ball.vy += .1; // gravity
-                console.log(ball.y, ball.vy, ball.radius);
                 if (ball.y > ch - ch % config.spacing - ball.radius) {
                     ball.y = ch - ch % config.spacing - ball.radius;
                     ball.vy *= -0.6; // bounce with energy loss
                 }
                 if (ball.y < ball.radius) {
-                    console.log("BOUNCE TOP");
                     ball.y = ball.radius;
                     ball.vy *= 0.6; // bounce off top with energy loss
                 }
