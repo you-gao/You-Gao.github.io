@@ -1,4 +1,4 @@
-## interpretation of things
+## code structure
 
 ## "design thinking"
 
@@ -6,6 +6,6 @@
 
 ## to-do
 
-* refactor
-* github cat
+* refactor??? soontm nevertm
+* any more components?
 

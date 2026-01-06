@@ -1147,7 +1147,7 @@
                 }
                 if (ball.y < ball.radius) {
                     ball.y = ball.radius;
-                    ball.vy *= 0.6; // bounce off top with energy loss
+                    ball.vy *= -0.6; // bounce off top with energy loss
                 }
                 if (ball.x < ball.radius) {
                     ball.x = ball.radius;
