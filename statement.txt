@@ -1,6 +1,6 @@
 location: charlottesvile, va
 
-My name is You Gao (U高) and I'm a developer. I enjoy writing code and tinkering with machines.
+My name is You Gao (U高). I enjoy writing code and tinkering with machines.
 
 Professionally, I have experience in application and backend development. And if it weren't clear from the site, I enjoy a bit of design and front-end development. Though at one point I thought I was going to be a data scientist and got an NIH grant to do some research (which I'm clearly not anymore).
 
