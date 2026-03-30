@@ -408,7 +408,7 @@
                 console.log(div);
             }
             
-            document.addEventListener('mousemove', (event) => {this.handleTextHovers(divs, "Door to my blog", event)});
+            document.addEventListener('mousemove', (event) => {this.handleTextHovers(divs, "Go to my blog.", event)});
             document.addEventListener('mousedown', (event) => {this.handleTextClicks(divs, "https://blog.yougao.dev", event)});
         }
  
@@ -857,10 +857,10 @@
                     mouseY >= topLeftY && mouseY <= topLeftY + height) {
                     if (!mouseHover) {
                         mouseHover = true;
-                        componentName = 'Where does it lead?';
+                        componentName = 'Door to my blog.';
                     }
                 } else {
-                    if (mouseHover && componentName === 'Where does it lead?') {
+                    if (mouseHover && componentName === 'Door to my blog.') {
                         mouseHover = false;
                         const textElement = document.getElementById('mouse-text');
                         textElement.style.display = 'none';
