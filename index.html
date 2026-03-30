@@ -360,8 +360,8 @@
             
             // document.addEventListener('mousemove', (event) => {this.handleTextHover(div1, "you", event)});
             // document.addEventListener('mousemove', (event) => {this.handleTextHover(div2, "高", event)});
-            document.addEventListener('mousemove', (event) => {this.handleTextHovers([div1, div2], "statement.txt", event)});
-            document.addEventListener('mousedown', (event) => {this.handleTextClicks([div1, div2], "statement.txt", event)});
+            document.addEventListener('mousemove', (event) => {this.handleTextHovers([div1, div2], "aboutme.txt", event)});
+            document.addEventListener('mousedown', (event) => {this.handleTextClicks([div1, div2], "aboutme.txt", event)});
         }
 
         setResume(n_cols, n_row, config){
@@ -392,7 +392,7 @@
             }
 
             document.addEventListener('mousemove', (event) => {this.handleTextHovers(divs, "Send an email :D", event)});
-            document.addEventListener('mousedown', (event) => {this.handleTextClicks(divs, "mailto:yougaowork@gmail.com?subject=say%20hi!&body=:D", event)});
+            document.addEventListener('mousedown', (event) => {this.handleTextClicks(divs, "mailto:yougaowork@gmail.com?subject=Feel%20free%20to%20reach%20out!", event)});
         }
 
         setBlog(n_cols, n_row, config){
@@ -408,7 +408,7 @@
                 console.log(div);
             }
             
-            document.addEventListener('mousemove', (event) => {this.handleTextHovers(divs, "Where does this lead to?", event)});
+            document.addEventListener('mousemove', (event) => {this.handleTextHovers(divs, "Door to my blog", event)});
             document.addEventListener('mousedown', (event) => {this.handleTextClicks(divs, "https://blog.yougao.dev", event)});
         }
  
