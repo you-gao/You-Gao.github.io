@@ -349,8 +349,8 @@
             document.addEventListener('mousedown', (event) => {this.handleTextClicks([div1, div2], "aboutme.txt", event)});
         }
 
-        setResume(n_cols, n_row, config){
-            const text = (n_cols <= 9) ? "WRK" : "RESUME";
+        setProjects(n_cols, n_row, config){
+            const text = (n_cols <= 9) ? "GIT" : "GITHUB";
 
             const divs = [];
             let textSection = document.getElementById('text-section');
@@ -361,8 +361,8 @@
                 divs.push(div);
             }
 
-            document.addEventListener('mousemove', (event) => {this.handleTextHovers(divs, "What I do for a living.", event)});
-            document.addEventListener('mousedown', (event) => {this.handleTextClicks(divs, "resume.pdf", event)});
+            document.addEventListener('mousemove', (event) => {this.handleTextHovers(divs, "All of my random projects.", event)});
+            document.addEventListener('mousedown', (event) => {this.handleTextClicks(divs, "https://github.com/alzox", event)});
         }
         
         setContact(n_cols, n_row, config){
@@ -1070,7 +1070,7 @@
             }
             let textIndex = 0;
             text.setLogo(cols, rows, config);
-            text.setResume(cols, rows, config);
+            text.setProjects(cols, rows, config);
             text.setContact(cols, rows, config);
 
             // duplicated logic
