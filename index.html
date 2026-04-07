@@ -37,30 +37,16 @@
     class Quotes {
         constructor() {
             this.quotes = [
-                //new Quote("Believe you can and you're halfway there."),
-                // new Quote("In three words I can sum up everything I've learned about life: it goes on.", "Robert Frost"),
-                // new Quote("What lies behind us and what lies before us are tiny matters compared to what lies within us.", "Ralph Waldo Emerson"),
-                // new Quote("Do not go where the path may lead, go instead where there is no path and leave a trail.", "Ralph Waldo Emerson"),
-                // new Quote("To make no mistakes is not in the power of man; but from their errors and mistakes the wise and good learn wisdom for the future.", "Plutarch"),
-                // new Quote("Learn all you can from the mistakes of others. You won't have time to make them all yourself.", "Alfred Sheinwold"),
-                // new Quote("For it is not, after all, really a question about whether you can know the unknown, arrive in it, but how to go about looking for it.", "Rebecca Solnit"),
                 new Quote("Begin, be bold, and venture to be wise.", "Horace"),
                 new Quote("Abandon all hope, ye who enter here.", "Dante Alighieri"),
-                // new Quote("And, actually, every human being is the hero of a drama.", "Erich Fromm"),
-                // new Quote("Those who have a 'why' to live, can bear with almost any 'how'.", "Viktor Frankl"),
-                // new Quote("At the point of encounter there are neither utter ignorant muses nor perfect sages.", "Paulo Freire"),
-                // new Quote("I would surely be unable to recognize the look of my own heart, though my very life depends upon its function.", "Drew Leder"),
-                // new Quote("Remember that all thinking is a tool, method, and not the world itself."),
-                // new Quote("The relation between what we see and what we know is never settled.", "John Berger"),
-                // new Quote("The self, then, as a performed character, is not an organic thing… it is a dramatic effect arising diffusely from a scene that is presented.", "Erving Goffman"),
                 new Quote("It is better to travel well than to arrive.", "Buddha"),
                 new Quote(new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' }), "Time"),
             ];
-            this.bounds = []; // indices of boundary boxes
-            this.motto_bounds = []; // indices of motto boxes
+            this.bounds = []; // invisible boxes used to prevent painting errors 
+            this.motto_bounds = [];
         }
 
-        getRandomQuote() {
+        getRandomQuote() { /* floor[0-1 * length], errors if math random hits 1 lol */
             const index = Math.floor(Math.random() * this.quotes.length);
             return this.quotes[index];
         }
@@ -73,11 +59,11 @@
             for (let i = 0; i < n_cols; i++) {
                 bounds.push(i); // top row
             }
-            // Check if the decimal part of (cw / config.spacing) is > 0.5 or <= 0.5
+            /* Skips 2 boxes if the box overflow is <= .5 */ 
             let colDecimalcw = (cw / config.spacing) - Math.floor(cw / config.spacing);
             let colDecimalch = (ch / config.spacing) - Math.floor(ch / config.spacing);
-            colDecimalch = (colDecimalch === 0) ? 1 : colDecimalch; // if perfectly divisible, treat as 1
-            colDecimalcw = (colDecimalcw === 0) ? 1 : colDecimalcw; // if perfectly divisible, treat as 1
+            colDecimalch = (colDecimalch === 0) ? 1 : colDecimalch; 
+            colDecimalcw = (colDecimalcw === 0) ? 1 : colDecimalcw; 
             if (colDecimalcw <= 0.5) {
                 fullcol = true;
                 for (let i = n_rows; i > 0; i--) {
@@ -105,7 +91,7 @@
             this.bounds = bounds;
         }
 
-        setMotto(boxes, n_cols, n_rows, motto) {
+        setMotto(boxes, n_cols, n_rows, motto) { // my site motto
             // out of bounds is 
             // for (0, n_rows,1) {append n_cols * i }  // first col
             // for (0, n_cols,1) {append i }           // top row
@@ -119,10 +105,10 @@
             for (let i = boxes.length - 1; i >= 0; i--) {
                 if (motto_words.length === 0) break;
                 if (this.bounds.includes(i)) {
-                    continue; // skip boundary boxes
+                    continue; // skip boundary boxes !odd, just odd, will break on variable cases
                 }
                 let word = motto_words[0];
-                if (word.length + 1 <= ((i % n_cols) + 1)) {
+                if (word.length + 1 <= ((i % n_cols) + 1)) { // !the + 1 is interacting with dynamically set column logic
                     // word fits in the remaining boxes of this row (from right to left)
                     let word_letters = word.split('').reverse();
                     word_letters.push(' '); // add a space after the word
@@ -142,7 +128,6 @@
                     motto_words.shift(); // remove the word from the list
                 }
             }
-        
             this.motto_bounds = motto_bounds;
         }
 
@@ -151,13 +136,13 @@
             // [] [] [] [] [] [] 
             // [] [] [] [] [] []
             // fills the grid with the quote
-            
+           
+            // Does two filter passes to ensure the text length doesn't overflow 
             this.quotes = this.quotes.filter(q => q.text.length <= (n_cols) * n_rows - this.bounds.length - this.motto_bounds.length - n_cols * 2);
             this.quotes = this.quotes.filter(q => q.text.split(' ').sort((a, b) => b.length - a.length)[0].length + 1 <= (n_cols - 3));
             if (this.quotes.length === 0) {
                 return;
             }
-            
             let quote = this.getRandomQuote();
             
             let quote_words = quote.text.split(' ');
@@ -168,7 +153,7 @@
                     continue; // skip boundary boxes
                 }
                 let word = quote_words[0];
-                if (word.length + 1 <= (n_cols - 2 - (i % n_cols))) {
+                if (word.length + 1 <= (n_cols - 2 - (i % n_cols))) { // n_cols not n_rows as cols define amnt to move
                     let word_letters = word.split('');
                     word_letters.push(' '); // add a space after the word
                     while (word_letters.length > 0) {
@@ -234,7 +219,7 @@
     let mouseHover = false;
     let componentName = '';
 
-    class Text {
+    class Text { // big class to initialize all text elements
         // Helper function to create and style text box elements
         createTextBox(x, y, content, config) {
             const div = document.createElement('div');
@@ -516,6 +501,7 @@
             showPoints: false    // set true to draw points
         };
 
+    // these variables are passed into functions in line 80, :skull:
     let cols = 0, rows = 0; // grid size in number of boxes
     let fullrow = false;
     let fullcol = false;
@@ -558,9 +544,12 @@
                 moon_sun_listeners.length = 0; 
             }
 
+            // where are the variables..
             buildGrid();
             setText();
             buildSun();
+
+            // dynamic components, wow!
             if ((rows > 11) && (cols > 9)) {
                 buildDoor();
                 buildDoorKnob();
@@ -1037,7 +1026,7 @@
             }, Math.max(cols, rows) * 50 + 1000); // hide after all animations complete
         }
         
-        function animateQuote() {
+        function animateQuote() { // not actually the animation part
             let quotes = new Quotes();
             let animationSection = document.getElementById('animation-section');
             let boxes = [];
@@ -1083,6 +1072,8 @@
             text.setLogo(cols, rows, config);
             text.setResume(cols, rows, config);
             text.setContact(cols, rows, config);
+
+            // duplicated logic
             if (((rows <= 11) && (rows > 8)) || (cols <= 9)) {
                 text.setBlog(cols, rows, config);
             }
